@@ -1,0 +1,77 @@
+{
+ "id": "zxch-quarrel-000",
+ "minAge": 18,
+ "maxAge": 60,
+ "title": "Two sweethearts one chair",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "A look passes between them like a thrown knife.",
+ "choices": [
+  {
+   "label": "Seat them apart",
+   "hint": "peace+",
+   "effects": [
+    {
+     "op": "lovAdd",
+     "name": "\"Nico\""
+    },
+    {
+     "op": "flag",
+     "key": "chain_quarrel",
+     "value": "1"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Crisis deferred. Nico takes the buffer seat gracefully."
+    }
+   ]
+  },
+  {
+   "label": "Let it burn",
+   "hint": "drama+",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "sex.addCorr",
+     "args": {
+      "delta": 3
+     }
+    },
+    {
+     "op": "flag",
+     "key": "chain_quarrel",
+     "value": "1"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Sparks fly upward. The whole house watches, thrilled."
+    }
+   ]
+  }
+ ]
+}

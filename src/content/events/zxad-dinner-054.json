@@ -1,0 +1,63 @@
+{
+ "id": "zxad-dinner-054",
+ "minAge": 30,
+ "maxAge": 44,
+ "title": "Willa's cook-off dinner",
+ "tags": [
+  "adult-life",
+  "social"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "Candles lit, playlist perfect. Your partner Noah charms the table.",
+ "choices": [
+  {
+   "label": "Host next",
+   "hint": "social+",
+   "effects": [
+    {
+     "op": "money",
+     "amount": "-(150)"
+    },
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "5"
+    },
+    {
+     "op": "chance",
+     "p": "0.4",
+     "then": [
+      {
+       "op": "xp",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Your table, your rules. Willa raves for weeks."
+    }
+   ]
+  },
+  {
+   "label": "Deep talk",
+   "hint": "happiness+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "6"
+    },
+    {
+     "op": "addFriend",
+     "name": "\"Willa\""
+    },
+    {
+     "op": "outcome",
+     "tpl": "Willa opens up past midnight. Real friendship, real wine."
+    }
+   ]
+  }
+ ]
+}

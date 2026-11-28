@@ -1,0 +1,65 @@
+{
+ "id": "zxch-awakening-010",
+ "minAge": 16,
+ "maxAge": 35,
+ "title": "Something stirs in you",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "A look held one second too long. The air changes. Somewhere, a door closes softly.",
+ "choices": [
+  {
+   "label": "Follow it",
+   "hint": "heat+",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "sex.addCorr",
+     "args": {
+      "delta": 2
+     }
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "4"
+    },
+    {
+     "op": "kink",
+     "id": "sensual"
+    },
+    {
+     "op": "flag",
+     "key": "chain_awake",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "The first door opens. Behind it: more doors."
+    }
+   ]
+  },
+  {
+   "label": "Bank it for later",
+   "hint": "patience",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "6"
+    },
+    {
+     "op": "flag",
+     "key": "chain_awake",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Not yet. The wanting keeps, like good wine."
+    }
+   ]
+  }
+ ]
+}

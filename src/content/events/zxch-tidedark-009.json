@@ -1,0 +1,66 @@
+{
+ "id": "zxch-tidedark-009",
+ "minAge": 13,
+ "maxAge": 80,
+ "title": "The Will frowns",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "call": "fate.dark"
+ },
+ "text": "A week where everything curdles. The week bends around this moment. Even the weather seems to be listening.",
+ "choices": [
+  {
+   "label": "Endure kindly",
+   "hint": "karma+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "6"
+    },
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "5"
+    },
+    {
+     "op": "flag",
+     "key": "chain_tide",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "You pass the test you didn't know you were taking."
+    }
+   ]
+  },
+  {
+   "label": "Rage back",
+   "hint": "fire+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "-5"
+    },
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "5"
+    },
+    {
+     "op": "flag",
+     "key": "chain_tide",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "The dark notices you noticing. Interesting."
+    }
+   ]
+  }
+ ]
+}

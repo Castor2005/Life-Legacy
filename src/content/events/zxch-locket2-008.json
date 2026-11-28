@@ -1,0 +1,78 @@
+{
+ "id": "zxch-locket2-008",
+ "minAge": 8,
+ "maxAge": 17,
+ "title": "The locket's second secret",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "p": "flags.chain_locket",
+  "eq": 1
+ },
+ "text": "The initials match your grandmother's maiden name. Dawn finds you still thinking about it.",
+ "choices": [
+  {
+   "label": "Ask grandmother",
+   "hint": "family+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "7"
+    },
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "3"
+    },
+    {
+     "op": "flag",
+     "key": "chain_locket",
+     "value": "2"
+    },
+    {
+     "op": "outcome",
+     "tpl": "She goes quiet, then tells everything. Some stories wait for asking."
+    }
+   ]
+  },
+  {
+   "label": "Bury it again",
+   "hint": "karma+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "4"
+    },
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "2"
+    },
+    {
+     "op": "flag",
+     "key": "chain_locket",
+     "value": "2"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Some doors stay shut. You sleep better for it."
+    }
+   ]
+  }
+ ]
+}

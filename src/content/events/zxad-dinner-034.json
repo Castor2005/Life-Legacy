@@ -1,0 +1,63 @@
+{
+ "id": "zxad-dinner-034",
+ "minAge": 30,
+ "maxAge": 44,
+ "title": "Yuki's cook-off dinner",
+ "tags": [
+  "adult-life",
+  "social"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "Someone brings gossip as a side dish. Your partner Umar charms the table.",
+ "choices": [
+  {
+   "label": "Host next",
+   "hint": "social+",
+   "effects": [
+    {
+     "op": "money",
+     "amount": "-(150)"
+    },
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "6"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Your table, your rules. Yuki raves for weeks."
+    }
+   ]
+  },
+  {
+   "label": "Deep talk",
+   "hint": "happiness+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "4"
+    },
+    {
+     "op": "addFriend",
+     "name": "\"Yuki\""
+    },
+    {
+     "op": "chance",
+     "p": "0.4",
+     "then": [
+      {
+       "op": "xp",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Yuki opens up past midnight. Real friendship, real wine."
+    }
+   ]
+  }
+ ]
+}

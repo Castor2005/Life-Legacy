@@ -1,0 +1,77 @@
+{
+ "id": "zxch-devotee-000",
+ "minAge": 18,
+ "maxAge": 60,
+ "title": "Vesper kneels",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "The room goes very still. The week bends around this moment. Nobody told them to. They simply decided you were worth it.",
+ "choices": [
+  {
+   "label": "Accept their oath",
+   "hint": "claim+",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "sex.claim",
+     "args": {
+      "name": {
+       "expr": "\"Vesper\""
+      },
+      "ob": 14,
+      "os": 12,
+      "stage": 1
+     }
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "4"
+    },
+    {
+     "op": "flag",
+     "key": "chain_devotee",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Vesper swears simple words and means every one."
+    }
+   ]
+  },
+  {
+   "label": "Ask for time",
+   "hint": "patience",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "3"
+    },
+    {
+     "op": "flag",
+     "key": "chain_devotee",
+     "value": "1"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "\"Take all the time I need,\" they say. They wait. God, they wait."
+    }
+   ]
+  }
+ ]
+}

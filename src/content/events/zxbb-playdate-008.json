@@ -1,0 +1,59 @@
+{
+ "id": "zxbb-playdate-008",
+ "minAge": 2,
+ "maxAge": 4,
+ "title": "Playdate with Emmett",
+ "tags": [
+  "baby",
+  "social"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "Emmett from down the street comes over. Two toddlers, one ball.",
+ "choices": [
+  {
+   "label": "Share the toys",
+   "hint": "social+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "6"
+    },
+    {
+     "op": "addFriend",
+     "name": "\"Emmett\""
+    },
+    {
+     "op": "outcome",
+     "tpl": "Emmett trades a block for a truck. Diplomacy begins early."
+    }
+   ]
+  },
+  {
+   "label": "Parallel play",
+   "hint": "—",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "creativity",
+     "delta": "5"
+    },
+    {
+     "op": "chance",
+     "p": "0.4",
+     "then": [
+      {
+       "op": "xp",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Side by side, separate worlds. Perfectly normal, perfectly sweet."
+    }
+   ]
+  }
+ ]
+}

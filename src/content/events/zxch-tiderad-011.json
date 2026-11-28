@@ -1,0 +1,66 @@
+{
+ "id": "zxch-tiderad-011",
+ "minAge": 13,
+ "maxAge": 80,
+ "title": "The Will smiles",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "call": "fate.radiant"
+ },
+ "text": "Every queue is short. Every light is green. Rain keeps time on the windows. Strangers smile at you for no reason.",
+ "choices": [
+  {
+   "label": "Share the luck",
+   "hint": "karma+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "5"
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "7"
+    },
+    {
+     "op": "flag",
+     "key": "chain_tide",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Radiance shared is radiance doubled. The Will approves."
+    }
+   ]
+  },
+  {
+   "label": "Spend it all",
+   "hint": "joy+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "9"
+    },
+    {
+     "op": "set",
+     "path": "fame",
+     "value": "min(100,s.fame+(3))"
+    },
+    {
+     "op": "flag",
+     "key": "chain_tide",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "A golden week, burned at both ends. Worth it. Probably."
+    }
+   ]
+  }
+ ]
+}

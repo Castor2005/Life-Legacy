@@ -1,0 +1,125 @@
+{
+ "id": "zxbd-reckoning-002",
+ "minAge": 16,
+ "maxAge": 80,
+ "title": "{{n.name}} senses strings",
+ "tags": [
+  "family",
+  "social"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "call": "npc.schemeHot"
+ },
+ "text": {
+  "lets": [
+   {
+    "name": "n",
+    "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
+   }
+  ],
+  "template": "The smile doesn't reach the eyes. Somewhere, a door closes softly. A sideways look. A question asked twice. {{n.name}} feels the shape of your long game."
+ },
+ "choices": [
+  {
+   "label": "Lay cards down",
+   "hint": "honest",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "npc.dossier",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      }
+     }
+    },
+    {
+     "op": "call",
+     "fn": "npc.bond",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "dt": "2",
+      "dg": "0"
+     }
+    },
+    {
+     "op": "call",
+     "fn": "npc.mem",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "line": "Saw the strings — and stayed."
+     }
+    },
+    {
+     "op": "outcome",
+     "tpl": "You show {{n.name}} the whole board. They stay at the table."
+    }
+   ]
+  },
+  {
+   "label": "Play innocent",
+   "hint": "risky",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "npc.scheme",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "kind": "befriend",
+      "amt": "10"
+     }
+    },
+    {
+     "op": "call",
+     "fn": "npc.bond",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "dt": "0",
+      "dg": "5"
+     }
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "social",
+       "delta": "6"
+      }
+     ],
+     "else": [
+      {
+       "op": "stat",
+       "key": "karma",
+       "delta": "-5"
+      }
+     ]
+    },
+    {
+     "op": "chance",
+     "p": "0.4",
+     "then": [
+      {
+       "op": "xp",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "{{n.name}} buys it. Probably. The grudge ledger keeps its own books."
+    }
+   ]
+  }
+ ]
+}

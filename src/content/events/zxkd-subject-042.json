@@ -1,0 +1,76 @@
+{
+ "id": "zxkd-subject-042",
+ "minAge": 5,
+ "maxAge": 12,
+ "title": "The water cycle history skit",
+ "tags": [
+  "kid",
+  "school"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "A surprise worksheet lands on every desk. Idris sits nearby.",
+ "choices": [
+  {
+   "label": "Go all in",
+   "hint": "grades+",
+   "effects": [
+    {
+     "op": "set",
+     "path": "education.grades",
+     "value": "clamp(s.education.grades+(5))"
+    },
+    {
+     "op": "branch",
+     "cond": {
+      "expr": "s.stats.smarts>55"
+     },
+     "then": [
+      {
+       "op": "stat",
+       "key": "smarts",
+       "delta": "4"
+      }
+     ],
+     "else": [
+      {
+       "op": "stat",
+       "key": "discipline",
+       "delta": "4"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "The water cycle bends to your will. Idris copies your notes."
+    }
+   ]
+  },
+  {
+   "label": "Help Idris",
+   "hint": "social+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "7"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "set",
+       "path": "education.grades",
+       "value": "clamp(s.education.grades+2)"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "You explain it twice. Idris gets it — and never forgets who helped."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "id": "zxch-quarrel-007",
+ "minAge": 18,
+ "maxAge": 60,
+ "title": "Two lovers one bed",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "A look passes between them like a thrown knife.",
+ "choices": [
+  {
+   "label": "Seat them apart",
+   "hint": "peace+",
+   "effects": [
+    {
+     "op": "lovAdd",
+     "name": "\"Lena\""
+    },
+    {
+     "op": "flag",
+     "key": "chain_quarrel",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Crisis deferred. Lena takes the buffer seat gracefully."
+    }
+   ]
+  },
+  {
+   "label": "Let it burn",
+   "hint": "drama+",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "sex.addCorr",
+     "args": {
+      "delta": 3
+     }
+    },
+    {
+     "op": "flag",
+     "key": "chain_quarrel",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Sparks fly upward. The whole house watches, thrilled."
+    }
+   ]
+  }
+ ]
+}

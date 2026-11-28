@@ -1,0 +1,69 @@
+{
+ "id": "zxad-reunion-054",
+ "minAge": 30,
+ "maxAge": 44,
+ "title": "The team championship reunion",
+ "tags": [
+  "adult-life",
+  "social"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "The playlist is pure nostalgia. Liv organized the whole thing and looks tired but proud.",
+ "choices": [
+  {
+   "label": "Work the room",
+   "hint": "social+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "7"
+    },
+    {
+     "op": "chance",
+     "p": "0.4",
+     "then": [
+      {
+       "op": "xp",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Every table gets a story. Liv declares you the reunion MVP."
+    }
+   ]
+  },
+  {
+   "label": "Find your people",
+   "hint": "happiness+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "7"
+    },
+    {
+     "op": "addFriend",
+     "name": "\"Liv\""
+    },
+    {
+     "op": "chance",
+     "p": "0.4",
+     "then": [
+      {
+       "op": "xp",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "The old circle reforms instantly. Liv never really left."
+    }
+   ]
+  }
+ ]
+}

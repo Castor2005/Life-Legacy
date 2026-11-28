@@ -1,0 +1,59 @@
+{
+ "id": "zxad-reunion-035",
+ "minAge": 30,
+ "maxAge": 44,
+ "title": "The tenth high school reunion",
+ "tags": [
+  "adult-life",
+  "social"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "The playlist is pure nostalgia. Silas organized the whole thing and looks tired but proud.",
+ "choices": [
+  {
+   "label": "Work the room",
+   "hint": "social+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "7"
+    },
+    {
+     "op": "chance",
+     "p": "0.4",
+     "then": [
+      {
+       "op": "xp",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Every table gets a story. Silas declares you the reunion MVP."
+    }
+   ]
+  },
+  {
+   "label": "Find your people",
+   "hint": "happiness+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "7"
+    },
+    {
+     "op": "addFriend",
+     "name": "\"Silas\""
+    },
+    {
+     "op": "outcome",
+     "tpl": "The old circle reforms instantly. Silas never really left."
+    }
+   ]
+  }
+ ]
+}

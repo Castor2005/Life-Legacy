@@ -1,0 +1,59 @@
+{
+ "id": "zxbb-playdate-013",
+ "minAge": 2,
+ "maxAge": 4,
+ "title": "Playdate with Priya",
+ "tags": [
+  "baby",
+  "social"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "Priya from down the street comes over. Two toddlers, one ball.",
+ "choices": [
+  {
+   "label": "Share the toys",
+   "hint": "social+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "6"
+    },
+    {
+     "op": "addFriend",
+     "name": "\"Priya\""
+    },
+    {
+     "op": "chance",
+     "p": "0.4",
+     "then": [
+      {
+       "op": "xp",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Priya trades a block for a truck. Diplomacy begins early."
+    }
+   ]
+  },
+  {
+   "label": "Parallel play",
+   "hint": "—",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "creativity",
+     "delta": "4"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Side by side, separate worlds. Perfectly normal, perfectly sweet."
+    }
+   ]
+  }
+ ]
+}

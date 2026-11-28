@@ -1,0 +1,61 @@
+{
+ "id": "zxtn-camp-016",
+ "minAge": 13,
+ "maxAge": 17,
+ "title": "Wilderness trek session",
+ "tags": [
+  "teen",
+  "health"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "Duffel packed, bug spray ready. Noor bunks next door.",
+ "choices": [
+  {
+   "label": "Try everything",
+   "hint": "fitness+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "fitness",
+     "delta": "4"
+    },
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "4"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "health",
+       "delta": "1"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Wilderness trek delivers. Noor and you return feral and happy."
+    }
+   ]
+  },
+  {
+   "label": "Find your thing",
+   "hint": "creativity+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "creativity",
+     "delta": "5"
+    },
+    {
+     "op": "outcome",
+     "tpl": "One activity clicks completely. A lifelong thread begins."
+    }
+   ]
+  }
+ ]
+}

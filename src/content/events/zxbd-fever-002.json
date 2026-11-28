@@ -1,0 +1,75 @@
+{
+ "id": "zxbd-fever-002",
+ "minAge": 18,
+ "maxAge": 60,
+ "title": "{{n.name}} is curious",
+ "tags": [
+  "family",
+  "love"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "call": "npc.anyCurious"
+ },
+ "text": {
+  "lets": [
+   {
+    "name": "n",
+    "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
+   }
+  ],
+  "template": "Laughter that lands like a touch. Dawn finds you still thinking about it. Questions with answers written all over your face. {{n.name}} keeps finding reasons to stand close."
+ },
+ "choices": [
+  {
+   "label": "Melt the rest",
+   "hint": "melt+",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "npc.melt",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "amt": "7",
+      "why": "a feverish evening"
+     }
+    },
+    {
+     "op": "call",
+     "fn": "npc.mem",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "line": "Curiosity, fully fed."
+     }
+    },
+    {
+     "op": "outcome",
+     "tpl": "{{n.name}} stops asking and starts showing."
+    }
+   ]
+  },
+  {
+   "label": "Spend the night",
+   "hint": "night+",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "sex.encounter",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      }
+     }
+    },
+    {
+     "op": "outcome",
+     "tpl": "Curiosity, answered thoroughly."
+    }
+   ]
+  }
+ ]
+}

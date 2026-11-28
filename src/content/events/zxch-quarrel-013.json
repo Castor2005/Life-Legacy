@@ -1,0 +1,55 @@
+{
+ "id": "zxch-quarrel-013",
+ "minAge": 18,
+ "maxAge": 60,
+ "title": "Two lovers one chair",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "The seating plan was a mistake. Everyone knows it.",
+ "choices": [
+  {
+   "label": "Seat them apart",
+   "hint": "peace+",
+   "effects": [
+    {
+     "op": "lovAdd",
+     "name": "\"Kenji\""
+    },
+    {
+     "op": "flag",
+     "key": "chain_quarrel",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Crisis deferred. Kenji takes the buffer seat gracefully."
+    }
+   ]
+  },
+  {
+   "label": "Let it burn",
+   "hint": "drama+",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "sex.addCorr",
+     "args": {
+      "delta": 3
+     }
+    },
+    {
+     "op": "flag",
+     "key": "chain_quarrel",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Sparks fly upward. The whole house watches, thrilled."
+    }
+   ]
+  }
+ ]
+}

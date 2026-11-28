@@ -1,0 +1,77 @@
+{
+ "id": "zxch-quarrel2-000",
+ "minAge": 18,
+ "maxAge": 60,
+ "title": "The quarrel finds you",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "p": "flags.chain_quarrel",
+  "eq": 1
+ },
+ "text": "Tears, then shouting, then the worst sound: silence. Rain keeps time on the windows.",
+ "choices": [
+  {
+   "label": "Judge fairly",
+   "hint": "wisdom+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "4"
+    },
+    {
+     "op": "set",
+     "path": "prestige",
+     "value": "s.prestige+(4)"
+    },
+    {
+     "op": "flag",
+     "key": "chain_quarrel",
+     "value": "99"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Solomon nods from somewhere. The house exhales."
+    }
+   ]
+  },
+  {
+   "label": "Pick a favorite",
+   "hint": "fire+",
+   "effects": [
+    {
+     "op": "branch",
+     "cond": {
+      "call": "npc.anyOwned"
+     },
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "7"
+      }
+     ],
+     "else": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "4"
+      }
+     ]
+    },
+    {
+     "op": "flag",
+     "key": "chain_quarrel",
+     "value": "99"
+    },
+    {
+     "op": "outcome",
+     "tpl": "One triumphs, one plots. The story is not over — it never is."
+    }
+   ]
+  }
+ ]
+}

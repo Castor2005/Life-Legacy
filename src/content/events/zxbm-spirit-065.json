@@ -1,0 +1,66 @@
+{
+ "id": "zxbm-spirit-065",
+ "minAge": 18,
+ "maxAge": 110,
+ "title": "Temple volunteering morning",
+ "tags": [
+  "adult-life",
+  "karma"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "Stillness teaches loudly. Otto walks the path beside you.",
+ "choices": [
+  {
+   "label": "Go deeper",
+   "hint": "karma+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "8"
+    },
+    {
+     "op": "stat",
+     "key": "stress",
+     "delta": "-6"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Temple volunteering reshapes the weeks. Otto notices the calm first."
+    }
+   ]
+  },
+  {
+   "label": "Serve others",
+   "hint": "karma+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "6"
+    },
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "4"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "karma",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Bowls filled, floors swept. Temple volunteering lives in the hands."
+    }
+   ]
+  }
+ ]
+}

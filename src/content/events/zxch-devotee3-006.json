@@ -1,0 +1,83 @@
+{
+ "id": "zxch-devotee3-006",
+ "minAge": 18,
+ "maxAge": 60,
+ "title": "Vesper asks for a night",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "all": [
+   {
+    "p": "flags.chain_devotee",
+    "eq": 2
+   },
+   {
+    "expr": "hasClaim(\"Vesper\")"
+   }
+  ]
+ },
+ "text": "Asked once, never repeated. Rain keeps time on the windows.",
+ "choices": [
+  {
+   "label": "Grant it fully",
+   "hint": "devotion+",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "sex.corr",
+     "args": {
+      "name": {
+       "expr": "\"Vesper\""
+      },
+      "delta": 8
+     }
+    },
+    {
+     "op": "kink",
+     "id": "devotion"
+    },
+    {
+     "op": "flag",
+     "key": "chain_devotee",
+     "value": "99"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Vesper weeps with gratitude. The bond is iron now."
+    }
+   ]
+  },
+  {
+   "label": "Grant it slowly",
+   "hint": "tease",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "sex.corr",
+     "args": {
+      "name": {
+       "expr": "\"Vesper\""
+      },
+      "delta": 4
+     }
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "6"
+    },
+    {
+     "op": "flag",
+     "key": "chain_devotee",
+     "value": "99"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Anticipation is its own sacrament. Vesper learns patience like prayer."
+    }
+   ]
+  }
+ ]
+}

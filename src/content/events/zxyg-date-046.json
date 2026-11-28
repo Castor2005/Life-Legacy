@@ -1,0 +1,78 @@
+{
+ "id": "zxyg-date-046",
+ "minAge": 18,
+ "maxAge": 29,
+ "title": "Otto museum wander",
+ "tags": [
+  "adult-life",
+  "love"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "partner": "single"
+ },
+ "text": "Nervous laughter, good signs.",
+ "choices": [
+  {
+   "label": "Ask them out",
+   "hint": "love+",
+   "effects": [
+    {
+     "op": "chance",
+     "p": "0.6",
+     "then": [
+      {
+       "op": "stat",
+       "key": "social",
+       "delta": "5"
+      },
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "4"
+      }
+     ],
+     "else": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "-2"
+      },
+      {
+       "op": "stat",
+       "key": "social",
+       "delta": "1"
+      }
+     ]
+    },
+    {
+     "op": "lovAdd",
+     "name": "\"Otto\""
+    },
+    {
+     "op": "outcome",
+     "tpl": "Otto says yes. The museum wander becomes a story."
+    }
+   ]
+  },
+  {
+   "label": "Slow burn",
+   "hint": "—",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "5"
+    },
+    {
+     "op": "lovAdd",
+     "name": "\"Otto\""
+    },
+    {
+     "op": "outcome",
+     "tpl": "Friends first, maybe more. Otto likes the pace."
+    }
+   ]
+  }
+ ]
+}

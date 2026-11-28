@@ -1,0 +1,81 @@
+{
+ "id": "zxtn-exam-085",
+ "minAge": 13,
+ "maxAge": 17,
+ "title": "Biology dissection test eve",
+ "tags": [
+  "teen",
+  "school"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "Study groups form like storm systems. Diego is stress-highlighting the textbook.",
+ "choices": [
+  {
+   "label": "Grind nightly",
+   "hint": "grades+",
+   "effects": [
+    {
+     "op": "set",
+     "path": "education.grades",
+     "value": "clamp(s.education.grades+(6))"
+    },
+    {
+     "op": "branch",
+     "cond": {
+      "expr": "s.stats.discipline>50"
+     },
+     "then": [
+      {
+       "op": "stat",
+       "key": "discipline",
+       "delta": "5"
+      }
+     ],
+     "else": [
+      {
+       "op": "stat",
+       "key": "stress",
+       "delta": "5"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Biology dissection test conquered. Diego owes you one for the notes."
+    }
+   ]
+  },
+  {
+   "label": "Study with Diego",
+   "hint": "social+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "6"
+    },
+    {
+     "op": "set",
+     "path": "education.grades",
+     "value": "clamp(s.education.grades+(3))"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "set",
+       "path": "education.grades",
+       "value": "clamp(s.education.grades+2)"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Half studying, half laughing. Biology dissection test still goes fine."
+    }
+   ]
+  }
+ ]
+}

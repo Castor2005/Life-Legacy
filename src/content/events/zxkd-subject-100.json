@@ -1,0 +1,87 @@
+{
+ "id": "zxkd-subject-100",
+ "minAge": 5,
+ "maxAge": 12,
+ "title": "Spelling bees pop quiz",
+ "tags": [
+  "kid",
+  "school"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "The classroom smells of glue and ambition. Jasper sits nearby.",
+ "choices": [
+  {
+   "label": "Go all in",
+   "hint": "grades+",
+   "effects": [
+    {
+     "op": "set",
+     "path": "education.grades",
+     "value": "clamp(s.education.grades+(5))"
+    },
+    {
+     "op": "branch",
+     "cond": {
+      "expr": "s.stats.smarts>55"
+     },
+     "then": [
+      {
+       "op": "stat",
+       "key": "smarts",
+       "delta": "3"
+      }
+     ],
+     "else": [
+      {
+       "op": "stat",
+       "key": "discipline",
+       "delta": "4"
+      }
+     ]
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "set",
+       "path": "education.grades",
+       "value": "clamp(s.education.grades+2)"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Spelling bees bends to your will. Jasper copies your notes."
+    }
+   ]
+  },
+  {
+   "label": "Help Jasper",
+   "hint": "social+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "6"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "set",
+       "path": "education.grades",
+       "value": "clamp(s.education.grades+2)"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "You explain it twice. Jasper gets it — and never forgets who helped."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "zxtn-exam-052",
+ "minAge": 13,
+ "maxAge": 17,
+ "title": "Physics lab practical week",
+ "tags": [
+  "teen",
+  "school"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "The honor roll glitters on the wall. Stellan is stress-highlighting the textbook.",
+ "choices": [
+  {
+   "label": "Grind nightly",
+   "hint": "grades+",
+   "effects": [
+    {
+     "op": "set",
+     "path": "education.grades",
+     "value": "clamp(s.education.grades+(6))"
+    },
+    {
+     "op": "branch",
+     "cond": {
+      "expr": "s.stats.discipline>50"
+     },
+     "then": [
+      {
+       "op": "stat",
+       "key": "discipline",
+       "delta": "5"
+      }
+     ],
+     "else": [
+      {
+       "op": "stat",
+       "key": "stress",
+       "delta": "7"
+      }
+     ]
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "set",
+       "path": "education.grades",
+       "value": "clamp(s.education.grades+2)"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Physics lab practical conquered. Stellan owes you one for the notes."
+    }
+   ]
+  },
+  {
+   "label": "Study with Stellan",
+   "hint": "social+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "4"
+    },
+    {
+     "op": "set",
+     "path": "education.grades",
+     "value": "clamp(s.education.grades+(3))"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "set",
+       "path": "education.grades",
+       "value": "clamp(s.education.grades+2)"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Half studying, half laughing. Physics lab practical still goes fine."
+    }
+   ]
+  }
+ ]
+}

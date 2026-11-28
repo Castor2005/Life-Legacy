@@ -1,0 +1,123 @@
+{
+ "id": "zxbd-confidant-012",
+ "minAge": 13,
+ "maxAge": 80,
+ "title": "Late night with {{n.name}}",
+ "tags": [
+  "family",
+  "social"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "count": {
+   "arr": "world.npcs",
+   "field": "alive",
+   "op": "eq",
+   "val": true,
+   "gte": 3
+  }
+ },
+ "text": {
+  "lets": [
+   {
+    "name": "n",
+    "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
+   }
+  ],
+  "template": "Rain needles the windows. Somewhere, a door closes softly. {{n.name}} ({{n.age}}) tells you things they tell no one else."
+ },
+ "choices": [
+  {
+   "label": "Hold the space",
+   "hint": "trust+",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "npc.bond",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "dt": "4",
+      "dg": "0"
+     }
+    },
+    {
+     "op": "call",
+     "fn": "npc.mem",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "line": "A late night of real talk."
+     }
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "4"
+    },
+    {
+     "op": "chance",
+     "p": "0.4",
+     "then": [
+      {
+       "op": "xp",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "{{n.name}} leaves lighter. So do you."
+    }
+   ]
+  },
+  {
+   "label": "Tease them open",
+   "hint": "melt+",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "npc.melt",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "amt": "5",
+      "why": "a daring night"
+     }
+    },
+    {
+     "op": "call",
+     "fn": "npc.mem",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "line": "Teased out of their shell."
+     }
+    },
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "3"
+    },
+    {
+     "op": "chance",
+     "p": "0.4",
+     "then": [
+      {
+       "op": "xp",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "{{n.name}} laughs despite themselves. Guards: lowered."
+    }
+   ]
+  }
+ ]
+}

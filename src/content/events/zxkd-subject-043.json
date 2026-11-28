@@ -1,0 +1,76 @@
+{
+ "id": "zxkd-subject-043",
+ "minAge": 5,
+ "maxAge": 12,
+ "title": "The water cycle reading circle",
+ "tags": [
+  "kid",
+  "school"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "A surprise worksheet lands on every desk. Cleo sits nearby.",
+ "choices": [
+  {
+   "label": "Go all in",
+   "hint": "grades+",
+   "effects": [
+    {
+     "op": "set",
+     "path": "education.grades",
+     "value": "clamp(s.education.grades+(5))"
+    },
+    {
+     "op": "branch",
+     "cond": {
+      "expr": "s.stats.smarts>55"
+     },
+     "then": [
+      {
+       "op": "stat",
+       "key": "smarts",
+       "delta": "4"
+      }
+     ],
+     "else": [
+      {
+       "op": "stat",
+       "key": "discipline",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "The water cycle bends to your will. Cleo copies your notes."
+    }
+   ]
+  },
+  {
+   "label": "Help Cleo",
+   "hint": "social+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "6"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "set",
+       "path": "education.grades",
+       "value": "clamp(s.education.grades+2)"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "You explain it twice. Cleo gets it — and never forgets who helped."
+    }
+   ]
+  }
+ ]
+}

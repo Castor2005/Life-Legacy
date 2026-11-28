@@ -1,0 +1,49 @@
+{
+ "id": "zxsr-wisdom-050",
+ "minAge": 60,
+ "maxAge": 120,
+ "title": "Felix asks about money",
+ "tags": [
+  "adult-life",
+  "karma"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "You earned this answer the hard way. Young eyes, old question.",
+ "choices": [
+  {
+   "label": "Tell the truth",
+   "hint": "karma+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "6"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Felix listens hard. Your answer about about money lands deep."
+    }
+   ]
+  },
+  {
+   "label": "Tell the story",
+   "hint": "social+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "4"
+    },
+    {
+     "op": "addFriend",
+     "name": "\"Felix\""
+    },
+    {
+     "op": "outcome",
+     "tpl": "One tale says it all. Felix retells it for years."
+    }
+   ]
+  }
+ ]
+}

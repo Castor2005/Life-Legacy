@@ -1,0 +1,67 @@
+{
+ "id": "zxch-locket2-003",
+ "minAge": 8,
+ "maxAge": 17,
+ "title": "The locket's matching half",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "p": "flags.chain_locket",
+  "eq": 1
+ },
+ "text": "Inside, a date — last year. You carry it with you for days.",
+ "choices": [
+  {
+   "label": "Ask grandmother",
+   "hint": "family+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "6"
+    },
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "3"
+    },
+    {
+     "op": "flag",
+     "key": "chain_locket",
+     "value": "2"
+    },
+    {
+     "op": "outcome",
+     "tpl": "She goes quiet, then tells everything. Some stories wait for asking."
+    }
+   ]
+  },
+  {
+   "label": "Bury it again",
+   "hint": "karma+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "5"
+    },
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "4"
+    },
+    {
+     "op": "flag",
+     "key": "chain_locket",
+     "value": "2"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Some doors stay shut. You sleep better for it."
+    }
+   ]
+  }
+ ]
+}

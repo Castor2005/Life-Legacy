@@ -1,0 +1,60 @@
+{
+ "id": "zxad-pta-016",
+ "minAge": 30,
+ "maxAge": 44,
+ "title": "Ellis recruits you for PTA",
+ "tags": [
+  "adult-life",
+  "social"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "The school group chat never rests. The bake sale industrial complex demands tribute.",
+ "choices": [
+  {
+   "label": "Chair the thing",
+   "hint": "prestige+",
+   "effects": [
+    {
+     "op": "set",
+     "path": "prestige",
+     "value": "s.prestige+(8)"
+    },
+    {
+     "op": "stat",
+     "key": "stress",
+     "delta": "5"
+    },
+    {
+     "op": "chance",
+     "p": "0.4",
+     "then": [
+      {
+       "op": "xp",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Ellis applauds your courage. The fundraiser triples its goal."
+    }
+   ]
+  },
+  {
+   "label": "Quiet helper",
+   "hint": "karma+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "6"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Setup crew, no spotlight. Ellis notices anyway."
+    }
+   ]
+  }
+ ]
+}

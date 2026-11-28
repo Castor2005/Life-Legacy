@@ -1,0 +1,92 @@
+{
+ "id": "zxbd-tidewatch-004",
+ "minAge": 13,
+ "maxAge": 80,
+ "title": "Dark weather, {{n.name}}",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "call": "fate.dark"
+ },
+ "text": {
+  "lets": [
+   {
+    "name": "n",
+    "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
+   }
+  ],
+  "template": "The sky sits on the rooftops. The week bends around this moment. The Will frowns on the world, and {{n.name}} feels it too."
+ },
+ "choices": [
+  {
+   "label": "Shelter together",
+   "hint": "bond+",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "npc.bond",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "dt": "5",
+      "dg": "0"
+     }
+    },
+    {
+     "op": "call",
+     "fn": "npc.melt",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "amt": "3",
+      "why": "shared shelter"
+     }
+    },
+    {
+     "op": "call",
+     "fn": "npc.mem",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "line": "Held each other through the dark."
+     }
+    },
+    {
+     "op": "outcome",
+     "tpl": "Dark outside, warm inside. {{n.name}} won't forget who stayed."
+    }
+   ]
+  },
+  {
+   "label": "Face it side by side",
+   "hint": "grit+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "4"
+    },
+    {
+     "op": "call",
+     "fn": "npc.bond",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "dt": "3",
+      "dg": "0"
+     }
+    },
+    {
+     "op": "outcome",
+     "tpl": "Jaws set, shoulders square. The dark blinks first."
+    }
+   ]
+  }
+ ]
+}

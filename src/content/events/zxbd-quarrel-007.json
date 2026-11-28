@@ -1,0 +1,107 @@
+{
+ "id": "zxbd-quarrel-007",
+ "minAge": 18,
+ "maxAge": 80,
+ "title": "Tension finds {{n.name}}",
+ "tags": [
+  "family",
+  "social"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "expr": "s.sex.haremTension>=40"
+ },
+ "text": {
+  "lets": [
+   {
+    "name": "n",
+    "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
+   }
+  ],
+  "template": "Cold war over breakfast. Rain keeps time on the windows. The household's jealous static discharges through {{n.name}} — slammed doors, pointed silence."
+ },
+ "choices": [
+  {
+   "label": "Talk it down",
+   "hint": "peace+",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "npc.bond",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "dt": "4",
+      "dg": "0"
+     }
+    },
+    {
+     "op": "sexset",
+     "path": "haremTension",
+     "value": "s.sex.haremTension-20"
+    },
+    {
+     "op": "call",
+     "fn": "npc.mem",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "line": "Talked down from the ledge."
+     }
+    },
+    {
+     "op": "outcome",
+     "tpl": "{{n.name}} exhales. The house unclenches."
+    }
+   ]
+  },
+  {
+   "label": "Let them stew",
+   "hint": "fire+",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "npc.bond",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "dt": "0",
+      "dg": "4"
+     }
+    },
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "-3"
+    },
+    {
+     "op": "call",
+     "fn": "npc.mem",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "line": "Left to stew. Noted."
+     }
+    },
+    {
+     "op": "chance",
+     "p": "0.4",
+     "then": [
+      {
+       "op": "xp",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "{{n.name}} remembers this. Oh, they remember."
+    }
+   ]
+  }
+ ]
+}

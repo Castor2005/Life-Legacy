@@ -1,0 +1,60 @@
+{
+ "id": "zxbm-craft-037",
+ "minAge": 18,
+ "maxAge": 110,
+ "title": "Making a birdhouse weekends",
+ "tags": [
+  "adult-life",
+  "creativity"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "The workshop smells of oil and pine. Stellan wants one for their hallway.",
+ "choices": [
+  {
+   "label": "Sell a few",
+   "hint": "money+",
+   "effects": [
+    {
+     "op": "money",
+     "amount": "600"
+    },
+    {
+     "op": "stat",
+     "key": "creativity",
+     "delta": "3"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "creativity",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "a birdhouse sells to strangers. Stellan takes three."
+    }
+   ]
+  },
+  {
+   "label": "Gift them",
+   "hint": "karma+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "7"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Handmade beats bought. a birdhouse grace three homes."
+    }
+   ]
+  }
+ ]
+}

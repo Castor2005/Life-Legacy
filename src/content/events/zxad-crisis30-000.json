@@ -1,0 +1,61 @@
+{
+ "id": "zxad-crisis30-000",
+ "minAge": 30,
+ "maxAge": 44,
+ "title": "The college weight at 35",
+ "tags": [
+  "adult-life",
+  "health"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "A quiet Tuesday triggers loud thoughts. Ellis calls it the reckoning. Ellis is thriving, annoyingly.",
+ "choices": [
+  {
+   "label": "New challenge",
+   "hint": "growth+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "6"
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "3"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "health",
+       "delta": "1"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "The college weight answered with action. Ellis signs up too."
+    }
+   ]
+  },
+  {
+   "label": "Gratitude audit",
+   "hint": "happiness+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "8"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Count the wins: health, Ellis, home. The college weight quiets down."
+    }
+   ]
+  }
+ ]
+}

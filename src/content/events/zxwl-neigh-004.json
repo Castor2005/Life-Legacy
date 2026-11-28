@@ -1,0 +1,59 @@
+{
+ "id": "zxwl-neigh-004",
+ "minAge": 18,
+ "maxAge": 110,
+ "title": "Nadia starts a tool library",
+ "tags": [
+  "adult-life",
+  "social"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "The group chat lights up. The street watches through curtains.",
+ "choices": [
+  {
+   "label": "Get involved",
+   "hint": "social+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "6"
+    },
+    {
+     "op": "addFriend",
+     "name": "\"Nadia\""
+    },
+    {
+     "op": "outcome",
+     "tpl": "Nadia becomes a real friend over starts a tool library fallout."
+    }
+   ]
+  },
+  {
+   "label": "Stay neutral",
+   "hint": "smarts+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "smarts",
+     "delta": "5"
+    },
+    {
+     "op": "chance",
+     "p": "0.4",
+     "then": [
+      {
+       "op": "xp",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Switzerland with a smile. The starts a tool library saga resolves itself."
+    }
+   ]
+  }
+ ]
+}

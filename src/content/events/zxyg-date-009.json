@@ -1,0 +1,78 @@
+{
+ "id": "zxyg-date-009",
+ "minAge": 18,
+ "maxAge": 29,
+ "title": "Liv coffee first date",
+ "tags": [
+  "adult-life",
+  "love"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "partner": "single"
+ },
+ "text": "The conversation flows past closing time.",
+ "choices": [
+  {
+   "label": "Ask them out",
+   "hint": "love+",
+   "effects": [
+    {
+     "op": "chance",
+     "p": "0.6",
+     "then": [
+      {
+       "op": "stat",
+       "key": "social",
+       "delta": "5"
+      },
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "5"
+      }
+     ],
+     "else": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "-1"
+      },
+      {
+       "op": "stat",
+       "key": "social",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "lovAdd",
+     "name": "\"Liv\""
+    },
+    {
+     "op": "outcome",
+     "tpl": "Liv says yes. The coffee first date becomes a story."
+    }
+   ]
+  },
+  {
+   "label": "Slow burn",
+   "hint": "—",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "5"
+    },
+    {
+     "op": "lovAdd",
+     "name": "\"Liv\""
+    },
+    {
+     "op": "outcome",
+     "tpl": "Friends first, maybe more. Liv likes the pace."
+    }
+   ]
+  }
+ ]
+}

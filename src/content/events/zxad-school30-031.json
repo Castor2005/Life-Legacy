@@ -1,0 +1,60 @@
+{
+ "id": "zxad-school30-031",
+ "minAge": 30,
+ "maxAge": 44,
+ "title": "Liam's kid aces the recital",
+ "tags": [
+  "adult-life",
+  "school"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "Front row seats, flowers ready. Your own kids watch how you react.",
+ "choices": [
+  {
+   "label": "Celebrate big",
+   "hint": "social+",
+   "effects": [
+    {
+     "op": "money",
+     "amount": "-(100)"
+    },
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "6"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Liam's kid glows. Your kids take notes on joy."
+    }
+   ]
+  },
+  {
+   "label": "Mentor yours",
+   "hint": "smarts+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "smarts",
+     "delta": "3"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "set",
+       "path": "education.grades",
+       "value": "clamp(s.education.grades+2)"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Inspired practice sessions. Your kids chase their own aces the recital."
+    }
+   ]
+  }
+ ]
+}

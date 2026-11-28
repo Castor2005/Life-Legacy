@@ -1,0 +1,60 @@
+{
+ "id": "zxtn-mentor-042",
+ "minAge": 13,
+ "maxAge": 17,
+ "title": "The debate coach takes notice",
+ "tags": [
+  "teen",
+  "school"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "A book pressed into your hands. Callum is jealous in the good way.",
+ "choices": [
+  {
+   "label": "Accept guidance",
+   "hint": "smarts+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "smarts",
+     "delta": "6"
+    },
+    {
+     "op": "addFriend",
+     "name": "\"Callum\""
+    },
+    {
+     "op": "outcome",
+     "tpl": "The debate coach opens doors. Callum gets pulled along too."
+    }
+   ]
+  },
+  {
+   "label": "Prove it solo",
+   "hint": "discipline+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "6"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "set",
+       "path": "education.grades",
+       "value": "clamp(s.education.grades+2)"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "You deliver anyway. The debate coach smiles like this was the plan."
+    }
+   ]
+  }
+ ]
+}

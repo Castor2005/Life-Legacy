@@ -1,0 +1,62 @@
+{
+ "id": "zxch-locket3-002",
+ "minAge": 8,
+ "maxAge": 17,
+ "title": "The locket's true owner",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "p": "flags.chain_locket",
+  "eq": 2
+ },
+ "text": "The matching half surfaces — in YOUR drawer. Dawn finds you still thinking about it.",
+ "choices": [
+  {
+   "label": "Give it away",
+   "hint": "karma+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "9"
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "6"
+    },
+    {
+     "op": "flag",
+     "key": "chain_locket",
+     "value": "99"
+    },
+    {
+     "op": "outcome",
+     "tpl": "The locket saga closes. What you gave returns triple."
+    }
+   ]
+  },
+  {
+   "label": "Keep it forever",
+   "hint": "keepsake",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "7"
+    },
+    {
+     "op": "flag",
+     "key": "chain_locket",
+     "value": "99"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Yours now, truly. Heirlooms choose their keepers."
+    }
+   ]
+  }
+ ]
+}

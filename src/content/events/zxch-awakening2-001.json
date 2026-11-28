@@ -1,0 +1,80 @@
+{
+ "id": "zxch-awakening2-001",
+ "minAge": 16,
+ "maxAge": 35,
+ "title": "The wanting grows teeth",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "p": "flags.chain_awake",
+  "eq": 1
+ },
+ "text": "You start noticing necks, wrists, voices. It settles into family lore.",
+ "choices": [
+  {
+   "label": "Indulge deeply",
+   "hint": "heat+",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "sex.addCorr",
+     "args": {
+      "delta": 4
+     }
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "6"
+    },
+    {
+     "op": "flag",
+     "key": "chain_awake",
+     "value": "99"
+    },
+    {
+     "op": "outcome",
+     "tpl": "No more pretending. The wanting has a seat at the table now."
+    }
+   ]
+  },
+  {
+   "label": "Channel it",
+   "hint": "art+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "creativity",
+     "delta": "7"
+    },
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "2"
+    },
+    {
+     "op": "flag",
+     "key": "chain_awake",
+     "value": "99"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Heat into work. The work has never been better."
+    }
+   ]
+  }
+ ]
+}

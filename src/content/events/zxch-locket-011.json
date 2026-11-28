@@ -1,0 +1,58 @@
+{
+ "id": "zxch-locket-011",
+ "minAge": 8,
+ "maxAge": 17,
+ "title": "The brass locket",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "It ticks faintly, or seems to. Ines found it first and handed it straight to you.",
+ "choices": [
+  {
+   "label": "Open it together",
+   "hint": "love+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "4"
+    },
+    {
+     "op": "lovAdd",
+     "name": "\"Ines\""
+    },
+    {
+     "op": "flag",
+     "key": "chain_locket",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "A photo of two kids grinning. Ines keeps the secret with you."
+    }
+   ]
+  },
+  {
+   "label": "Find the owner",
+   "hint": "karma+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "6"
+    },
+    {
+     "op": "flag",
+     "key": "chain_locket",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Asking around begins. The locket feels heavier already."
+    }
+   ]
+  }
+ ]
+}

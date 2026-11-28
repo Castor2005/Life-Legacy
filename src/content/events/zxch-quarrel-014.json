@@ -1,0 +1,66 @@
+{
+ "id": "zxch-quarrel-014",
+ "minAge": 18,
+ "maxAge": 60,
+ "title": "Two lovers one bed",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "Dinner cools. So does the mood.",
+ "choices": [
+  {
+   "label": "Seat them apart",
+   "hint": "peace+",
+   "effects": [
+    {
+     "op": "lovAdd",
+     "name": "\"Tariq\""
+    },
+    {
+     "op": "flag",
+     "key": "chain_quarrel",
+     "value": "1"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Crisis deferred. Tariq takes the buffer seat gracefully."
+    }
+   ]
+  },
+  {
+   "label": "Let it burn",
+   "hint": "drama+",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "sex.addCorr",
+     "args": {
+      "delta": 3
+     }
+    },
+    {
+     "op": "flag",
+     "key": "chain_quarrel",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Sparks fly upward. The whole house watches, thrilled."
+    }
+   ]
+  }
+ ]
+}

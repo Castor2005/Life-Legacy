@@ -1,0 +1,92 @@
+{
+ "id": "zxtn-exam-010",
+ "minAge": 13,
+ "maxAge": 17,
+ "title": "Finals season",
+ "tags": [
+  "teen",
+  "school"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "Study groups form like storm systems. Zola is stress-highlighting the textbook.",
+ "choices": [
+  {
+   "label": "Grind nightly",
+   "hint": "grades+",
+   "effects": [
+    {
+     "op": "set",
+     "path": "education.grades",
+     "value": "clamp(s.education.grades+(6))"
+    },
+    {
+     "op": "branch",
+     "cond": {
+      "expr": "s.stats.discipline>50"
+     },
+     "then": [
+      {
+       "op": "stat",
+       "key": "discipline",
+       "delta": "4"
+      }
+     ],
+     "else": [
+      {
+       "op": "stat",
+       "key": "stress",
+       "delta": "5"
+      }
+     ]
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "set",
+       "path": "education.grades",
+       "value": "clamp(s.education.grades+2)"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Finals conquered. Zola owes you one for the notes."
+    }
+   ]
+  },
+  {
+   "label": "Study with Zola",
+   "hint": "social+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "5"
+    },
+    {
+     "op": "set",
+     "path": "education.grades",
+     "value": "clamp(s.education.grades+(3))"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "set",
+       "path": "education.grades",
+       "value": "clamp(s.education.grades+2)"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Half studying, half laughing. Finals still goes fine."
+    }
+   ]
+  }
+ ]
+}

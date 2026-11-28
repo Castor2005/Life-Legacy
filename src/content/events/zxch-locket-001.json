@@ -1,0 +1,58 @@
+{
+ "id": "zxch-locket-001",
+ "minAge": 8,
+ "maxAge": 17,
+ "title": "The tin locket",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "It ticks faintly, or seems to. Wren found it first and handed it straight to you.",
+ "choices": [
+  {
+   "label": "Open it together",
+   "hint": "love+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "6"
+    },
+    {
+     "op": "lovAdd",
+     "name": "\"Wren\""
+    },
+    {
+     "op": "flag",
+     "key": "chain_locket",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "A photo of two kids grinning. Wren keeps the secret with you."
+    }
+   ]
+  },
+  {
+   "label": "Find the owner",
+   "hint": "karma+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "6"
+    },
+    {
+     "op": "flag",
+     "key": "chain_locket",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Asking around begins. The locket feels heavier already."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "id": "zxad-dinner-032",
+ "minAge": 30,
+ "maxAge": 44,
+ "title": "Ellis's wine tasting dinner",
+ "tags": [
+  "adult-life",
+  "social"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "Someone brings gossip as a side dish. Your partner Marco charms the table.",
+ "choices": [
+  {
+   "label": "Host next",
+   "hint": "social+",
+   "effects": [
+    {
+     "op": "money",
+     "amount": "-(150)"
+    },
+    {
+     "op": "stat",
+     "key": "social",
+     "delta": "5"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Your table, your rules. Ellis raves for weeks."
+    }
+   ]
+  },
+  {
+   "label": "Deep talk",
+   "hint": "happiness+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "4"
+    },
+    {
+     "op": "addFriend",
+     "name": "\"Ellis\""
+    },
+    {
+     "op": "outcome",
+     "tpl": "Ellis opens up past midnight. Real friendship, real wine."
+    }
+   ]
+  }
+ ]
+}

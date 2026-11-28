@@ -1,0 +1,95 @@
+{
+ "id": "zxbd-crush-010",
+ "minAge": 18,
+ "maxAge": 60,
+ "title": "{{n.name}} stops pretending",
+ "tags": [
+  "family",
+  "love"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "call": "npc.anyUninhibited"
+ },
+ "text": {
+  "lets": [
+   {
+    "name": "n",
+    "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
+   }
+  ],
+  "template": "The air goes strange and sweet. The house holds its breath. {{n.name}} looks at you like the room is empty except you."
+ },
+ "choices": [
+  {
+   "label": "Take them to bed",
+   "hint": "night+",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "sex.encounter",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      }
+     }
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "The door closes. The room goes quiet in the good way."
+    }
+   ]
+  },
+  {
+   "label": "Look them over",
+   "hint": "dossier",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "npc.dossier",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      }
+     }
+    },
+    {
+     "op": "call",
+     "fn": "npc.mem",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "line": "Looked at like that, in public."
+     }
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "You memorize them. They let you."
+    }
+   ]
+  }
+ ]
+}

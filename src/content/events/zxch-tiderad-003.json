@@ -1,0 +1,66 @@
+{
+ "id": "zxch-tiderad-003",
+ "minAge": 13,
+ "maxAge": 80,
+ "title": "The Will sings",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "call": "fate.radiant"
+ },
+ "text": "Every queue is short. Every light is green. Nobody else notices. You do. Strangers smile at you for no reason.",
+ "choices": [
+  {
+   "label": "Share the luck",
+   "hint": "karma+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "7"
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "6"
+    },
+    {
+     "op": "flag",
+     "key": "chain_tide",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Radiance shared is radiance doubled. The Will approves."
+    }
+   ]
+  },
+  {
+   "label": "Spend it all",
+   "hint": "joy+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "10"
+    },
+    {
+     "op": "set",
+     "path": "fame",
+     "value": "min(100,s.fame+(3))"
+    },
+    {
+     "op": "flag",
+     "key": "chain_tide",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "A golden week, burned at both ends. Worth it. Probably."
+    }
+   ]
+  }
+ ]
+}

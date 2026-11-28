@@ -1,0 +1,61 @@
+{
+ "id": "zxad-crisis30-020",
+ "minAge": 30,
+ "maxAge": 44,
+ "title": "The gray hairs at 35",
+ "tags": [
+  "adult-life",
+  "health"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "The mirror asks pointed questions. Idris calls it the reckoning. Idris is thriving, annoyingly.",
+ "choices": [
+  {
+   "label": "New challenge",
+   "hint": "growth+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "6"
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "3"
+    },
+    {
+     "op": "outcome",
+     "tpl": "The gray hairs answered with action. Idris signs up too."
+    }
+   ]
+  },
+  {
+   "label": "Gratitude audit",
+   "hint": "happiness+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "7"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "health",
+       "delta": "1"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Count the wins: health, Idris, home. The gray hairs quiets down."
+    }
+   ]
+  }
+ ]
+}

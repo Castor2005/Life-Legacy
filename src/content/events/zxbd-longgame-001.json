@@ -1,0 +1,119 @@
+{
+ "id": "zxbd-longgame-001",
+ "minAge": 14,
+ "maxAge": 80,
+ "title": "The long game with {{n.name}}",
+ "tags": [
+  "family",
+  "social"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "call": "npc.schemeHot"
+ },
+ "text": {
+  "lets": [
+   {
+    "name": "n",
+    "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
+   }
+  ],
+  "template": "The strings are invisible by now. Somewhere, a door closes softly. Months of remembered birthdays and well-timed favors. {{n.name}} is nearly, nearly yours."
+ },
+ "choices": [
+  {
+   "label": "Close it out",
+   "hint": "scheme+",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "npc.scheme",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "kind": "befriend",
+      "amt": "20"
+     }
+    },
+    {
+     "op": "call",
+     "fn": "npc.bond",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "dt": "5",
+      "dg": "0"
+     }
+    },
+    {
+     "op": "call",
+     "fn": "npc.mem",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "line": "Won over completely, at last."
+     }
+    },
+    {
+     "op": "chance",
+     "p": "0.4",
+     "then": [
+      {
+       "op": "xp",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "{{n.name}} is yours — friend, ally, asset."
+    }
+   ]
+  },
+  {
+   "label": "Twist to romance",
+   "hint": "scheme+",
+   "effects": [
+    {
+     "op": "call",
+     "fn": "npc.scheme",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "kind": "romance",
+      "amt": "18"
+     }
+    },
+    {
+     "op": "call",
+     "fn": "npc.melt",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "amt": "4",
+      "why": "the long game turns"
+     }
+    },
+    {
+     "op": "call",
+     "fn": "npc.mem",
+     "args": {
+      "name": {
+       "expr": "n.name"
+      },
+      "line": "The game changed shape."
+     }
+    },
+    {
+     "op": "outcome",
+     "tpl": "Friendship was the door. You walk through it."
+    }
+   ]
+  }
+ ]
+}

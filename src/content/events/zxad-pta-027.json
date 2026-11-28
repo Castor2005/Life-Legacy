@@ -1,0 +1,60 @@
+{
+ "id": "zxad-pta-027",
+ "minAge": 30,
+ "maxAge": 44,
+ "title": "Petra recruits you for PTA",
+ "tags": [
+  "adult-life",
+  "social"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "Volunteer signups fill in minutes. The bake sale industrial complex demands tribute.",
+ "choices": [
+  {
+   "label": "Chair the thing",
+   "hint": "prestige+",
+   "effects": [
+    {
+     "op": "set",
+     "path": "prestige",
+     "value": "s.prestige+(8)"
+    },
+    {
+     "op": "stat",
+     "key": "stress",
+     "delta": "6"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Petra applauds your courage. The fundraiser triples its goal."
+    }
+   ]
+  },
+  {
+   "label": "Quiet helper",
+   "hint": "karma+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "5"
+    },
+    {
+     "op": "chance",
+     "p": "0.4",
+     "then": [
+      {
+       "op": "xp",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Setup crew, no spotlight. Petra notices anyway."
+    }
+   ]
+  }
+ ]
+}
