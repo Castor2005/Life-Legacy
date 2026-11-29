@@ -14,7 +14,7 @@
 window.LL=(window.LL||{v:1,files:[]});
 window.__LL_AUTH_DONE=false;
 var PRELUDE_INTRO_MS=60000, PRELUDE_SHOWCASE_MS=2400;
-var preludePhase="intro", preludeShowcasing=false;
+var preludePhase="intro", preludeShowcasing=false, preludeAudible=false, preludeTapLock=0;
 var INTRO_SRC="src/audio/music/intro-overture.mp3", AUTH_SRC="src/audio/music/auth-nocturne.mp3";
 var INTRO_VOL=0.4, AUTH_VOL=0.22;
 var introEl=null, authEl=null;
@@ -47,7 +47,9 @@ function stageMusic(which){
   if(!want)return false;
   try{
     var target=which==="intro"?INTRO_VOL:AUTH_VOL;
-    try{ want.muted=false; }catch(e){}
+    /* before the unlock tap, never unmute: audible play() is rejected into
+     * stuck-paused. preludeGesture sets preludeAudible first, then calls here. */
+    try{ var _locked=(typeof preludeAudible!=="undefined"&&!preludeAudible&&!window.__LL_AUTH_DONE); if(!_locked)want.muted=false; }catch(e){}
     var p=want.play(); if(p&&p.catch)p.catch(function(){});
     var t=setInterval(function(){ try{
       if(want.volume>=target){ clearInterval(t); return; }
@@ -58,7 +60,18 @@ function stageMusic(which){
 /* first-gesture hook (called from music.js before the motif logic). Returns
  * true when the prelude consumed the gesture (intro/auth visible). */
 function preludeGesture(){
-  if(preludePhase==="intro"){ introShowcase(); return true; }
+  /* same click bubbles through veil + document listeners — handle once per tick */
+  try{ var _n=Date.now(); if(_n-preludeTapLock<50)return true; preludeTapLock=_n; }catch(e){}
+  if(preludePhase==="intro"){
+    if(!preludeAudible){
+      preludeAudible=true;
+      try{ preludeUnmute(); }catch(e){}
+      try{ stageMusic("intro"); }catch(e){}
+      try{ var v0=$("introVeil"); if(v0)v0.classList.add("peak"); }catch(e){}
+      return true;
+    }
+    introShowcase(); return true;
+  }
   if(preludePhase==="auth"){ stageMusic("auth"); return true; }
   return false;
 }
@@ -152,22 +165,35 @@ function introCanvas(){
     })();
   }catch(e){}
 }
-/* autoplay-policy-proof start: muted playback IS allowed before any gesture,
- * so the overture begins (silently) at load and unmutes on the first tap. */
+/* autoplay-proof start: try audible first (returning visitors whose browser
+ * trusts the domain just hear it, no click needed). If the browser rejects
+ * audible play, fall back to muted playback so the first tap only unmutes. */
 function preludeAutoStart(){
   if(!musicAllowed())return;
   var a=stageEl("intro"); if(!a)return;
   try{
-    /* try audible straight away (works once the browser trusts the domain);
-     * if it rejects, the first tap starts it via preludeUnmute/showcase. */
     a.muted=false; a.volume=INTRO_VOL;
-    var p=a.play(); if(p&&p.catch)p.catch(function(){});
-  }catch(e){}
+    var p=a.play();
+    if(p&&p.then){
+      p.then(function(){ preludeAudible=true; }).catch(function(){
+        try{ a.muted=true; var q=a.play(); if(q&&q.catch)q.catch(function(){}); }catch(e){}
+      });
+    }
+    setTimeout(function(){ try{ if(a&&!a.paused&&!a.muted)preludeAudible=true; }catch(e){} },600);
+  }catch(e){
+    try{ a.muted=true; var r=a.play(); if(r&&r.catch)r.catch(function(){}); }catch(e2){}
+  }
 }
 function preludeUnmute(){
+  preludeAudible=true;
   [introEl,authEl].forEach(function(a){
     if(!a)return;
-    try{ if(a.muted){ a.muted=false; if(a.paused){ var p=a.play(); if(p&&p.catch)p.catch(function(){}); } } }catch(e){}
+    try{
+      var target=(a===introEl?INTRO_VOL:AUTH_VOL);
+      if(a.volume<target)a.volume=target;
+      if(a.muted)a.muted=false;
+      if(a.paused){ var p=a.play(); if(p&&p.catch)p.catch(function(){}); }
+    }catch(e){}
   });
 }
 function preludeInit(){
@@ -177,7 +203,7 @@ function preludeInit(){
   try{ setTimeout(function(){ try{ var v=$("introVeil"); if(v&&preludePhase==="intro")v.classList.add("peak"); }catch(e){} },5000); }catch(e){}
   try{
     var v=$("introVeil"); if(!v){ introDismiss(); return; }
-    v.addEventListener("pointerdown",function(){ introShowcase(); });
+    v.addEventListener("pointerdown",function(){ try{ preludeGesture(); }catch(e){} });
     try{
       var unm=function(){ try{ preludeUnmute(); }catch(e){} };
       document.addEventListener("pointerdown",unm);
@@ -185,7 +211,7 @@ function preludeInit(){
     }catch(e){}
     document.addEventListener("keydown",function kd(e){
       if(preludePhase!=="intro")return;
-      introShowcase();
+      try{ preludeGesture(); }catch(e){}
     });
     if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     var core=document.querySelector(".intro-core");

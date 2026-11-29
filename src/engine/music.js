@@ -65,7 +65,10 @@ function applyMusic(){
     var preludeActive=false;
     try{ preludeActive=(typeof preludeStatus==="function"&&!window.__LL_AUTH_DONE&&preludeStatus().phase!=="done"); }catch(e){}
     if(musicOn()){
-      if(preludeActive){ try{ stageMusic(preludeStatus().phase); }catch(e){} }
+      /* prelude owns its legs until auth is done: preludeAutoStart already
+       * began the overture muted (autoplay-allowed). Calling stageMusic here
+       * would unmute before any gesture — rejected into stuck-paused. */
+      if(preludeActive){ }
       else{ ensureMusicEl(); musicPlay(); }
     }
     else{ if(llVeilEl){ try{llVeilEl.pause();}catch(e){} } if(llMusicEl){ try{ llMusicEl.pause(); }catch(e){} } try{ if(typeof stageMusic==="function")stageMusic(null); }catch(e){} }
