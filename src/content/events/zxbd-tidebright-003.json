@@ -17,7 +17,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Light that forgives everything. The week bends around this moment. The Will smiles, and everything with {{n.name}} turns to honey."
+  "template": "The kind of day songs lie about. It settles into family lore. The Will smiles, and everything with {{n.name}} turns to honey."
  },
  "choices": [
   {
@@ -51,17 +51,6 @@
      }
     },
     {
-     "op": "chance",
-     "p": "0.5",
-     "then": [
-      {
-       "op": "stat",
-       "key": "happiness",
-       "delta": "2"
-      }
-     ]
-    },
-    {
      "op": "outcome",
      "tpl": "{{n.name}} glows. You bottle the hour."
     }
@@ -86,6 +75,17 @@
      "op": "stat",
      "key": "social",
      "delta": "4"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
     },
     {
      "op": "outcome",

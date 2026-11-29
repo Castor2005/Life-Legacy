@@ -242,7 +242,30 @@ function yearlyHouseTick(silent) {
     if (h.rel !== 0 && rnd() < 0.4) h.rel += (h.rel > 0 ? -2 : 2);
     if (h.ally && h.rel < 20) { h.ally = false; houseChron("House " + h.name + " lets your alliance lapse — neglected friendships rot."); }
   }
+  try{ housePlayerFootprint(silent); }catch(e){}
   houseRecalcAll();
+}
+/* player milestones, woven into YOUR house chronicle (dynasty memoir feed) */
+function housePlayerFootprint(silent){
+  var H=housesEnsure(); if(!H||!S)return;
+  if(!H.pf||typeof H.pf!=="object")H.pf={kids:-1,married:"?",tier:-1,alive:true};
+  var pf=H.pf, kids=0, marr="single";
+  try{ kids=((S.relationships&&S.relationships.children)||[]).length; }catch(e){}
+  try{ marr=(S.relationships&&S.relationships.partner)?(S.relationships.partner.married?"married":"dating"):"single"; }catch(e){}
+  var tier=0; try{ tier=Math.floor((S.prestige||0)/200); }catch(e){}
+  if(pf.kids<0){ pf.kids=kids; pf.married=marr; pf.tier=tier; pf.alive=!!S.alive; return; }
+  if(S.alive&&!pf.alive){ houseChron(S.firstName+" "+S.lastName+" takes up the name of House "+S.lastName+" — the line unbroken."); pf.alive=true; }
+  if(kids>pf.kids){
+    var nm="a child"; try{ var ch=S.relationships.children[S.relationships.children.length-1]; if(ch&&ch.name)nm=ch.name; }catch(e){}
+    houseChron("Joy in House "+S.lastName+" — "+nm+" is born to "+S.firstName+".");
+  }
+  if(marr!==pf.married&&marr!=="single"){
+    var pn="?"; try{ pn=S.relationships.partner.name; }catch(e){}
+    houseChron(S.firstName+" weds "+pn+" — House "+S.lastName+" gains blood and banners.");
+  }
+  if(tier>pf.tier&&tier>=1)houseChron("House "+S.lastName+" climbs in the city's esteem (prestige "+S.prestige+").");
+  pf.kids=kids; pf.married=marr; pf.tier=tier;
+  if(!S.alive&&pf.alive){ houseChron("House "+S.lastName+" lays "+S.firstName+" to rest at "+S.age+" — sung, ledgered, unforgotten."); pf.alive=false; }
 }
 
 /* ---- player verbs (doAct cases call these) ---- */

@@ -1,47 +1,61 @@
 {
- "id": "ad-car-second",
- "minAge": 30,
- "maxAge": 44,
- "title": "Second car math",
- "tags": [
-  "adult-life",
-  "money"
- ],
- "weight": 1,
- "preconditions": {
-  "p": "relationships.children.length",
-  "gte": 1
- },
- "text": "Activities scatter across town. One car cannot be two places.",
- "choices": [
-  {
-   "label": "Buy the second",
-   "hint": "smarts+",
-   "effects": [
-    {
-     "op": "money",
-     "amount": "-(9000)"
-    },
-    {
-     "op": "outcome",
-     "tpl": "Used, reliable, scheduled like an airline. Chaos: managed."
-    }
-   ]
+  "id": "ad-car-second",
+  "minAge": 30,
+  "maxAge": 44,
+  "title": "Second car math",
+  "tags": [
+    "adult-life",
+    "money"
+  ],
+  "weight": 1,
+  "preconditions": {
+    "p": "relationships.children.length",
+    "gte": 1
   },
-  {
-   "label": "Carpool alliance",
-   "hint": "social+",
-   "effects": [
+  "text": "Activities scatter across town. One car cannot be two places.",
+  "choices": [
     {
-     "op": "stat",
-     "key": "social",
-     "delta": "6"
+      "label": "Buy the second",
+      "hint": "smarts+",
+      "effects": [
+        {
+          "op": "money",
+          "amount": "-(9000)"
+        },
+        {
+          "op": "outcome",
+          "tpl": "Used, reliable, scheduled like an airline. Chaos: managed."
+        },
+        {
+          "op": "branch",
+          "cond": {
+            "p": "money",
+            "lt": 0
+          },
+          "then": [
+            {
+              "op": "flag",
+              "key": "lf_debt",
+              "value": 1
+            }
+          ]
+        }
+      ]
     },
     {
-     "op": "outcome",
-     "tpl": "Three families rotate. Costs split, friendships sealed."
+      "label": "Carpool alliance",
+      "hint": "social+",
+      "effects": [
+        {
+          "op": "stat",
+          "key": "social",
+          "delta": "6"
+        },
+        {
+          "op": "outcome",
+          "tpl": "Three families rotate. Costs split, friendships sealed."
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

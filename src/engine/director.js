@@ -183,7 +183,7 @@ function applySceneFx(fx){
   if(clean.marry===true&&S.relationships.partner){ S.relationships.partner.married=true; S.relationships.partner.rel=100; S.prestige+=25; }
   if(clean.breakup===true&&S.relationships.partner){ pushLog(S.age,"\uD83D\uDC94","Split from "+S.relationships.partner.name+".","bad"); S.relationships.partner=null; S.stats.happiness=clamp100(S.stats.happiness-10); }
   if(clean.addChild){ var kc=kidDefault(clean.addChild,0); kc.rel=90; S.relationships.children.push(kc); S.prestige+=25; gainStat("happiness",10); }
-  if(clean.addPet){ S.relationships.pets.push({name:clean.addPet,type:"\uD83D\uDC3E",rel:80}); }
+  if(clean.addPet){ S.relationships.pets.push({name:clean.addPet,type:"\uD83D\uDC3E",rel:80,age:0}); }
   if(typeof clean.setJob==="string"){ var jj=jobById(clean.setJob); if(jj){ S.jobId=jj.id; S.salary=jj.pay; S.performance=60; S.ach.jobs++; } }
   if(clean.loseJob===true){ S.jobId="unemployed"; S.salary=0; }
   if(typeof clean.grantHouse==="string"){ for(var hi=0;hi<window.GDATA.houses.length;hi++) if(window.GDATA.houses[hi].id===clean.grantHouse){ S.assets.houseId=clean.grantHouse; S.assets.houseVal=window.GDATA.houses[hi].cost; S.assets.houseYears=0; S.prestige+=40; } }
@@ -338,6 +338,18 @@ function fallbackDirectorFx(inp){
   if(!Object.keys(fx).length){ fx.happiness=4; fx.stress=5; fx.prestige=5; notes.push("fate improvised"); }
   return {fx:fx,notes:notes};
 }
+/* v0.1.10.030 stories ledger: every staged scene becomes house legend.
+ * logStory() records title + outcome (cap 30, oldest dropped) at all four
+ * staging exits (direct staging, choice, custom move, custom-move fallback).
+ * Lazy S.stories — old saves and heirs start with an empty book. */
+function storyEnsure(){ try{ if(!S||!Array.isArray(S.stories))S.stories=[]; return S.stories; }catch(e){ return []; } }
+function logStory(title,outcome){
+  try{
+    var st=storyEnsure();
+    st.push({age:S.age,title:String(title||"Untitled").slice(0,80),outcome:String(outcome||"").slice(0,220)});
+    while(st.length>30)st.shift();
+  }catch(e){}
+}
 function openDirector(){
   if(!S||!S.alive){ toast("✨ Start or load a life first — Director needs a soul to direct."); return; }
   $("directorBox").classList.remove("hidden"); $("sceneBox").classList.add("hidden"); $("directorInput").value="";
@@ -432,6 +444,7 @@ async function runDirector(randomMode){
     var logBits="Directed scene: "+sceneCtx.title;
     if(immSum)logBits+=" ["+immSum+"]";
     pushLog(S.age,"🎬",logBits+" — "+String(sc.text).slice(0,220),"event");
+    try{ logStory(sceneCtx.title,sc.text); }catch(e){}
     $("sceneTitle").textContent="🎬 "+sceneCtx.title;
     $("sceneText").textContent=sc.text+(immSum?("\n\n⚖️ Immediate effects: "+immSum):"");
     var scSrcOut=$("sceneSources");
@@ -460,7 +473,7 @@ function paintScene(imgDesc){
   if(load){load.style.display="flex";load.onclick=null;load.style.cursor="";load.innerHTML="🎨 <span>Staging your scene…</span>";}
   if(!artEnabled()){ if(load)load.style.display="none"; return; }
   if(S&&S.age<18&&directorSexualMinor(lastSceneDesc)){ if(load){load.innerHTML="🖼️ <span>Scene art skipped — young character, story above.</span>";load.onclick=null;load.style.cursor="default";} return; }
-  var prompt="Ultra-photorealistic cinematic film still, real human photography, natural skin texture, realistic lighting, no cartoon no illustration no painting no text no watermark. Wide shot, full scene composition: everyone involved fully visible in their surroundings. NOT a close-up, NOT a headshot, NOT a single-person portrait, NOT a selfie. SCENE: "+lastSceneDesc.slice(0,350)+". Featuring "+S.firstName+" "+S.lastName+" ("+ageWord(S.age)+" "+raceLabel()+" "+subjWord(S)+", same face as always, "+attireFor()+"), everyone else as described; context: "+aiLogTail(1);
+  var prompt=artHead("Ultra-photorealistic cinematic film still, real human photography, natural skin texture, realistic lighting, no cartoon no illustration no painting no text no watermark")+". Wide shot, full scene composition: everyone involved fully visible in their surroundings. NOT a close-up, NOT a headshot, NOT a single-person portrait, NOT a selfie. SCENE: "+lastSceneDesc.slice(0,350)+". Featuring "+S.firstName+" "+S.lastName+" ("+ageWord(S.age)+" "+raceLabel()+" "+subjWord(S)+", same face as always, "+attireFor()+"), everyone else as described; context: "+aiLogTail(1);
   try{
     requestImage({prompt:prompt,negativePrompt:photoNeg(S.age<18?"beard, mustache, goatee, facial hair, tattoos":"")+", close-up, closeup, headshot, single person, selfie, face close-up",resolution:"768x512",guidanceScale:9,seed:(Date.now()+Math.floor(Math.random()*1e9))%2147483647}).then(function(r){
       if(my!==evImgToken)return;
@@ -485,6 +498,7 @@ async function resolveSceneChoice(idx,btn){
   }catch(e){ out="It happens."; }
   if(myGen!==lifeGen()){ btn.disabled=false; btn.innerHTML=old; return; }
   pushLog(S.age,"🎬",sceneCtx.title+" → "+ch.label+": "+out+(sum?" ["+sum+"]":""),"event");
+  try{ logStory(sceneCtx.title+" → "+ch.label,out); }catch(e){}
   toast(out+(sum?" ("+sum+")":"")); closeModal("directorModal");
   btn.disabled=false; btn.innerHTML=old; autosave(); render(); refreshDesc();
 }
@@ -505,8 +519,9 @@ async function resolveSceneCustom(){
     if(!o&&!sum){ var fb=fallbackDirectorFx(inp); sum=applySceneFx(fb.fx); o="Fate improvises around your move ("+fb.notes.join(", ")+")."; }
     var out=String(o||"Something happens.").slice(0,400);
     pushLog(S.age,"🎬",sceneCtx.title+" → \""+inp+"\": "+out+(sum?" ["+sum+"]":""),"event");
+    try{ logStory(sceneCtx.title+' → "'+inp+'"',out); }catch(e){}
     toast(out+(sum?" ("+sum+")":"")); closeModal("directorModal");
-  }catch(e){ if(myGen!==lifeGen()){ go.disabled=false; go.textContent=old; return; } var fb2=fallbackDirectorFx(inp); var s2=applySceneFx(fb2.fx); pushLog(S.age,"🎬",sceneCtx.title+" → custom move ("+(s2||"fate improvised")+").","event"); closeModal("directorModal"); }
+  }catch(e){ if(myGen!==lifeGen()){ go.disabled=false; go.textContent=old; return; } var fb2=fallbackDirectorFx(inp); var s2=applySceneFx(fb2.fx); pushLog(S.age,"🎬",sceneCtx.title+" → custom move ("+(s2||"fate improvised")+").","event"); try{ logStory(sceneCtx.title+" → custom move",s2||"fate improvised"); }catch(e){} closeModal("directorModal"); }
   go.disabled=false; go.textContent=old; autosave(); render(); refreshDesc();
 }
 // ---- death flow (one-way door: check -> request -> show screen -> heir) ----

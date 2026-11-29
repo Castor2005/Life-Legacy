@@ -1,46 +1,60 @@
 {
- "id": "sr-cabin-grandkids-2",
- "minAge": 62,
- "maxAge": 90,
- "title": "Cabin legacy",
- "tags": [
-  "adult-life",
-  "family"
- ],
- "weight": 1,
- "preconditions": {
-  "p": "relationships.grandkids.length",
-  "gte": 1
- },
- "text": "The cabin needs a new dock. Grandkids need a summer.",
- "choices": [
-  {
-   "label": "Build the dock",
-   "hint": "fitness+",
-   "effects": [
-    {
-     "op": "money",
-     "amount": "-(1500)"
-    },
-    {
-     "op": "outcome",
-     "tpl": "New dock, cannonballs resumed. Summer: saved."
-    }
-   ]
+  "id": "sr-cabin-grandkids-2",
+  "minAge": 62,
+  "maxAge": 90,
+  "title": "Cabin legacy",
+  "tags": [
+    "adult-life",
+    "family"
+  ],
+  "weight": 1,
+  "preconditions": {
+    "p": "relationships.grandkids.length",
+    "gte": 1
   },
-  {
-   "label": "Hire and supervise",
-   "hint": "smarts+",
-   "effects": [
+  "text": "The cabin needs a new dock. Grandkids need a summer.",
+  "choices": [
     {
-     "op": "money",
-     "amount": "-(2500)"
+      "label": "Build the dock",
+      "hint": "fitness+",
+      "effects": [
+        {
+          "op": "money",
+          "amount": "-(1500)"
+        },
+        {
+          "op": "outcome",
+          "tpl": "New dock, cannonballs resumed. Summer: saved."
+        }
+      ]
     },
     {
-     "op": "outcome",
-     "tpl": "Pros build, you direct. Supervision is an art."
+      "label": "Hire and supervise",
+      "hint": "smarts+",
+      "effects": [
+        {
+          "op": "money",
+          "amount": "-(2500)"
+        },
+        {
+          "op": "outcome",
+          "tpl": "Pros build, you direct. Supervision is an art."
+        },
+        {
+          "op": "branch",
+          "cond": {
+            "p": "money",
+            "lt": 0
+          },
+          "then": [
+            {
+              "op": "flag",
+              "key": "lf_debt",
+              "value": 1
+            }
+          ]
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

@@ -17,7 +17,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Luck dripping from the trees. The week bends around this moment. The Will smiles, and everything with {{n.name}} turns to honey."
+  "template": "Luck dripping from the trees. Rain keeps time on the windows. The Will smiles, and everything with {{n.name}} turns to honey."
  },
  "choices": [
   {
@@ -74,7 +74,7 @@
     {
      "op": "stat",
      "key": "social",
-     "delta": "5"
+     "delta": "6"
     },
     {
      "op": "chance",

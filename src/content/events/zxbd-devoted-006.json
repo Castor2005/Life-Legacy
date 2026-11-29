@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Messages answered before you ask. Dawn finds you still thinking about it. Quiet devotion, daily, without being asked. {{n.name}} runs your world smoother."
+  "template": "Messages answered before you ask. Nobody else notices. You do. Quiet devotion, daily, without being asked. {{n.name}} runs your world smoother."
  },
  "choices": [
   {
@@ -51,6 +51,17 @@
      }
     },
     {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
      "op": "outcome",
      "tpl": "{{n.name}} insists. You stop refusing. The household prospers."
     }
@@ -74,7 +85,7 @@
     {
      "op": "stat",
      "key": "happiness",
-     "delta": "4"
+     "delta": "5"
     },
     {
      "op": "call",
@@ -85,6 +96,17 @@
       },
       "line": "Praised until glowing."
      }
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
     },
     {
      "op": "outcome",

@@ -1,9 +1,8 @@
 /* LIFE & LEGACY — engine/dossier.js
- * v0.1.10 NPC DOSSIER (surpass-the-five, slice 2: CoT VIEW PERSON + BitLife
- * profile modals + Free Cities dossier pages, beaten).
- * One full-screen PERSON view per living soul: portrait, tags, BitLife-style
- * stat bars, personality pills, scheme/claim state, memories, and every
- * action in one place. Pure view + thin action dispatch (all mutations reuse
+ * v0.1.10 NPC DOSSIER (slice 2: person views).
+ * One full-screen PERSON view per living soul: portrait, tags, stat bars,
+ * personality pills, scheme/claim state, memories, and every action in one
+ * place. Pure view + thin action dispatch (all mutations reuse
  * the existing world/chat/ownership verbs) — SAVE shape untouched.
  * Load order = index.html order (after render, before intimacy).
  * Shared scope: classic scripts, globals (S, LL, GDATA). See src/content/index.json.
@@ -41,6 +40,7 @@ function dossierBars(n){
   var bars=[];
   try{ bars.push(statBar("🤝 Friendship",Math.round(n.rel||0),"")); }catch(e){}
   try{ bars.push(statBar("🛡️ Trust",dossierTrust(n),"")); }catch(e){}
+  try{ var _fr2=(typeof npcFearEnsure==="function")?npcFearEnsure(n):0; if(_fr2>=10)bars.push(statBar("😨 Fear",Math.round(_fr2),"stress")); }catch(e){}
   try{ bars.push(statBar("🔥 Spark",dossierSpark(n),"fame")); }catch(e){}
   try{
     if(n.scheme&&n.scheme.kind&&n.scheme.prog>0&&n.scheme.prog<100)
@@ -167,14 +167,16 @@ function dossierRender(){
       +(log.length?chatMD(log.join("\n")):"No moments yet. Make some — gifts, talks, trouble.")+'</small></div></div>';
     h+='<div class="slot"><div class="grow"><b>💬 Words exchanged</b><small>'
       +esc(String(((n.chat||[]).length||0))+" chat turns kept")+'</small></div></div>';
+    h+='<div class="rowbtns"><button class="mini" onclick="dossierEditMem()">✏️ Edit memory</button></div>';
   }else{
     var sc=null; try{ sc=(typeof npcSchemeEnsure==="function")?npcSchemeEnsure(n):n.scheme; }catch(e){}
     if(sc&&sc.kind&&sc.prog>0)
       h+='<div class="slot"><div class="grow"><b>📈 Active scheme: '+esc(sc.kind)+'</b><small>'+Math.round(sc.prog)+'% — push it below.</small><div class="relbar"><i style="width:'+Math.round(sc.prog)+'%"></i></div></div></div>';
-    else h+='<div class="slot"><div class="grow"><b>📈 No scheme running</b><small>Start a long game below — befriend them into devotion, or romance them into surrender.</small></div></div>';
+    else h+='<div class="slot"><div class="grow"><b>📈 No scheme running</b><small>Start a long game below — befriend them into devotion, romance them into surrender, or ruin them slowly.</small></div></div>';
     h+='<div class="rowbtns">'
       +'<button class="mini" onclick="dossierAct(\'scheme-befriend\')">🤝 Push befriend scheme</button>'
       +'<button class="mini" onclick="dossierAct(\'scheme-romance\')">🔥 Push romance scheme</button>'
+      +'<button class="mini" onclick="dossierAct(\'scheme-ruin\')">🗡️ Push ruin scheme</button>'
       +'</div>';
   }
   body.innerHTML=h;
@@ -188,6 +190,7 @@ function dossierActions(n,heart){
   if((n.rel||0)>=60)h+='<button class="mini" onclick="dossierAct(\'loan\')">💵 Loan</button>';
   if(S&&S.age>=16)h+='<button class="mini" onclick="dossierAct(\'scheme-befriend\')">🤝 Befriend</button>';
   if(S&&S.age>=16)h+='<button class="mini" onclick="dossierAct(\'scheme-romance\')">🔥 Seduce</button>';
+  if(S&&S.age>=16)h+='<button class="mini" onclick="dossierAct(\'scheme-ruin\')">🗡️ Ruin</button>';
   if(S&&S.age>=18)h+='<button class="mini" onclick="dossierAct(\'night\')">🔥 Night</button>';
   if(S&&S.age>=18)h+='<button class="mini" onclick="dossierAct(\'group\')" title="Bring them plus your other lovers">🌹 Group night</button>';
   if(heart)h+='<button class="mini" onclick="dossierAct(\'paint\')">📸 Paint</button>';
@@ -209,13 +212,15 @@ function dossierAct(kind){
       if(typeof wLoan==="function"&&kind==="loan")wLoan(n.id);
       dossierRender(); return;
     }
-    if(kind==="scheme-befriend"||kind==="scheme-romance"){
-      dossierScheme(n,kind==="scheme-romance"?"romance":"befriend");
+    if(kind==="scheme-befriend"||kind==="scheme-romance"||kind==="scheme-ruin"){
+      dossierScheme(n,kind==="scheme-romance"?"romance":(kind==="scheme-ruin"?"ruin":"befriend"));
       dossierRender(); return;
     }
   }catch(e){ toast("That didn't land. Try again."); }
 }
 window.dossierAct=dossierAct;
+function dossierEditMem(){ var n=dossierFind(dossierNpcId); if(!n||!n.alive)return; closeModal("dossierModal"); openChat(n.id); setTimeout(function(){ try{ var d=$("chatSetDetails"); if(d)d.open=true; var m=$("chatMem"); if(m)m.focus(); }catch(e){} },200); }
+window.dossierEditMem=dossierEditMem;
 /* Targeted long-game on THIS soul (same math as the tab verbs, but aimed —
  * the tab verbs pick their own mark). Old saves safe: scheme object is lazy. */
 function dossierScheme(n,kind){
@@ -223,6 +228,32 @@ function dossierScheme(n,kind){
   if(S.age<16){ toast("🔥 Come back at 16."); return; }
   try{
     var soc=(S.stats&&S.stats.social)||0;
+    /* ruin is a different animal: no befriending, no melting — just dirt, whispers, collapse */
+    if(kind==="ruin"){
+      var rpw=8+(soc>55?8:0)+(((S.stats&&S.stats.smarts)||0)>60?6:0);
+      try{ if(hasTrait("deceitful"))rpw+=8; }catch(e0){}
+      var rres=(typeof schemePush==="function")?schemePush(n,"ruin",rpw):0;
+      try{ if(typeof npcMem==="function")npcMem(n,"You started digging into their life."); }catch(e0b){}
+      if(rres==="complete"){
+        n.money=Math.round((n.money||0)*0.5); n.jobId="unemployed"; n.rel=0; n.role="rival"; n.note="Destroyed by your long game — has nothing left.";
+        try{ n.fear=clamp100(((typeof npcFearEnsure==="function")?npcFearEnsure(n):(n.fear||0))+20); }catch(e0b2){}
+        try{ if(typeof wPushRel==="function")wPushRel(n); }catch(e0c){}
+        try{ if(typeof npcAgentLearn==="function")npcAgentLearn(n,"You ruined them completely. They fled with nothing."); }catch(e0d){}
+        try{ if(typeof hookAdd==="function")hookAdd(n.name,"Ruined by your long game — the dirt you dug up."); }catch(e0e){}
+        S.prestige=(S.prestige||0)+10; S.stats.karma=clamp100(S.stats.karma-10);
+        pushLog(S.age,"🗡️","Ruin scheme COMPLETE: "+n.name+" loses work, savings, standing. Whispers did what knives couldn't. (+10 prestige, −10 karma)","event");
+      }else if(rres==="risk"){
+        S.stats.karma=clamp100(S.stats.karma-4); n.rel=clamp100((n.rel||50)-6);
+        try{ n.fear=clamp100(((typeof npcFearEnsure==="function")?npcFearEnsure(n):(n.fear||0))+10); }catch(e0b3){}
+        try{ if(typeof wPushRel==="function")wPushRel(n); }catch(e0f){}
+        pushLog(S.age,"🎭",n.name+" smells the smear campaign (ruin "+Math.round((n.scheme&&n.scheme.prog)||0)+"%). They hate you for it — and they're watching.","bad");
+      }else{
+        pushLog(S.age,"🗡️","Ruin scheme vs "+n.name+": "+Math.round((n.scheme&&n.scheme.prog)||0)+"% — ledgers copied, friends turned, stories planted. Patience.","event");
+      }
+      try{ autosave(); }catch(e0g){}
+      try{ if(typeof render==="function")render(); }catch(e0h){}
+      return;
+    }
     var pw=(kind==="befriend")?(8+(soc>55?10:0)):14;
     try{ if(hasTrait("gregarious")&&kind==="befriend")pw+=8; }catch(e){}
     try{ if(hasTrait("charming")||hasTrait("beautiful"))pw+=4; }catch(e){}
@@ -256,6 +287,7 @@ function wCardMatch(n){
     if(wFilter==="friends")return n.role==="friend";
     if(wFilter==="family")return n.role==="parent"||n.role==="child"||n.role==="sibling"||n.role==="grandparent"||n.role==="partner";
     if(wFilter==="work")return n.role==="colleague"||n.role==="mentor";
+    if(wFilter==="neighbors")return n.role==="neighbor";
     if(wFilter==="rivals")return n.role==="rival";
   }catch(e){}
   return true;

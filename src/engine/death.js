@@ -34,6 +34,32 @@ function computeRibbon(){
 function heirCandidates(){
   return S.relationships.children.map(function(c,i){return {i:i,name:c.name,age:c.age};}).filter(function(c){return c.age>=18;});
 }
+/* ---- succession laws (v0.1.10.005): who inherits, how the pot splits ----
+ * equal (default): the will/no-will pot splits evenly across all children;
+ *   heir = named adult or eldest adult. eldest: the eldest adult child is the
+ *   FORCED heir (naming ignored) with a double share. chosen: the named heir
+ *   (or eldest adult until one is named) takes a double share. All lazy on
+ *   S.succLaw — old saves read "equal", no migration. */
+function succLaw(){ try{ var l=S&&S.succLaw; return (l==="eldest"||l==="chosen")?l:"equal"; }catch(e){ return "equal"; } }
+function succLawName(l){ return l==="eldest"?"👴 Primogeniture":(l==="chosen"?"👑 Designated heir":"⚖️ Equal shares"); }
+function succLawDesc(l){ return l==="eldest"?"Eldest adult child inherits — forced heir, double share.":(l==="chosen"?"Your named heir takes a double share (name one below).":"The estate splits evenly among all children."); }
+function setSuccLaw(l){
+  if(!S||!S.alive)return;
+  if(l!=="eldest"&&l!=="chosen")l="equal";
+  if(S.age<18){ toast("🔒 Succession law is set at 18 — the courts won't hear a minor."); return; }
+  if(succLaw()===l){ toast(succLawName(l)+" is already the law of House "+S.lastName+"."); return; }
+  if(S.money<1000){ toast("💸 Lawyers want $1,000 to rewrite succession."); return; } S.money-=1000;
+  var from=succLaw(); S.succLaw=l;
+  /* the effective heir under the NEW law is honored; everyone else grumbles */
+  var effHeirs=heirCandidates(), effIdx=(effHeirs.length?effHeirs[0].i:-1);
+  if(l!=="eldest"&&S.heirId!==null&&S.relationships.children[S.heirId]&&S.relationships.children[S.heirId].age>=18)effIdx=S.heirId;
+  var others=(S.relationships.children||[]).filter(function(c,k){ return k!==effIdx; });
+  if(l!=="equal"){ others.forEach(function(c){ c.rel=clamp100(c.rel-8); }); }
+  else { (S.relationships.children||[]).forEach(function(c){ c.rel=clamp100(c.rel+5); }); }
+  pushLog(S.age,"⚖️","Succession law of House "+S.lastName+": "+succLawName(from)+" → "+succLawName(l)+". "+succLawDesc(l)+(l!=="equal"?" The passed-over grumble. (−8 bond)":" Everyone breathes easier. (+5 bond)")+" −$1,000 lawyer fee.","event");
+  try{ openDynasty(); }catch(e){}
+  autosave(); render();
+}
 /* shareable legend: plain-text life summary for clipboard */
 function legacyText(){
   var rib=computeRibbon(), peakNW=netWorth();
@@ -90,7 +116,7 @@ function showDeath(){
   $("obitEl").textContent="🖋️ The biographer is writing your obituary…";
   var heirs=heirCandidates();
   var hb=$("heirBtn");
-  if(heirs.length){ hb.style.display=""; var plan0=heirPlan(); hb.textContent="👑 Continue as "+plan0.c.name.split(" ")[0]+" (age "+plan0.c.age+") — inherits "+fmt$(plan0.inherit)+(plan0.uwCash>0?" + "+fmt$(plan0.uwCash)+" stash":"")+(plan0.company?" + the family company":""); }
+  if(heirs.length){ hb.style.display=""; var plan0=heirPlan(); hb.textContent="👑 Continue as "+plan0.c.name.split(" ")[0]+" (age "+plan0.c.age+") — inherits "+fmt$(plan0.inherit)+(plan0.uwCash>0?" + "+fmt$(plan0.uwCash)+" stash":"")+(plan0.company?" + the family company":"")+(plan0.artifacts&&plan0.artifacts.length?" + "+plan0.artifacts.length+" treasures":""); }
   else hb.style.display="none";
   $("deathStats").innerHTML=
     '<div><small>Net worth</small><b>'+fmt$(netWorth())+'</b></div>'
@@ -115,14 +141,32 @@ function showDeath(){
     +'<div><small>Corruption</small><b>'+corr+'/100 😈</b></div>'
     +'<div><small>Crimes · Record</small><b>'+S.crime+' · '+S.record+'</b></div>'
     +'<div><small>Nemesis</small><b>'+nemLine+'</b></div>'
+    +deathLedgerStories()
     +(miles.length?'<div style="grid-column:1/-1"><small>Remembered for</small><b>'+esc(miles.map(function(m){return m.text;}).join(" · ").slice(0,220))+'</b></div>':"");
   window.scrollTo(0,0);
   writeObituary(rib);
 }
+/* v0.1.10.031 legends live on: the death screen remembers staged stories —
+ * the AI obituary is told the legend, and the lifetime ledger lists the
+ * staged-story count + latest title. Empty book, empty lines: no-ops. */
+function storyLegendLine(){
+  try{
+    var st=(S&&S.stories)||[]; if(!st.length)return "";
+    return "Their legend includes: "+st.slice(-3).map(function(s){ return s.title; }).join("; ").slice(0,180)+".";
+  }catch(e){ return ""; }
+}
+function deathLedgerStories(){
+  try{
+    var st=(S&&S.stories)||[]; if(!st.length)return "";
+    var last=st[st.length-1];
+    return '<div><small>📖 Stories</small><b>'+st.length+' staged · latest: '+esc(String(last.title).slice(0,60))+'</b></div>';
+  }catch(e){ return ""; }
+}
 async function writeObituary(rib){
   var el=$("obitEl"), myGen=lifeGen();
+  var legend=""; try{ legend=storyLegendLine(); }catch(e){}
   try{
-    await aiText({instruction:aiPrompt("TASK: Write a 2-sentence obituary for this character (second person for sentence 1, epic for sentence 2), honoring ribbon \""+rib.name+"\" ("+rib.desc+"). Then an epitaph line starting with \"Epitaph:\". No preamble."),
+    await aiText({instruction:aiPrompt("TASK: Write a 2-sentence obituary for this character (second person for sentence 1, epic for sentence 2), honoring ribbon \""+rib.name+"\" ("+rib.desc+"). "+(legend?("Remember their staged legend — "+legend+" "):"")+"Then an epitaph line starting with \"Epitaph:\". No preamble."),
       onChunk:function(d){ if(myGen===lifeGen())el.textContent=d.fullTextSoFar; }});
     if(myGen!==lifeGen())return;
   }catch(e){ if(myGen!==lifeGen())return; el.textContent='"'+S.firstName+" "+S.lastName+", "+rib.name.toLowerCase()+": "+rib.desc+'"'; }
@@ -130,11 +174,15 @@ async function writeObituary(rib){
 function heirPlan(){
   var heirs=heirCandidates();
   if(!heirs.length)return null;
-  var idx=(S.heirId!==null&&S.relationships.children[S.heirId]&&S.relationships.children[S.heirId].age>=18)?S.heirId:heirs[0].i;
+  var law=succLaw(), idx;
+  if(law==="eldest"){ idx=heirs[0].i; }
+  else { idx=(S.heirId!==null&&S.relationships.children[S.heirId]&&S.relationships.children[S.heirId].age>=18)?S.heirId:heirs[0].i; }
   var c=S.relationships.children[idx];
   var gross=netWorth();
   var n=Math.max(1,S.relationships.children.length);
-  var frac=(S.will?0.9:0.65)/n;
+  /* succession shares: equal splits the pot n ways; eldest/chosen give the heir a double share */
+  var heirShares=(law==="equal")?1:2, totalShares=heirShares+Math.max(0,n-1);
+  var frac=(S.will?0.9:0.65)*heirShares/totalShares;
   var keepHouse=S.will?S.assets.houseId:"none";
   var keepHouseVal=S.will?(S.assets.houseVal||0):0;
   /* Estate + car pass to the heir only with a will (matches README); without one the car stays in the split estate. */
@@ -146,8 +194,10 @@ function heirPlan(){
   var uwOld=S.underworld, uwCash=(uwOld&&uwOld.rank>=1&&!uwOld.retired)?Math.round(uwOld.stash*0.5):0;
   var uwKeep=(uwOld&&uwOld.rank>=2&&!uwOld.retired)?{rank:Math.max(0,uwOld.rank-2),rep:40,stash:0,territory:Math.round(uwOld.territory/2),crew:uwOld.crew.slice(0,3).map(function(m){return {name:m.name,skill:Math.max(1,m.skill-1)};}),prisonRep:0,retired:false}:null;
   var groomPts=(S.groomed&&S.groomed.idx===idx)?S.groomed.pts:0;
-  return {idx:idx,c:c,gross:gross,n:n,frac:frac,inherit:inherit,
+  var artKeep=(S.artifacts||[]).filter(function(o){ return o&&artifactDef(o.id); }).slice(0,8);
+  return {idx:idx,c:c,gross:gross,n:n,frac:frac,inherit:inherit,law:law,
     keepHouse:keepHouse,keepHouseVal:keepHouseVal,keepCar:keepCar,keepCarVal:keepCarVal,
+    artifacts:artKeep,
     newPrestige:Math.round(S.prestige*0.7)+(S.will?15:0)+groomPts*5,
     newFame:Math.min(25,Math.round((S.fame||0)*0.25)),
     renown:S.renown,oldPrestige:S.prestige,oldFame:(S.fame||0),old:S,
@@ -218,18 +268,21 @@ async function continueAsHeir(){
     stats:st,stress:15,fame:plan.newFame,followers:0,prestige:plan.newPrestige,renown:plan.renown,
     traits:traits,lifestyle:"none",major:"General",scholarship:false,
     background:old.background||"humble",childhood:"none",
-    ambition:(!old.ambitionDone&&old.ambition&&old.ambition!=="none")?old.ambition:"none",ambitionDone:false,
+    ambition:(!old.ambitionDone&&old.ambition&&old.ambition!=="none")?old.ambition:"none",ambitionDone:false,ambCustom:(!old.ambitionDone&&old.ambition==="custom"&&old.ambCustom&&old.ambCustom.stat)?{stat:old.ambCustom.stat}:null,
     fate:{nemesis:inhNem,nemHeat:inhNem?30:0,nemBeats:0,ill:false,trust:plan.inherit>=50000},
     dob:"",region:old.region||"",customBg:"",customBgDone:true,
     focusList:buildFocusList(old.year-page,old.background||"humble"),customFocuses:[],lastFocusAI:0,
-    money:plan.inherit+(plan.uwCash||0),debt:0,salary:0,jobId:"unemployed",jobLevel:1,performance:50,business:null,company:plan.company||null,underworld:plan.underworld||null,groomed:null,
+    money:plan.inherit+(plan.uwCash||0),debt:0,salary:0,jobId:"unemployed",jobLevel:1,performance:50,business:null,company:plan.company||null,underworld:plan.underworld||null,groomed:null,artifacts:(plan.artifacts||[]).slice(),district:old.district||"hometown",tastes:old.tastes?{like:(old.tastes.like||[]).slice(0,3),avoid:(old.tastes.avoid||[]).slice(0,3)}:null,
     education:{stage:"Adult",grades:clamp(70+Math.round(old.prestige/30)),highest:page>=24?"college":"none",inCollege:false,collegeYears:0},
     relationships:R,
     assets:{houseId:plan.keepHouse,carId:plan.keepCar,stocks:0,crypto:0,savings:0,houseVal:plan.keepHouseVal,carVal:plan.keepCarVal,houseYears:0,shares:{}},
-    heirId:null,will:false,ach:{vacations:0,jobs:0,partners:0,feasts:0,crimes:0,wishes:0},
+    traditions:((old.traditions||[]).slice()),
+    branches:((old.branches||[]).map(function(b){ return {name:b.name,founder:b.founder,year:b.year}; })),
+    heirId:null,will:false,succLaw:(old.succLaw||"equal"),ach:{vacations:0,jobs:0,partners:0,feasts:0,crimes:0,wishes:0},
     flags:{student:false,retired:false,memoir:false,hasWill:false,inJail:0,homeless:false,noBad:old.flags.noBad,infiniteStats:old.flags.infiniteStats,unfiltered:true,ageless:false,undying:false,everYouth:false,joyful:false,blessed:false,goldenTouch:false,charming:false,community:false,grad:false,heirLegacy:null},
     perYear:{},log:old.log.slice(-40),alive:true,deathCause:"",totalEarned:0,crime:0,record:0,heat:0,promoY:0,netHist:[],hapHist:[],year:old.year,customEvents:0,
-    world:old.world,houses:old.houses||null,dynasty:{gen:((old.dynasty&&old.dynasty.gen)||1)+1,founded:(old.dynasty&&old.dynasty.founded)||old.year},chatImg:old.chatImg||{style:"cine",res:"512x512"}};
+    world:old.world,houses:old.houses||null,dynasty:{gen:((old.dynasty&&old.dynasty.gen)||1)+1,founded:(old.dynasty&&old.dynasty.founded)||old.year,
+      ledger:(((old.dynasty&&old.dynasty.ledger)||[]).concat([{g:((old.dynasty&&old.dynasty.gen)||1),n:old.firstName+" "+old.lastName,a:old.age,p:old.prestige,k:(old.relationships.children||[]).length,c:old.deathCause||""}]).slice(-25))},chatImg:old.chatImg||{style:"cine",res:"512x512"}};
   /* GENETICS PATCH: the heir's own genome (stored on the kid record at birth,
    * or drawn fresh from the two bloodlines for pre-patch kids). */
   try{ if(plan.c&&plan.c.genes)S.genes=plan.c.genes;
@@ -237,7 +290,7 @@ async function continueAsHeir(){
     genesEnsure(); }catch(e){}
   applyBuildMods(S); applyAppearanceMods(S); sanitizeApForAge(); sexEnsure();
   if(old.sex&&old.sex.corruption>=60){ S.prestige=Math.max(0,S.prestige-15); pushLog(S.age,"🥀","Whispers follow House "+ln+" — your parent's appetites were an open secret. (-15 prestige)","bad"); }
-  pushLog(S.age,"👑","House "+ln+" endures! You are now "+fn+" "+ln+", age "+page+". You inherit "+fmt$(plan.inherit)+" of a "+fmt$(plan.gross)+" estate"+(plan.keepHouse!=="none"?" plus the family estate and car":"")+". "+(plan.n>1?"The rest is split among "+(plan.n-1)+" sibling"+(plan.n>2?"s":"")+". ":"")+(hadWill?"The will held — orderly succession. (+15 prestige)":"No will — lawyers took their cut.")+" Dynasty prestige carries on.","milestone");
+  pushLog(S.age,"👑","House "+ln+" endures! You are now "+fn+" "+ln+", age "+page+". You inherit "+fmt$(plan.inherit)+" of a "+fmt$(plan.gross)+" estate"+(plan.keepHouse!=="none"?" plus the family estate and car":"")+". "+(plan.n>1?((plan.law&&plan.law!=="equal")?("Double share by "+(plan.law==="eldest"?"primogeniture":"designation")+" — the rest splits among "+(plan.n-1)+" sibling"+(plan.n>2?"s":"")+". "):("The rest is split among "+(plan.n-1)+" sibling"+(plan.n>2?"s":"")+". ")):"")+(hadWill?"The will held — orderly succession. (+15 prestige)":"No will — lawyers took their cut.")+" Dynasty prestige carries on."+(plan.artifacts&&plan.artifacts.length?(" The vault passes too: "+plan.artifacts.length+" treasures still pay their yearly blessings."):""),"milestone");
   pushLog(S.age,"🧬","Traits: "+traits.map(traitName).join(" · ")+(passed.length?" — inherited "+passed.map(traitName).join(", ")+" from "+old.firstName+".":""));
   var famBit=[];
   if(surv)famBit.push("widowed parent "+surv.name+" (rel "+R.parentRel+")");

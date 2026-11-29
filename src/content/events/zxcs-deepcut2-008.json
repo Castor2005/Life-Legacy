@@ -1,0 +1,72 @@
+{
+ "id": "zxcs-deepcut2-008",
+ "minAge": 18,
+ "maxAge": 80,
+ "title": "The climb begins",
+ "tags": [
+  "family",
+  "money"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "p": "flags.lf_deepdebt",
+  "eq": 2
+ },
+ "text": "A ledger, a plan, a calendar with X's. Rain keeps time on the windows. Up is the only direction that isn't down.",
+ "choices": [
+  {
+   "label": "Stay the course",
+   "hint": "discipline+",
+   "effects": [
+    {
+     "op": "money",
+     "amount": "1500"
+    },
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "7"
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "5"
+    },
+    {
+     "op": "flag",
+     "key": "lf_deepdebt",
+     "value": "99"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Green numbers. You frame the first positive statement."
+    }
+   ]
+  },
+  {
+   "label": "Help someone drowning",
+   "hint": "karma+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "9"
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "5"
+    },
+    {
+     "op": "flag",
+     "key": "lf_deepdebt",
+     "value": "99"
+    },
+    {
+     "op": "outcome",
+     "tpl": "You throw a rope because you remember the water."
+    }
+   ]
+  }
+ ]
+}

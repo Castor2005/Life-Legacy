@@ -1,48 +1,62 @@
 {
- "id": "ad-patio-dreams",
- "minAge": 30,
- "maxAge": 44,
- "title": "Patio season",
- "tags": [
-  "adult-life",
-  "money"
- ],
- "weight": 1,
- "preconditions": null,
- "text": "The backyard is mud. The dream is string lights and smoke.",
- "choices": [
-  {
-   "label": "Build it out",
-   "hint": "happiness+",
-   "effects": [
+  "id": "ad-patio-dreams",
+  "minAge": 30,
+  "maxAge": 44,
+  "title": "Patio season",
+  "tags": [
+    "adult-life",
+    "money"
+  ],
+  "weight": 1,
+  "preconditions": null,
+  "text": "The backyard is mud. The dream is string lights and smoke.",
+  "choices": [
     {
-     "op": "money",
-     "amount": "-(2500)"
+      "label": "Build it out",
+      "hint": "happiness+",
+      "effects": [
+        {
+          "op": "money",
+          "amount": "-(2500)"
+        },
+        {
+          "op": "stat",
+          "key": "happiness",
+          "delta": "9"
+        },
+        {
+          "op": "outcome",
+          "tpl": "Deck, lights, grill. Summers move outside permanently."
+        },
+        {
+          "op": "branch",
+          "cond": {
+            "p": "money",
+            "lt": 0
+          },
+          "then": [
+            {
+              "op": "flag",
+              "key": "lf_debt",
+              "value": 1
+            }
+          ]
+        }
+      ]
     },
     {
-     "op": "stat",
-     "key": "happiness",
-     "delta": "9"
-    },
-    {
-     "op": "outcome",
-     "tpl": "Deck, lights, grill. Summers move outside permanently."
+      "label": "Fire pit first",
+      "hint": "smarts+",
+      "effects": [
+        {
+          "op": "money",
+          "amount": "-(300)"
+        },
+        {
+          "op": "outcome",
+          "tpl": "One fire pit, infinite nights. Best 300 dollars spent."
+        }
+      ]
     }
-   ]
-  },
-  {
-   "label": "Fire pit first",
-   "hint": "smarts+",
-   "effects": [
-    {
-     "op": "money",
-     "amount": "-(300)"
-    },
-    {
-     "op": "outcome",
-     "tpl": "One fire pit, infinite nights. Best 300 dollars spent."
-    }
-   ]
-  }
- ]
+  ]
 }

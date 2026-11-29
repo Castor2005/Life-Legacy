@@ -1,0 +1,62 @@
+{
+ "id": "zxdy-groom2-011",
+ "minAge": 25,
+ "maxAge": 80,
+ "title": "The kid shows steel",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "p": "flags.chain_heir",
+  "eq": 1
+ },
+ "text": "They fix what you couldn't. Alone. You carry it with you for days. Proof, arriving unannounced.",
+ "choices": [
+  {
+   "label": "Push them higher",
+   "hint": "ambition+",
+   "effects": [
+    {
+     "op": "set",
+     "path": "prestige",
+     "value": "s.prestige+(4)"
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "4"
+    },
+    {
+     "op": "flag",
+     "key": "chain_heir",
+     "value": "2"
+    },
+    {
+     "op": "outcome",
+     "tpl": "More road, more rope. They rise to all of it."
+    }
+   ]
+  },
+  {
+   "label": "Let them play",
+   "hint": "joy+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "9"
+    },
+    {
+     "op": "flag",
+     "key": "chain_heir",
+     "value": "2"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Childhood is also curriculum. They glow for weeks."
+    }
+   ]
+  }
+ ]
+}

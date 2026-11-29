@@ -1,0 +1,68 @@
+{
+ "id": "zxch-tideafter-001",
+ "minAge": 13,
+ "maxAge": 80,
+ "title": "The Will remembers",
+ "tags": [
+  "family",
+  "fate"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "p": "flags.chain_tide",
+  "eq": 1
+ },
+ "text": "A door you thought was closed stands open. It settles into family lore. It kept score. Now it settles accounts.",
+ "choices": [
+  {
+   "label": "Meet it head-on",
+   "hint": "fate+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "6"
+    },
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "5"
+    },
+    {
+     "op": "flag",
+     "key": "chain_tide",
+     "value": "99"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Whatever the Will is, it nods. Debts of omen, paid."
+    }
+   ]
+  },
+  {
+   "label": "Laugh in its face",
+   "hint": "fire+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "7"
+    },
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "-1"
+    },
+    {
+     "op": "flag",
+     "key": "chain_tide",
+     "value": "99"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Defiance, performed beautifully. The Will almost smiles."
+    }
+   ]
+  }
+ ]
+}

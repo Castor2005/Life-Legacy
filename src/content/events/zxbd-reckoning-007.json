@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "A trap laid in return — clumsy, touching. The week bends around this moment. A sideways look. A question asked twice. {{n.name}} feels the shape of your long game."
+  "template": "Too many coincidences, noticed. The week bends around this moment. A sideways look. A question asked twice. {{n.name}} feels the shape of your long game."
  },
  "choices": [
   {
@@ -94,7 +94,7 @@
       {
        "op": "stat",
        "key": "social",
-       "delta": "4"
+       "delta": "6"
       }
      ],
      "else": [

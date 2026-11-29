@@ -24,7 +24,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "The kitchen light hums. It settles into family lore. {{n.name}} ({{n.age}}) tells you things they tell no one else."
+  "template": "The kitchen light hums. Dawn finds you still thinking about it. {{n.name}} ({{n.age}}) tells you things they tell no one else."
  },
  "choices": [
   {
@@ -101,7 +101,17 @@
     {
      "op": "stat",
      "key": "social",
-     "delta": "4"
+     "delta": "3"
+    },
+    {
+     "op": "chance",
+     "p": "0.4",
+     "then": [
+      {
+       "op": "xp",
+       "n": 1
+      }
+     ]
     },
     {
      "op": "outcome",

@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "The house hums like a tuned engine. Rain keeps time on the windows. Quiet devotion, daily, without being asked. {{n.name}} runs your world smoother."
+  "template": "Shoes by the door. Tea exactly right. Nobody else notices. You do. Quiet devotion, daily, without being asked. {{n.name}} runs your world smoother."
  },
  "choices": [
   {
@@ -49,17 +49,6 @@
       },
       "line": "Their earnings, laid at your feet."
      }
-    },
-    {
-     "op": "chance",
-     "p": "0.5",
-     "then": [
-      {
-       "op": "stat",
-       "key": "happiness",
-       "delta": "2"
-      }
-     ]
     },
     {
      "op": "outcome",
@@ -96,17 +85,6 @@
       },
       "line": "Praised until glowing."
      }
-    },
-    {
-     "op": "chance",
-     "p": "0.5",
-     "then": [
-      {
-       "op": "stat",
-       "key": "happiness",
-       "delta": "2"
-      }
-     ]
     },
     {
      "op": "outcome",

@@ -87,6 +87,17 @@
      }
     },
     {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
      "op": "outcome",
      "tpl": "Devotion fed is devotion doubled."
     }

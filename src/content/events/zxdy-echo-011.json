@@ -1,0 +1,75 @@
+{
+ "id": "zxdy-echo-011",
+ "minAge": 55,
+ "maxAge": 110,
+ "title": "Tell the beginning",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "The fire crackles in time. Dawn finds you still thinking about it. The young ones lean in. This is how immortality starts.",
+ "choices": [
+  {
+   "label": "Tell it true",
+   "hint": "legacy+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "7"
+    },
+    {
+     "op": "set",
+     "path": "prestige",
+     "value": "s.prestige+(5)"
+    },
+    {
+     "op": "flag",
+     "key": "chain_echo",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Every scar included. They will retell this for fifty years."
+    }
+   ]
+  },
+  {
+   "label": "Tell it kind",
+   "hint": "love+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "7"
+    },
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "3"
+    },
+    {
+     "op": "flag",
+     "key": "chain_echo",
+     "value": "1"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Softened at the edges, sharpened at the moral. Perfect."
+    }
+   ]
+  }
+ ]
+}

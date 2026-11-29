@@ -1,50 +1,78 @@
 {
- "id": "mx-solo-sabbatical",
- "minAge": 25,
- "maxAge": 60,
- "title": "Year of wandering",
- "tags": [
-  "adult-life",
-  "money"
- ],
- "weight": 1,
- "preconditions": {
-  "job": "employed"
- },
- "text": "Savings, health, nerve: all aligned once. A year off beckons.",
- "choices": [
-  {
-   "label": "Take the year",
-   "hint": "happiness+",
-   "effects": [
-    {
-     "op": "money",
-     "amount": "-(18000)"
-    },
-    {
-     "op": "stat",
-     "key": "happiness",
-     "delta": "13"
-    },
-    {
-     "op": "outcome",
-     "tpl": "Twelve months, nine countries, one rewritten soul."
-    }
-   ]
+  "id": "mx-solo-sabbatical",
+  "minAge": 25,
+  "maxAge": 60,
+  "title": "Year of wandering",
+  "tags": [
+    "adult-life",
+    "money"
+  ],
+  "weight": 1,
+  "preconditions": {
+    "job": "employed"
   },
-  {
-   "label": "Quarter version",
-   "hint": "discipline+",
-   "effects": [
+  "text": "Savings, health, nerve: all aligned once. A year off beckons.",
+  "choices": [
     {
-     "op": "money",
-     "amount": "-(4500)"
+      "label": "Take the year",
+      "hint": "happiness+",
+      "effects": [
+        {
+          "op": "money",
+          "amount": "-(18000)"
+        },
+        {
+          "op": "stat",
+          "key": "happiness",
+          "delta": "13"
+        },
+        {
+          "op": "outcome",
+          "tpl": "Twelve months, nine countries, one rewritten soul."
+        },
+        {
+          "op": "branch",
+          "cond": {
+            "p": "money",
+            "lt": 0
+          },
+          "then": [
+            {
+              "op": "flag",
+              "key": "lf_debt",
+              "value": 1
+            }
+          ]
+        }
+      ]
     },
     {
-     "op": "outcome",
-     "tpl": "Three months out. Enough to change, sane to afford."
+      "label": "Quarter version",
+      "hint": "discipline+",
+      "effects": [
+        {
+          "op": "money",
+          "amount": "-(4500)"
+        },
+        {
+          "op": "outcome",
+          "tpl": "Three months out. Enough to change, sane to afford."
+        },
+        {
+          "op": "branch",
+          "cond": {
+            "p": "money",
+            "lt": 0
+          },
+          "then": [
+            {
+              "op": "flag",
+              "key": "lf_debt",
+              "value": 1
+            }
+          ]
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

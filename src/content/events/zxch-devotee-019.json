@@ -7,7 +7,10 @@
   "family"
  ],
  "weight": 1,
- "preconditions": null,
+ "preconditions": {
+  "p": "flags.sc_zxch_devotee_019",
+  "ne": 1
+ },
  "text": "Rain drums the windows. It settles into family lore. Nobody told them to. They simply decided you were worth it.",
  "choices": [
   {
@@ -48,6 +51,11 @@
      ]
     },
     {
+     "op": "flag",
+     "key": "sc_zxch_devotee_019",
+     "value": 1
+    },
+    {
      "op": "outcome",
      "tpl": "Vesper swears simple words and means every one."
     }
@@ -77,6 +85,11 @@
        "delta": "2"
       }
      ]
+    },
+    {
+     "op": "flag",
+     "key": "sc_zxch_devotee_019",
+     "value": 1
     },
     {
      "op": "outcome",

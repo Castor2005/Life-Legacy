@@ -17,7 +17,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Luck dripping from the trees. Nobody else notices. You do. The Will smiles, and everything with {{n.name}} turns to honey."
+  "template": "Luck dripping from the trees. Dawn finds you still thinking about it. The Will smiles, and everything with {{n.name}} turns to honey."
  },
  "choices": [
   {
@@ -74,7 +74,18 @@
     {
      "op": "stat",
      "key": "social",
-     "delta": "5"
+     "delta": "4"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
     },
     {
      "op": "outcome",

@@ -1,0 +1,74 @@
+{
+ "id": "zxdy-echo2-000",
+ "minAge": 55,
+ "maxAge": 110,
+ "title": "Dream of a second run",
+ "tags": [
+  "family",
+  "fate"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "p": "flags.chain_echo",
+  "eq": 1
+ },
+ "text": "A house you never lived in. A name you almost remember. You carry it with you for days. Sleep brings a strange, bright rehearsal.",
+ "choices": [
+  {
+   "label": "Write it down",
+   "hint": "fate+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "5"
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "6"
+    },
+    {
+     "op": "flag",
+     "key": "chain_echo",
+     "value": "99"
+    },
+    {
+     "op": "outcome",
+     "tpl": "The dream-journal fills. Whoever comes next will find instructions."
+    }
+   ]
+  },
+  {
+   "label": "Let it go",
+   "hint": "peace+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "9"
+    },
+    {
+     "op": "flag",
+     "key": "chain_echo",
+     "value": "99"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Some rehearsals are just gifts. Morning comes, golden."
+    }
+   ]
+  }
+ ]
+}

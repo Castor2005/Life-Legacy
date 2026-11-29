@@ -24,7 +24,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Rain needles the windows. Somewhere, a door closes softly. {{n.name}} ({{n.age}}) tells you things they tell no one else."
+  "template": "The kitchen light hums. Nobody else notices. You do. {{n.name}} ({{n.age}}) tells you things they tell no one else."
  },
  "choices": [
   {

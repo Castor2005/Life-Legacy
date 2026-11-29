@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "The air goes strange and sweet. Somewhere, a door closes softly. {{n.name}} looks at you like the room is empty except you."
+  "template": "Your pulse finds a new tempo. Nobody else notices. You do. {{n.name}} looks at you like the room is empty except you."
  },
  "choices": [
   {

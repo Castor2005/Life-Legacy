@@ -1,0 +1,55 @@
+{
+ "id": "zxdy-will-009",
+ "minAge": 45,
+ "maxAge": 110,
+ "title": "Write the letter of wishes",
+ "tags": [
+  "family",
+  "money"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "Everyone pretends this is routine. Dawn finds you still thinking about it. Ink, witnesses, mortality with margins.",
+ "choices": [
+  {
+   "label": "Split it fair",
+   "hint": "karma+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "6"
+    },
+    {
+     "op": "flag",
+     "key": "chain_will",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Equal shares, equal love. The document reads like a hug."
+    }
+   ]
+  },
+  {
+   "label": "Reward the loyal",
+   "hint": "drama+",
+   "effects": [
+    {
+     "op": "set",
+     "path": "prestige",
+     "value": "s.prestige+(4)"
+    },
+    {
+     "op": "flag",
+     "key": "chain_will",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "The shares tell a story about who showed up. Fuel for decades of dinners."
+    }
+   ]
+  }
+ ]
+}

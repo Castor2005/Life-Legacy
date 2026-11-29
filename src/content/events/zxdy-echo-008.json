@@ -1,0 +1,64 @@
+{
+ "id": "zxdy-echo-008",
+ "minAge": 55,
+ "maxAge": 110,
+ "title": "Tell the beginning",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "Your voice goes far away and back. Somewhere, a door closes softly. The young ones lean in. This is how immortality starts.",
+ "choices": [
+  {
+   "label": "Tell it true",
+   "hint": "legacy+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "6"
+    },
+    {
+     "op": "set",
+     "path": "prestige",
+     "value": "s.prestige+(5)"
+    },
+    {
+     "op": "flag",
+     "key": "chain_echo",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Every scar included. They will retell this for fifty years."
+    }
+   ]
+  },
+  {
+   "label": "Tell it kind",
+   "hint": "love+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "8"
+    },
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "2"
+    },
+    {
+     "op": "flag",
+     "key": "chain_echo",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Softened at the edges, sharpened at the moral. Perfect."
+    }
+   ]
+  }
+ ]
+}

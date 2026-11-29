@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Too many coincidences, noticed. Somewhere, a door closes softly. A sideways look. A question asked twice. {{n.name}} feels the shape of your long game."
+  "template": "Too many coincidences, noticed. You carry it with you for days. A sideways look. A question asked twice. {{n.name}} feels the shape of your long game."
  },
  "choices": [
   {
@@ -104,25 +104,24 @@
       {
        "op": "stat",
        "key": "social",
-       "delta": "6"
+       "delta": "5"
       }
      ],
      "else": [
       {
        "op": "stat",
        "key": "karma",
-       "delta": "-4"
+       "delta": "-3"
       }
      ]
     },
     {
      "op": "chance",
-     "p": "0.5",
+     "p": "0.4",
      "then": [
       {
-       "op": "stat",
-       "key": "happiness",
-       "delta": "2"
+       "op": "xp",
+       "n": 1
       }
      ]
     },

@@ -24,7 +24,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Rain needles the windows. Rain keeps time on the windows. {{n.name}} ({{n.age}}) tells you things they tell no one else."
+  "template": "Tea goes cold, then colder. It settles into family lore. {{n.name}} ({{n.age}}) tells you things they tell no one else."
  },
  "choices": [
   {
@@ -91,7 +91,7 @@
     {
      "op": "stat",
      "key": "social",
-     "delta": "5"
+     "delta": "4"
     },
     {
      "op": "outcome",

@@ -25,6 +25,20 @@
      "delta": "5"
     },
     {
+     "op": "branch",
+     "cond": {
+      "p": "money",
+      "lt": 0
+     },
+     "then": [
+      {
+       "op": "flag",
+       "key": "lf_debt",
+       "value": 1
+      }
+     ]
+    },
+    {
      "op": "outcome",
      "tpl": "The house grows a deck no longer. Equity and pride both rise."
     }

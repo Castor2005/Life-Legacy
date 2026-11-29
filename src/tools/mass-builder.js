@@ -104,8 +104,13 @@ async function massBuilderRun(opts) {
   });
   stats.made = out.length;
   if (opts.write && !errors.length) {
-    for (var w = 0; w < out.length; w++)
-      await fs.writeTextFile('src/content/events/' + out[w].id + '.json', JSON.stringify(out[w], null, 1));
+    for (var w = 0; w < out.length; w++) {
+      var fp = 'src/content/events/' + out[w].id + '.json';
+      var body = JSON.stringify(out[w], null, 1);
+      var prev = null;
+      try { prev = await fs.readTextFile(fp); } catch (e) { prev = null; }
+      if (prev !== body) await fs.writeTextFile(fp, body);
+    }
   }
   return { stats: stats, bankFiles: bankFiles.length, skippedDup: skippedDup, errorCount: errors.length, errors: errors.slice(0, 20), wrote: (opts.write && !errors.length) ? out.length : 0 };
 }

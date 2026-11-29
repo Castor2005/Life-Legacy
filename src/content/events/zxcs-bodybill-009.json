@@ -1,0 +1,87 @@
+{
+ "id": "zxcs-bodybill-009",
+ "minAge": 18,
+ "maxAge": 80,
+ "title": "The body says enough",
+ "tags": [
+  "family",
+  "health"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "expr": "s.stats.health<=25"
+ },
+ "text": "Stairs become negotiations. Somewhere, a door closes softly. Every shortcut sent an invoice.",
+ "choices": [
+  {
+   "label": "Rest for real",
+   "hint": "health+",
+   "effects": [
+    {
+     "op": "money",
+     "amount": "-1200"
+    },
+    {
+     "op": "stat",
+     "key": "health",
+     "delta": "11"
+    },
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "3"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Sleep, soup, specialists. Boring. Miraculous."
+    }
+   ]
+  },
+  {
+   "label": "Push through",
+   "hint": "risk+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "health",
+     "delta": "-5"
+    },
+    {
+     "op": "set",
+     "path": "prestige",
+     "value": "s.prestige+(4)"
+    },
+    {
+     "op": "money",
+     "amount": "900"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "health",
+       "delta": "1"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Grit pays today. The body keeps the receipt for later."
+    }
+   ]
+  }
+ ]
+}

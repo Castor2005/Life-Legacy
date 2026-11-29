@@ -17,7 +17,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Bad news on every screen. It settles into family lore. The Will frowns on the world, and {{n.name}} feels it too."
+  "template": "Grey light, low spirits. Somewhere, a door closes softly. The Will frowns on the world, and {{n.name}} feels it too."
  },
  "choices": [
   {
@@ -55,17 +55,6 @@
       },
       "line": "Held each other through the dark."
      }
-    },
-    {
-     "op": "chance",
-     "p": "0.5",
-     "then": [
-      {
-       "op": "stat",
-       "key": "happiness",
-       "delta": "2"
-      }
-     ]
     },
     {
      "op": "outcome",

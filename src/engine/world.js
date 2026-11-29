@@ -310,7 +310,47 @@ function npcAgentLearn(n,line){
   if(t>0&&g===0)a.grudge=Math.max(0,(a.grudge||0)-1);
   try{ a.seen=(window.S&&S.age)||a.seen||0; }catch(e){}
 }
-/* ---- NPC inner selves (v0.1.09 NPCs-With-Lives, slice 1: LT-lite + CoT-lite) ----
+/* ---- fear axis (v0.1.10.007, FC-lite devotion-vs-fear) ----
+ * The stick to devotion's carrot: every soul carries fear 0-100 of YOU.
+ * Raised by cruelty (insults, exposed schemes, ruin), decays 6/yr. High fear
+ * buys compliance (quieter schemes, easier loans) but ≥80 with low trust a
+ * soul may flee town or report you. All lazy — old saves read 0. */
+function npcFearEnsure(n){
+  try{
+    if(!n||typeof n!=="object")return 0;
+    if(typeof n.fear!=="number"||!(n.fear>=0))n.fear=0;
+    n.fear=Math.max(0,Math.min(100,Math.round(n.fear)));
+    return n.fear;
+  }catch(e){ return 0; }
+}
+function npcFearTick(n,silent){
+  try{
+    if(!n||!n.alive||!S||!S.alive)return;
+    var f=npcFearEnsure(n);
+    if(f>0)n.fear=Math.max(0,f-6);
+    if(n.fear<80)return;
+    var trust=0;
+    try{ trust=(typeof npcTrustScore==="function")?npcTrustScore(n):(n.rel||50); }catch(e){}
+    if(trust>=25)return;
+    if(S.perYear&&S.perYear.fearOut)return;
+    var r=rnd();
+    if(r<0.08){
+      S.perYear=S.perYear||{}; S.perYear.fearOut=1;
+      n.role="ex"; n.rel=0; n.note="Fled town — afraid of you.";
+      try{ if(S.relationships&&S.relationships.friends)S.relationships.friends=S.relationships.friends.filter(function(f){ return f.name!==n.name; }); }catch(e){}
+      try{ if(typeof npcMem==="function")npcMem(n,"You fled town. They are terrifying. Good riddance."); }catch(e){}
+      if(!silent)wNote(S.age,"🧳",n.name+" vanishes overnight — new town, no forwarding address. You were the reason.","bad",false,silent);
+      else if(typeof wNews==="function")wNews(S.age,"🧳",n.name+" fled town.");
+    }else if(r<0.13){
+      S.perYear=S.perYear||{}; S.perYear.fearOut=1;
+      n.fear=Math.max(0,n.fear-20);
+      S.stats.karma=clamp100(S.stats.karma-8); S.prestige=Math.max(0,(S.prestige||0)-10);
+      try{ if(typeof npcMem==="function")npcMem(n,"Reported you. Let the authorities sort it out."); }catch(e){}
+      if(!silent)pushLog(S.age,"🚔",n.name+" goes to the authorities about you — questions, lawyers, whispers. (−8 karma, −10 prestige)","bad");
+    }
+  }catch(e){}
+}
+/* ---- NPC inner selves (v0.1.09 NPCs-With-Lives, slice 1: orientation + temptation interiority) ----
  * Every soul gets an orientation, a libido, an inhibition (temptation arc)
  * and a couple of wants. All lazy/undefined-safe — old saves converge inside
  * npcAgentEnsure, SAVE shape untouched. */
@@ -360,7 +400,7 @@ function npcInhStage(n){
   }catch(e){ return "guarded 🛡️"; }
 }
 /* Melt inhibition (flirts, gifts, seduction, training). Stage crossings are
- * the CoT-style temptation arc: guarded -> curious -> uninhibited. */
+ * the staged temptation arc: guarded -> curious -> uninhibited. */
 function npcMeltInh(n,amt,why){
   if(!n||!amt)return "";
   try{
@@ -380,9 +420,10 @@ function npcMeltInh(n,amt,why){
     return after;
   }catch(e){ return ""; }
 }
-/* ---- CK3-lite schemes (v0.1.09 slice 1: befriend + romance) ----
- * Targeted multi-step plays with progress % and a discovery risk. Slice 1
- * keeps two kinds; ruin stays a finisher verb until slice 2. */
+/* ---- targeted schemes (v0.1.09 slice 1: befriend + romance; v0.1.10.004: ruin) ----
+ * Targeted multi-step plays with progress % and a discovery risk. Befriend/
+ * romance win souls; ruin takes them apart socially (job, money, standing) —
+ * the slow alternative to the instant ruin-their-life finisher verbs. */
 function npcSchemeEnsure(n){
   if(!n||typeof n!=="object")return null;
   try{
@@ -391,9 +432,20 @@ function npcSchemeEnsure(n){
     return n.scheme;
   }catch(e){ return null; }
 }
-function npcSchemeTarget(){
+function npcSchemeTarget(kind){
   try{
     if(!S||!S.world||!S.world.npcs)return null;
+    /* ruin hunts rivals first (the nemesis above all), everyone else hunts the coldest eligible soul */
+    if(kind==="ruin"){
+      var nem=null; try{ nem=(typeof nemRival==="function")?nemRival():null; }catch(e){}
+      if(nem&&nem.alive)return nem;
+      var worstRival=null;
+      for(var j=0;j<S.world.npcs.length;j++){ var r=S.world.npcs[j];
+        if(!r.alive||r.role!=="rival")continue;
+        if(!worstRival||(r.rel||50)<(worstRival.rel||50))worstRival=r;
+      }
+      if(worstRival)return worstRival;
+    }
     var best=null;
     for(var i=0;i<S.world.npcs.length;i++){ var n=S.world.npcs[i];
       if(!n.alive)continue;
@@ -414,20 +466,53 @@ function schemePush(n,kind,amt,silent){
     if(s.kind!==kind){ s.kind=kind; s.prog=0; }
     if(s.prog>=100)return "complete";
     s.prog=Math.min(100,(s.prog||0)+amt);
-    /* discovery: the mark notices the strings */
+    /* discovery: the mark notices the strings (ruin runs hotter — whispers leave tracks; fear keeps mouths shut) */
     try{
-      var risk=0.10-((S&&S.stats&&S.stats.social>65)?0.05:0);
+      var fearN=0; try{ fearN=npcFearEnsure(n); }catch(e){}
+      var risk=(kind==="ruin"?0.22:0.10)-((S&&S.stats&&S.stats.social>65)?0.05:0)-((kind==="ruin"&&S&&S.stats&&S.stats.smarts>65)?0.04:0)-(fearN>=60?0.06:0);
+      if(risk<0.02)risk=0.02;
       if(!silent&&rnd()<risk){
-        if(typeof npcMem==="function")npcMem(n,"Caught the strings on your kindness — watching you now.");
-        if(typeof npcGossip==="function")npcGossip(n.name,-2,n.name+" suspects your scheme");
-        if(npcAgentEnsure(n))npcAgentEnsure(n).grudge=Math.min(60,(npcAgentEnsure(n).grudge||0)+4);
-        try{ if(typeof wNews==="function")wNews(S.age,"👁️",n.name+" senses a scheme behind your smiles."); }catch(e){}
+        n.fear=clamp100(fearN+(kind==="ruin"?12:4));
+        if(typeof npcMem==="function")npcMem(n,kind==="ruin"?"Caught someone digging dirt on them — watching everyone now.":"Caught the strings on your kindness — watching you now.");
+        if(typeof npcGossip==="function")npcGossip(n.name,-2,n.name+(kind==="ruin"?" suspects a smear campaign":" suspects your scheme"));
+        if(npcAgentEnsure(n))npcAgentEnsure(n).grudge=Math.min(60,(npcAgentEnsure(n).grudge||0)+(kind==="ruin"?8:4));
+        try{ if(typeof wNews==="function")wNews(S.age,"👁️",n.name+(kind==="ruin"?" smells a rat — someone is spreading stories.":" senses a scheme behind your smiles.")); }catch(e){}
+        try{ n.rel=clamp100((n.rel||50)-(kind==="ruin"?6:0)); if(typeof wPushRel==="function")wPushRel(n); }catch(e){}
         return "risk";
       }
     }catch(e){}
     if(s.prog>=100)return "complete";
     return Math.round(s.prog);
   }catch(e){ return 0; }
+}
+/* ---- secrets / hooks ledger (v0.1.10.004) ----
+ * Dirt the world drops on your lap: affairs, skims, discovered rumors, ruin
+ * completions. All lazy on S.hooks (old saves converge here, no migration).
+ * Blackmail spends the oldest hook for a clean payout; the blind gamble stays
+ * for players with empty hands. */
+function hookEnsure(){
+  try{
+    if(!S||typeof S!=="object")return null;
+    if(!(S.hooks instanceof Array))S.hooks=[];
+    return S.hooks;
+  }catch(e){ return null; }
+}
+function hookAdd(target,secret){
+  try{
+    var h=hookEnsure(); if(!h)return 0;
+    target=String(target||"Someone").slice(0,60); secret=String(secret||"something shameful").slice(0,140);
+    for(var i=0;i<h.length;i++) if(h[i].target===target&&h[i].secret===secret)return h.length;
+    h.push({target:target,secret:secret,age:(S&&S.age)||0});
+    if(h.length>12)h.splice(0,h.length-12);
+    return h.length;
+  }catch(e){ return 0; }
+}
+function hookList(){
+  try{ var h=hookEnsure(); return h?h.slice():[]; }catch(e){ return []; }
+}
+/* Spends the oldest hook; returns it, or null when the hands are empty. */
+function hookTake(){
+  try{ var h=hookEnsure(); if(!h||!h.length)return null; return h.shift(); }catch(e){ return null; }
 }
 /* Mutual-attraction multiplier (LT-lite): BOTH sides' orientations have to
  * point at each other for full odds. Player side reads S.gender+S.sexuality,
@@ -502,6 +587,7 @@ function npcPersonaLine(n){
         t+="YOU ARE: "+oriWord+", libido "+Math.round(s.lib||0)+"/100, "+npcInhStage(n)+" (inhibition "+Math.round(s.inh||0)+"/100 — guarded people need slow warmth, uninhibited ones invite heat), wants ["+(s.wants||[]).join("/")+("]"+". ");
       }
       if(n.scheme&&n.scheme.kind&&n.scheme.prog>0&&n.scheme.prog<100)t+="THEY ARE RUNNING A SLOW SCHEME ON YOU ("+n.scheme.kind+" "+Math.round(n.scheme.prog)+"%) — you half-sense the strings; react with wary curiosity, not knowledge. ";
+      try{ var _fr=(typeof npcFearEnsure==="function")?npcFearEnsure(n):0; if(_fr>=40)t+="YOU FEAR THEM (fear "+Math.round(_fr)+"/100 — "+(_fr>=80?"terrified; you are thinking about running or reporting them":"wary; you watch your words around them")+"). "; }catch(e){}
     }catch(e){}
     return t;
   }catch(e){ return ""; }
@@ -842,7 +928,10 @@ function wTickNPCs(silent){
      * runs for the dead too (one-time grief propagation), and on silent/jail
      * years, so off-screen lives continue without the player. */
     try{ npcTickAgent(n,silent); }catch(e){}
+    try{ if(typeof npcDriveTick==="function")npcDriveTick(n,silent); }catch(e){}
+    try{ if(typeof npcFearTick==="function")npcFearTick(n,silent); }catch(e){}
   }
+  try{ if(typeof npcGossipTick==="function")npcGossipTick(silent); }catch(e){}
   var p=S.relationships.partner, pn=p?wFindNPC(p.name):null;
   if(p&&pn&&pn.alive&&p.married&&S.age>=20&&S.age<=70){
     var pj=pn.jobId&&pn.jobId!=="unemployed"?jobById(pn.jobId):null;

@@ -1,0 +1,71 @@
+{
+ "id": "zxcs-deepcut-000",
+ "minAge": 18,
+ "maxAge": 80,
+ "title": "Rock bottom has a basement",
+ "tags": [
+  "family",
+  "money"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "p": "flags.lf_deepdebt",
+  "eq": 1
+ },
+ "text": "Someone you love asks if you're okay. You lie. Somewhere, a door closes softly. This is the part of the story people skip at parties.",
+ "choices": [
+  {
+   "label": "Take the hard job",
+   "hint": "money+",
+   "effects": [
+    {
+     "op": "money",
+     "amount": "3000"
+    },
+    {
+     "op": "stat",
+     "key": "health",
+     "delta": "-6"
+    },
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "5"
+    },
+    {
+     "op": "flag",
+     "key": "lf_deepdebt",
+     "value": "2"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Nights, weekends, double shifts. Money comes back. So does your spine, eventually."
+    }
+   ]
+  },
+  {
+   "label": "Ask family for air",
+   "hint": "family+",
+   "effects": [
+    {
+     "op": "money",
+     "amount": "2500"
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "-3"
+    },
+    {
+     "op": "flag",
+     "key": "lf_deepdebt",
+     "value": "2"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Pride is expensive too. They help. You remember who showed up."
+    }
+   ]
+  }
+ ]
+}

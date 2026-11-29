@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "A trap laid in return — clumsy, touching. Somewhere, a door closes softly. A sideways look. A question asked twice. {{n.name}} feels the shape of your long game."
+  "template": "Too many coincidences, noticed. Somewhere, a door closes softly. A sideways look. A question asked twice. {{n.name}} feels the shape of your long game."
  },
  "choices": [
   {
@@ -94,14 +94,14 @@
       {
        "op": "stat",
        "key": "social",
-       "delta": "4"
+       "delta": "6"
       }
      ],
      "else": [
       {
        "op": "stat",
        "key": "karma",
-       "delta": "-5"
+       "delta": "-3"
       }
      ]
     },

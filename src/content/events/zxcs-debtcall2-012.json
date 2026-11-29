@@ -1,0 +1,83 @@
+{
+ "id": "zxcs-debtcall2-012",
+ "minAge": 18,
+ "maxAge": 80,
+ "title": "The squeeze tightens",
+ "tags": [
+  "family",
+  "money"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "p": "flags.lf_debt",
+  "eq": 2
+ },
+ "text": "The interest posts while you sleep. The house holds its breath. It has been months. The number stopped shrinking.",
+ "choices": [
+  {
+   "label": "Settle it all",
+   "hint": "money+",
+   "effects": [
+    {
+     "op": "money",
+     "amount": "-4000"
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "7"
+    },
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "3"
+    },
+    {
+     "op": "flag",
+     "key": "lf_debt",
+     "value": "99"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Paid. Stamped. Done. You swear on everything: never again."
+    }
+   ]
+  },
+  {
+   "label": "Declare and rebuild",
+   "hint": "karma+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "2"
+    },
+    {
+     "op": "set",
+     "path": "prestige",
+     "value": "s.prestige+(-3)"
+    },
+    {
+     "op": "flag",
+     "key": "lf_debt",
+     "value": "99"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Bankruptcy is a kind of honesty. The slate empties; so does the room."
+    }
+   ]
+  }
+ ]
+}

@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Patience, wearing a smile. The week bends around this moment. Months of remembered birthdays and well-timed favors. {{n.name}} is nearly, nearly yours."
+  "template": "The strings are invisible by now. You carry it with you for days. Months of remembered birthdays and well-timed favors. {{n.name}} is nearly, nearly yours."
  },
  "choices": [
   {
@@ -56,16 +56,6 @@
       },
       "line": "Won over completely, at last."
      }
-    },
-    {
-     "op": "chance",
-     "p": "0.4",
-     "then": [
-      {
-       "op": "xp",
-       "n": 1
-      }
-     ]
     },
     {
      "op": "outcome",

@@ -17,7 +17,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Bad news on every screen. Somewhere, a door closes softly. The Will frowns on the world, and {{n.name}} feels it too."
+  "template": "Bad news on every screen. It settles into family lore. The Will frowns on the world, and {{n.name}} feels it too."
  },
  "choices": [
   {

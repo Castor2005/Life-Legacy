@@ -7,7 +7,10 @@
   "family"
  ],
  "weight": 1,
- "preconditions": null,
+ "preconditions": {
+  "p": "flags.sc_zxch_devotee_004",
+  "ne": 1
+ },
  "text": "Rain drums the windows. Somewhere, a door closes softly. Nobody told them to. They simply decided you were worth it.",
  "choices": [
   {
@@ -37,6 +40,11 @@
      "value": "1"
     },
     {
+     "op": "flag",
+     "key": "sc_zxch_devotee_004",
+     "value": 1
+    },
+    {
      "op": "outcome",
      "tpl": "Vesper swears simple words and means every one."
     }
@@ -55,6 +63,11 @@
      "op": "flag",
      "key": "chain_devotee",
      "value": "1"
+    },
+    {
+     "op": "flag",
+     "key": "sc_zxch_devotee_004",
+     "value": 1
     },
     {
      "op": "outcome",

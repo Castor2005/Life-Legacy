@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Everyone else blurs at the edges. Somewhere, a door closes softly. {{n.name}} looks at you like the room is empty except you."
+  "template": "Your pulse finds a new tempo. Somewhere, a door closes softly. {{n.name}} looks at you like the room is empty except you."
  },
  "choices": [
   {

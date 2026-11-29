@@ -7,7 +7,10 @@
   "family"
  ],
  "weight": 1,
- "preconditions": null,
+ "preconditions": {
+  "p": "flags.sc_zxch_devotee_007",
+  "ne": 1
+ },
  "text": "Rain drums the windows. Nobody else notices. You do. Nobody told them to. They simply decided you were worth it.",
  "choices": [
   {
@@ -35,6 +38,11 @@
      "op": "flag",
      "key": "chain_devotee",
      "value": "1"
+    },
+    {
+     "op": "flag",
+     "key": "sc_zxch_devotee_007",
+     "value": 1
     },
     {
      "op": "outcome",
@@ -66,6 +74,11 @@
        "delta": "2"
       }
      ]
+    },
+    {
+     "op": "flag",
+     "key": "sc_zxch_devotee_007",
+     "value": 1
     },
     {
      "op": "outcome",

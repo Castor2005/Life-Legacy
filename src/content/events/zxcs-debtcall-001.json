@@ -1,0 +1,67 @@
+{
+ "id": "zxcs-debtcall-001",
+ "minAge": 18,
+ "maxAge": 80,
+ "title": "Knock knock: a polite voice on the phone",
+ "tags": [
+  "family",
+  "money"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "p": "flags.lf_debt",
+  "eq": 1
+ },
+ "text": "Your phone lights up: unknown number. Again. Nobody else notices. You do. a polite voice on the phone wants what you owe, with interest wearing work boots.",
+ "choices": [
+  {
+   "label": "Pay something down",
+   "hint": "money+",
+   "effects": [
+    {
+     "op": "money",
+     "amount": "-1500"
+    },
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "4"
+    },
+    {
+     "op": "flag",
+     "key": "lf_debt",
+     "value": "2"
+    },
+    {
+     "op": "outcome",
+     "tpl": "It hurts, but the knocks get quieter. For now."
+    }
+   ]
+  },
+  {
+   "label": "Dodge and hustle",
+   "hint": "risk+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "-5"
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "2"
+    },
+    {
+     "op": "flag",
+     "key": "lf_debt",
+     "value": "2"
+    },
+    {
+     "op": "outcome",
+     "tpl": "You duck, weave, pick up cash work. The debt waits. Debts always wait."
+    }
+   ]
+  }
+ ]
+}

@@ -36,7 +36,7 @@ function paintPortrait(){
   if(img.hidden){ if(fb)fb.style.display="grid"; }
   if(!artEnabled()){ portraitBusy=false; portraitOk=true; return; }
   var mood=(S.stats.happiness>70?"genuine soft smile":(S.stats.happiness<30?"weary tired expression":"calm neutral expression"));
-  var prompt="Ultra-photorealistic portrait photograph of a real human, 85mm lens, shallow depth of field, natural detailed skin texture, sharp lifelike eyes, realistic cinematic lighting, no cartoon no illustration no painting no CGI no text no watermark. IDENTITY — draw "+identityLock()+", "+S.genderIdentity+", "+attireFor()+", "+mood+(S.age>=13&&S.relationships.partner?", with the warmth of someone loved":"")+". Setting: "+(S.city?S.city+", ":"")+S.country+(S.customWorld?". World note: "+S.customWorld.slice(0,100):"");
+  var prompt=artHead("Ultra-photorealistic portrait photograph of a real human, 85mm lens, shallow depth of field, natural detailed skin texture, sharp lifelike eyes, realistic cinematic lighting, no cartoon no illustration no painting no CGI no text no watermark")+". IDENTITY — draw "+identityLock()+", "+S.genderIdentity+", "+attireFor()+", "+mood+(S.age>=13&&S.relationships.partner?", with the warmth of someone loved":"")+". Setting: "+(S.city?S.city+", ":"")+S.country+(S.customWorld?". World note: "+S.customWorld.slice(0,100):"");
   try{
     requestImage({prompt:prompt,negativePrompt:photoNeg(S.age<18?"beard, mustache, goatee, facial hair, tattoos":""),resolution:"512x512",guidanceScale:9,seed:S.imgSeed}).then(function(r){
       portraitBusy=false;

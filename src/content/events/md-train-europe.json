@@ -1,49 +1,77 @@
 {
- "id": "md-train-europe",
- "minAge": 48,
- "maxAge": 59,
- "title": "Rails of Europe",
- "tags": [
-  "adult-life",
-  "love"
- ],
- "weight": 1,
- "preconditions": {
-  "partner": "married"
- },
- "text": "Twenty years married. The sleeper trains wait.",
- "choices": [
-  {
-   "label": "Grand tour",
-   "hint": "happiness+",
-   "effects": [
-    {
-     "op": "money",
-     "amount": "-(6000)"
-    },
-    {
-     "op": "partnerRel",
-     "delta": "12"
-    },
-    {
-     "op": "outcome",
-     "tpl": "Eight cities, one compartment, endless breakfasts. The marriage glows."
-    }
-   ]
+  "id": "md-train-europe",
+  "minAge": 48,
+  "maxAge": 59,
+  "title": "Rails of Europe",
+  "tags": [
+    "adult-life",
+    "love"
+  ],
+  "weight": 1,
+  "preconditions": {
+    "partner": "married"
   },
-  {
-   "label": "One river cruise",
-   "hint": "smarts+",
-   "effects": [
+  "text": "Twenty years married. The sleeper trains wait.",
+  "choices": [
     {
-     "op": "money",
-     "amount": "-(3000)"
+      "label": "Grand tour",
+      "hint": "happiness+",
+      "effects": [
+        {
+          "op": "money",
+          "amount": "-(6000)"
+        },
+        {
+          "op": "partnerRel",
+          "delta": "12"
+        },
+        {
+          "op": "outcome",
+          "tpl": "Eight cities, one compartment, endless breakfasts. The marriage glows."
+        },
+        {
+          "op": "branch",
+          "cond": {
+            "p": "money",
+            "lt": 0
+          },
+          "then": [
+            {
+              "op": "flag",
+              "key": "lf_debt",
+              "value": 1
+            }
+          ]
+        }
+      ]
     },
     {
-     "op": "outcome",
-     "tpl": "Slow river, old towns, zero packing. Perfection floats."
+      "label": "One river cruise",
+      "hint": "smarts+",
+      "effects": [
+        {
+          "op": "money",
+          "amount": "-(3000)"
+        },
+        {
+          "op": "outcome",
+          "tpl": "Slow river, old towns, zero packing. Perfection floats."
+        },
+        {
+          "op": "branch",
+          "cond": {
+            "p": "money",
+            "lt": 0
+          },
+          "then": [
+            {
+              "op": "flag",
+              "key": "lf_debt",
+              "value": 1
+            }
+          ]
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

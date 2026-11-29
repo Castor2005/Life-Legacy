@@ -378,7 +378,7 @@ function paintNpc(name){
     try{ if(n){ desc=(n.age||30)+"-year-old "+(n.sex||"person")+(n.role?" "+n.role:"")+(n.traits&&n.traits.length?" ("+n.traits.slice(0,2).join(", ")+")":""); } }catch(e){}
     toast("🎨 Painting "+name+"…");
     var myGen=(typeof lifeGen==="function"?lifeGen():0);
-    Promise.resolve(requestImage({prompt:"Photorealistic intimate portrait headshot, real human photography, natural skin texture, soft window light, plain dark background, no text no watermark. Subject: "+desc+".",seed:npcHash("npc:"+name)})).then(function(r){
+    Promise.resolve(requestImage({prompt:artHead("Photorealistic intimate portrait headshot, real human photography, natural skin texture, soft window light, plain dark background, no text no watermark")+". Subject: "+desc+".",seed:npcHash("npc:"+name)})).then(function(r){
       try{
         if(!S||!S.alive)return;
         if(typeof lifeGen==="function"&&lifeGen()!==myGen)return;

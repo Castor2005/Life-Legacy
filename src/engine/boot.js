@@ -20,7 +20,7 @@ window.__LL_BOOT_OK = (function bootHealthCheck(){
     "effects-validate","sex-events","appearance","genetics","ai-core","ai-providers","research","life","yearly",
     "history","fate",
     "events-runtime","mods","portrait","ai-actions","director","dynasty","houses","ownership",
-    "death","actions","act-events","romance","world","render","dossier","intimacy","saves","ui","music","creator","community","graphs","vfx","anya","wasm","compute","pcg","mcp","prelude","auth","boot"];
+    "death","actions","act-events","romance","world","drives","render","dossier","intimacy","saves","ui","music","creator","community","graphs","vfx","anya","wasm","compute","pcg","mcp","prelude","auth","boot"];
   for (i = 0; i < EXPECT_FILES.length; i++)
     if (!HAVE[EXPECT_FILES[i]]) missing.push("module:" + EXPECT_FILES[i]);
   /* ORDER check: presence isn't enough. Several files assume index.html order
@@ -188,6 +188,7 @@ function init(){
   start("quickPeasant",function(){ newLife({wealth:"poor"}); toast("🌱 Born with nothing but hunger."); });
   start("quickRoyal",function(){ newLife({wealth:"rich"}); toast("👑 Born into silk sheets."); });
   start("quickChaos",function(){ newLife({wealth:"middle",fate:{nemesis:true,ill:false,trust:false}}); toast("🎲 Chaos chose you. Good luck."); });
+  start("challengeBtn",function(){ openChallengeModal(); });
   $("randomizeBtn").onclick=function(){ var g=$("cBio").value==="other"?pick(["male","female"]):$("cBio").value; $("cFirst").value=rNameG(g).split(" ")[0]; $("cLast").value=pick(LAST);
     function rsel(id,arr){ var e=$(id); if(e)e.selectedIndex=Math.floor(rnd()*arr.length); }
     rsel("cRace",RACES); toggleMixedRow();

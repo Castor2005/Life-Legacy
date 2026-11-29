@@ -225,4 +225,13 @@ function historyEraEffect(y){
     return {gdp:0,mood:0};
   }catch(e){ return {gdp:0,mood:0}; }
 }
+function eraFlags(y){
+  try{
+    y=Math.floor(+y)||0;
+    var war=(y>=1914&&y<=1918)||(y>=1939&&y<=1945)||(y>=1950&&y<=1953)||(y>=1965&&y<=1973);
+    var dep=(y>=1929&&y<=1939)||y===2008||y===2009||y===2020;
+    var unrest=(y===1968||y===2020||(y>=2019&&y<=2021));
+    return {war:war,dep:dep,draft:war&&y>=1940,unrest:unrest};
+  }catch(e){ return {war:false,dep:false,draft:false,unrest:false}; }
+}
 LL.files.push("history");

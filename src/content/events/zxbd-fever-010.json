@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Eyes that keep coming back. The week bends around this moment. Questions with answers written all over your face. {{n.name}} keeps finding reasons to stand close."
+  "template": "A brush of hands, held one beat long. Somewhere, a door closes softly. Questions with answers written all over your face. {{n.name}} keeps finding reasons to stand close."
  },
  "choices": [
   {
@@ -64,17 +64,6 @@
        "expr": "n.name"
       }
      }
-    },
-    {
-     "op": "chance",
-     "p": "0.5",
-     "then": [
-      {
-       "op": "stat",
-       "key": "happiness",
-       "delta": "2"
-      }
-     ]
     },
     {
      "op": "outcome",

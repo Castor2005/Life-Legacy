@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Every favor logged, every birthday kept. Rain keeps time on the windows. Months of remembered birthdays and well-timed favors. {{n.name}} is nearly, nearly yours."
+  "template": "Patience, wearing a smile. Rain keeps time on the windows. Months of remembered birthdays and well-timed favors. {{n.name}} is nearly, nearly yours."
  },
  "choices": [
   {
@@ -59,11 +59,12 @@
     },
     {
      "op": "chance",
-     "p": "0.4",
+     "p": "0.5",
      "then": [
       {
-       "op": "xp",
-       "n": 1
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
       }
      ]
     },
@@ -108,6 +109,16 @@
       },
       "line": "The game changed shape."
      }
+    },
+    {
+     "op": "chance",
+     "p": "0.4",
+     "then": [
+      {
+       "op": "xp",
+       "n": 1
+      }
+     ]
     },
     {
      "op": "outcome",

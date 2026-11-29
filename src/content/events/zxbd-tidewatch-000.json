@@ -17,7 +17,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Grey light, low spirits. You carry it with you for days. The Will frowns on the world, and {{n.name}} feels it too."
+  "template": "Grey light, low spirits. The week bends around this moment. The Will frowns on the world, and {{n.name}} feels it too."
  },
  "choices": [
   {
@@ -69,7 +69,7 @@
     {
      "op": "stat",
      "key": "discipline",
-     "delta": "6"
+     "delta": "5"
     },
     {
      "op": "call",
@@ -81,17 +81,6 @@
       "dt": "3",
       "dg": "0"
      }
-    },
-    {
-     "op": "chance",
-     "p": "0.5",
-     "then": [
-      {
-       "op": "stat",
-       "key": "happiness",
-       "delta": "2"
-      }
-     ]
     },
     {
      "op": "outcome",

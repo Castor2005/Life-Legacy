@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Too many coincidences, noticed. It settles into family lore. A sideways look. A question asked twice. {{n.name}} feels the shape of your long game."
+  "template": "Too many coincidences, noticed. Dawn finds you still thinking about it. A sideways look. A question asked twice. {{n.name}} feels the shape of your long game."
  },
  "choices": [
   {
@@ -54,6 +54,16 @@
       },
       "line": "Saw the strings — and stayed."
      }
+    },
+    {
+     "op": "chance",
+     "p": "0.4",
+     "then": [
+      {
+       "op": "xp",
+       "n": 1
+      }
+     ]
     },
     {
      "op": "outcome",
@@ -107,12 +117,11 @@
     },
     {
      "op": "chance",
-     "p": "0.5",
+     "p": "0.4",
      "then": [
       {
-       "op": "stat",
-       "key": "happiness",
-       "delta": "2"
+       "op": "xp",
+       "n": 1
       }
      ]
     },

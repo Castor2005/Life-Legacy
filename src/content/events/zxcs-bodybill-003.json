@@ -1,0 +1,76 @@
+{
+ "id": "zxcs-bodybill-003",
+ "minAge": 18,
+ "maxAge": 80,
+ "title": "The body collects",
+ "tags": [
+  "family",
+  "health"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "expr": "s.stats.health<=25"
+ },
+ "text": "Stairs become negotiations. Dawn finds you still thinking about it. Every shortcut sent an invoice.",
+ "choices": [
+  {
+   "label": "Rest for real",
+   "hint": "health+",
+   "effects": [
+    {
+     "op": "money",
+     "amount": "-1200"
+    },
+    {
+     "op": "stat",
+     "key": "health",
+     "delta": "12"
+    },
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "4"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Sleep, soup, specialists. Boring. Miraculous."
+    }
+   ]
+  },
+  {
+   "label": "Push through",
+   "hint": "risk+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "health",
+     "delta": "-6"
+    },
+    {
+     "op": "set",
+     "path": "prestige",
+     "value": "s.prestige+(4)"
+    },
+    {
+     "op": "money",
+     "amount": "900"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Grit pays today. The body keeps the receipt for later."
+    }
+   ]
+  }
+ ]
+}

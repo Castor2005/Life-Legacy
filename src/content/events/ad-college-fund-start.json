@@ -1,47 +1,61 @@
 {
- "id": "ad-college-fund-start",
- "minAge": 30,
- "maxAge": 42,
- "title": "529 day",
- "tags": [
-  "adult-life",
-  "money"
- ],
- "weight": 1,
- "preconditions": {
-  "p": "relationships.children.length",
-  "gte": 1
- },
- "text": "The college fund opens with a hundred dollars and big dreams.",
- "choices": [
-  {
-   "label": "Automate monthly",
-   "hint": "smarts+",
-   "effects": [
-    {
-     "op": "money",
-     "amount": "-(2400)"
-    },
-    {
-     "op": "outcome",
-     "tpl": "Monthly transfers hum. Compounding starts its long work."
-    }
-   ]
+  "id": "ad-college-fund-start",
+  "minAge": 30,
+  "maxAge": 42,
+  "title": "529 day",
+  "tags": [
+    "adult-life",
+    "money"
+  ],
+  "weight": 1,
+  "preconditions": {
+    "p": "relationships.children.length",
+    "gte": 1
   },
-  {
-   "label": "Grandparent match",
-   "hint": "social+",
-   "effects": [
+  "text": "The college fund opens with a hundred dollars and big dreams.",
+  "choices": [
     {
-     "op": "stat",
-     "key": "social",
-     "delta": "5"
+      "label": "Automate monthly",
+      "hint": "smarts+",
+      "effects": [
+        {
+          "op": "money",
+          "amount": "-(2400)"
+        },
+        {
+          "op": "outcome",
+          "tpl": "Monthly transfers hum. Compounding starts its long work."
+        },
+        {
+          "op": "branch",
+          "cond": {
+            "p": "money",
+            "lt": 0
+          },
+          "then": [
+            {
+              "op": "flag",
+              "key": "lf_debt",
+              "value": 1
+            }
+          ]
+        }
+      ]
     },
     {
-     "op": "outcome",
-     "tpl": "Grandparents match gifts. The fund doubles its pace."
+      "label": "Grandparent match",
+      "hint": "social+",
+      "effects": [
+        {
+          "op": "stat",
+          "key": "social",
+          "delta": "5"
+        },
+        {
+          "op": "outcome",
+          "tpl": "Grandparents match gifts. The fund doubles its pace."
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

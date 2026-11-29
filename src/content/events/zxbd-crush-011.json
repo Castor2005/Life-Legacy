@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Your pulse finds a new tempo. Rain keeps time on the windows. {{n.name}} looks at you like the room is empty except you."
+  "template": "Everyone else blurs at the edges. Somewhere, a door closes softly. {{n.name}} looks at you like the room is empty except you."
  },
  "choices": [
   {
@@ -33,17 +33,6 @@
        "expr": "n.name"
       }
      }
-    },
-    {
-     "op": "chance",
-     "p": "0.5",
-     "then": [
-      {
-       "op": "stat",
-       "key": "happiness",
-       "delta": "2"
-      }
-     ]
     },
     {
      "op": "outcome",
@@ -73,6 +62,17 @@
       },
       "line": "Looked at like that, in public."
      }
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
     },
     {
      "op": "outcome",

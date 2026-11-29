@@ -137,14 +137,20 @@ async function fireEvent(){
   if(!fresh.length)seen.length=0;
   /* PCG lean: the year's rhythm tilts the dice — work years surface job
    * events, love years surface romance, risk years let crime through. The
-   * never[] list from the agent plan suppresses off-rhythm extremes. */
+   * never[] list from the agent plan suppresses off-rhythm extremes.
+   * v0.1.10.013: player tastes multiply in too (liked ×3, avoided ×0.3). */
   var wts = null;
   try {
-    if (window.LL && LL.pcg && typeof LL.pcg.eventWeightMult === "function") {
+    var usePcg=(window.LL && LL.pcg && typeof LL.pcg.eventWeightMult === "function");
+    var useTaste=(typeof tasteWeightMult === "function");
+    var useHaunt=(typeof hauntWeightMult === "function");
+    if (usePcg || useTaste || useHaunt) {
       wts = src.map(function (e) {
         var base = ((e.weight | 0) > 0 ? e.weight : 1);
         var mult = 1;
-        try { mult = LL.pcg.eventWeightMult(e) || 1; } catch (ee) {}
+        try { if(usePcg)mult *= LL.pcg.eventWeightMult(e) || 1; } catch (ee) {}
+        try { if(useTaste)mult *= tasteWeightMult(e) || 1; } catch (ee2) {}
+        try { if(useHaunt)mult *= hauntWeightMult(e) || 1; } catch (ee3) {}
         return base * mult;
       });
     }
@@ -203,8 +209,13 @@ function streamEvText(txt){
     }catch(e){ try{clearInterval(evStreamTimer);}catch(e2){} evStreamTimer=null; }
   },30);
 }
-/* ---- photorealistic event art, same protagonist ---- */
-function photoNeg(extra){ return "cartoon, illustration, painting, drawing, anime, CGI, 3d render, deformed, different person, face change, morphing, blurry, text, watermark, logo"+(extra?", "+extra:""); }
+/* ---- global image style (chat settings → ALL AI art) ----
+ * cine/portrait keep each scene's own photoreal head; anime/oil swap the
+ * style head everywhere (portraits, events, director, nights, chat).
+ * Identity-lock tokens stay in the negative for every style. */
+function artStyleKey(){ try{ var st=S&&S.chatImg&&S.chatImg.style; if(st==="anime"||st==="oil"||st==="portrait"||st==="cine")return st; }catch(e){} return "cine"; }
+function artHead(fallback){ var k=artStyleKey(); if(k==="anime")return "Beautiful anime illustration, studio quality, expressive faces, vibrant, no text no watermark"; if(k==="oil")return "Classical oil painting, rich brushwork, museum quality, no text no watermark"; return fallback; }
+function photoNeg(extra){ var k=artStyleKey(); var base="deformed, different person, face change, morphing, blurry, text, watermark, logo"; if(k!=="anime"&&k!=="oil")base="cartoon, illustration, painting, drawing, anime, CGI, 3d render, "+base; return base+(extra?", "+extra:""); }
 
 /* ---- unified realistic image engine (basic + advanced plugins) ----
  * requestImage() races BOTH plugins with the basic one starting immediately:
@@ -320,7 +331,7 @@ function paintEvent(ev){
   if(!artEnabled()){ if(load)load.style.display="none"; return; }
   var scene=""; try{ scene=typeof ev.text==="function"?ev.text(S):ev.text; }catch(e){ scene=ev.title||""; }
   /* composition FIRST (wide scene, never a close-up), short identity anchor last, fresh seed every call */
-  var prompt="Ultra-photorealistic cinematic film still, real human photography, natural skin texture, realistic lighting, no cartoon no illustration no painting no text no watermark. Wide shot, full scene composition: the people involved fully visible in their surroundings. NOT a close-up, NOT a headshot, NOT a single-person portrait, NOT a selfie. SCENE: "+ev.title+" — "+String(scene).slice(0,350)+". Featuring "+S.firstName+" "+S.lastName+" ("+ageWord(S.age)+" "+raceLabel()+" "+subjWord(S)+", same face as always, "+attireFor()+"); context: "+aiLogTail(1);
+  var prompt=artHead("Ultra-photorealistic cinematic film still, real human photography, natural skin texture, realistic lighting, no cartoon no illustration no painting no text no watermark")+". Wide shot, full scene composition: the people involved fully visible in their surroundings. NOT a close-up, NOT a headshot, NOT a single-person portrait, NOT a selfie. SCENE: "+ev.title+" — "+String(scene).slice(0,350)+". Featuring "+S.firstName+" "+S.lastName+" ("+ageWord(S.age)+" "+raceLabel()+" "+subjWord(S)+", same face as always, "+attireFor()+"); context: "+aiLogTail(1);
   try{
     requestImage({prompt:prompt,negativePrompt:photoNeg(S.age<18?"beard, mustache, goatee, facial hair, tattoos":"")+", close-up, closeup, headshot, single person, selfie, face close-up",resolution:"768x512",guidanceScale:9,seed:(Date.now()+Math.floor(Math.random()*1e9))%2147483647}).then(function(r){
       if(my!==evImgToken)return;

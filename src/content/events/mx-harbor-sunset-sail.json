@@ -1,48 +1,66 @@
 {
- "id": "mx-harbor-sunset-sail",
- "minAge": 22,
- "maxAge": 70,
- "title": "Sunset charter",
- "tags": [
-  "adult-life",
-  "love"
- ],
- "weight": 1,
- "preconditions": {
-  "partner": "dating"
- },
- "text": "A sunset sail for two. The harbor glows gold.",
- "choices": [
-  {
-   "label": "Propose aboard",
-   "hint": "happiness+",
-   "effects": [
-    {
-     "op": "money",
-     "amount": "-(1200)"
-    },
-    {
-     "op": "partnerMarry"
-    },
-    {
-     "op": "outcome",
-     "tpl": "On the bow, at golden hour: yes. The captain cheers."
-    }
-   ]
+  "id": "mx-harbor-sunset-sail",
+  "minAge": 22,
+  "maxAge": 70,
+  "title": "Sunset charter",
+  "tags": [
+    "adult-life",
+    "love"
+  ],
+  "weight": 1,
+  "preconditions": {
+    "all": [
+      {
+        "partner": "dating"
+      },
+      {
+        "p": "flags.sc_mx_harbor_sunset_sail",
+        "ne": 1
+      }
+    ]
   },
-  {
-   "label": "Savor the sail",
-   "hint": "social+",
-   "effects": [
+  "text": "A sunset sail for two. The harbor glows gold.",
+  "choices": [
     {
-     "op": "partnerRel",
-     "delta": "8"
+      "label": "Propose aboard",
+      "hint": "happiness+",
+      "effects": [
+        {
+          "op": "money",
+          "amount": "-(1200)"
+        },
+        {
+          "op": "partnerMarry"
+        },
+        {
+          "op": "flag",
+          "key": "sc_mx_harbor_sunset_sail",
+          "value": 1
+        },
+        {
+          "op": "outcome",
+          "tpl": "On the bow, at golden hour: yes. The captain cheers."
+        }
+      ]
     },
     {
-     "op": "outcome",
-     "tpl": "Dolphins escort you home. The evening needs no agenda."
+      "label": "Savor the sail",
+      "hint": "social+",
+      "effects": [
+        {
+          "op": "partnerRel",
+          "delta": "8"
+        },
+        {
+          "op": "flag",
+          "key": "sc_mx_harbor_sunset_sail",
+          "value": 1
+        },
+        {
+          "op": "outcome",
+          "tpl": "Dolphins escort you home. The evening needs no agenda."
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

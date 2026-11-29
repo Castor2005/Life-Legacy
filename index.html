@@ -177,6 +177,7 @@ window.root = window.root || {};
 <script src="src/engine/act-events.js"></script>
 <script src="src/engine/romance.js"></script>
 <script src="src/engine/world.js"></script>
+<script src="src/engine/drives.js"></script>
 <script src="src/engine/render.js"></script>
 <script src="src/engine/dossier.js"></script>
 <script src="src/engine/intimacy.js"></script>
@@ -248,6 +249,7 @@ window.root = window.root || {};
           <button class="qstart" id="quickPeasant" title="Born poor, karma rich"><b>🌱 Peasant</b><small>Born poor, karma rich</small></button>
           <button class="qstart" id="quickRoyal" title="Born rich, prestige loaded"><b>👑 Royal</b><small>Born rich, prestige loaded</small></button>
           <button class="qstart" id="quickChaos" title="Random chaos: nemesis and crime flag"><b>🎲 Chaos</b><small>Nemesis, crime flag</small></button>
+          <button class="qstart" id="challengeBtn" title="Fixed-start lives with goals and glory"><b>🎯 Challenges</b><small>Goals, glory</small></button>
         </div>
         <div class="secttl at-index" style="margin-top:16px"><span>What's inside</span></div>
        <div class="feat">
@@ -410,7 +412,7 @@ window.root = window.root || {};
     <input id="chatInput" class="tin" placeholder="Say something… (type / for commands)" maxlength="280" autocomplete="off" />
     <button class="btn small" id="chatSend">Send →</button>
   </div>
-  <details class="chatset">
+  <details class="chatset" id="chatSetDetails">
     <summary>⚙️ Chat settings & cheats</summary>
     <div class="sub" id="chatSelfLine" style="margin:2px 0 6px"></div>
     <div class="rowbtns" id="chatRulesRow" style="margin-bottom:6px"></div>
@@ -436,7 +438,7 @@ window.root = window.root || {};
         <button class="mini" id="chatHistClear">🗑️ Clear chat</button>
       </div>
       <div class="imgset">
-        <label>Image style<select id="chatImgStyle"><option value="cine">🎬 Cinematic photoreal</option><option value="portrait">🧍 Portrait close-up</option><option value="anime">🌸 Anime</option><option value="oil">🖼️ Oil painting</option></select></label>
+        <label>Image style (all AI art)<select id="chatImgStyle"><option value="cine">🎬 Cinematic photoreal</option><option value="portrait">🧍 Portrait close-up</option><option value="anime">🌸 Anime</option><option value="oil">🖼️ Oil painting</option></select></label>
         <label>Image size<select id="chatImgRes"><option value="512x512">⬛ Square</option><option value="768x512">🖥️ Wide</option><option value="512x768">📱 Tall</option><option value="768x768">⬛ Large</option></select></label>
       </div>
       <p class="sub">Cheats apply instantly and sync to relationships. Wiping memory makes them forget everything — gifts, insults and chats included.</p>
@@ -450,6 +452,12 @@ window.root = window.root || {};
   <h3>👤 <span id="dossierTitle">Dossier</span></h3>
   <div id="dossierBody"></div>
   <div style="margin-top:10px"><button class="mini" data-close="dossierModal">Close</button></div>
+</div></div>
+
+<div class="overlay hidden" id="householdModal"><div class="modal">
+  <h3>🏠 Household inspections</h3>
+  <div class="slots" id="householdBody"></div>
+  <div style="margin-top:10px"><button class="mini" data-close="householdModal">Close</button></div>
 </div></div>
 
 <div class="overlay hidden" id="bedModal"><div class="modal chat-modal">
@@ -486,6 +494,62 @@ window.root = window.root || {};
   <div class="secttl">Heir</div>
   <div class="slots" id="heirList"></div>
   <div style="margin-top:10px"><button class="mini" data-close="dynastyModal">Close</button></div>
+</div></div>
+
+<!-- CHALLENGE MODAL -->
+<div class="overlay hidden" id="challengeModal"><div class="modal">
+  <h3>🎯 Challenge lives</h3>
+  <p class="sub" id="challengeInfo">Fixed starts, checkable goals, prestige glory. Starting one begins a new life.</p>
+  <div class="slots" id="challengeBody"></div>
+  <div style="margin-top:10px"><button class="mini" data-close="challengeModal">Close</button></div>
+</div></div>
+
+<!-- DISTRICT MODAL -->
+<div class="overlay hidden" id="districtModal"><div class="modal">
+  <h3>📍 Move district</h3>
+  <p class="sub" id="districtInfo">Where you live shapes the life. Moving costs $500.</p>
+  <div class="slots" id="districtBody"></div>
+  <div style="margin-top:10px"><button class="mini" data-close="districtModal">Close</button></div>
+</div></div>
+
+<!-- TASTES MODAL -->
+<div class="overlay hidden" id="tastesModal"><div class="modal">
+  <h3>🎭 Tastes</h3>
+  <p class="sub" id="tastesInfo">Shape the stories that find you. Likes surface ~3× as often, avoids fade.</p>
+  <div class="slots" id="tastesBody"></div>
+  <div style="margin-top:10px"><button class="mini" data-close="tastesModal">Close</button></div>
+</div></div>
+
+<!-- HAUNTS MODAL -->
+<div class="overlay hidden" id="hauntsModal"><div class="modal">
+  <h3>📍 Haunts</h3>
+  <p class="sub" id="hauntsInfo">Where your year happens. Change free, once a year.</p>
+  <div class="slots" id="hauntsBody"></div>
+  <div style="margin-top:10px"><button class="mini" data-close="hauntsModal">Close</button></div>
+</div></div>
+
+<!-- AMBITION MODAL -->
+<div class="overlay hidden" id="ambitionModal"><div class="modal">
+  <h3>🎯 Dictate your ambition</h3>
+  <p class="sub">Resolve a stat to 80 — fulfill it for +100 prestige and full happiness. Unfinished dreams pass to heirs.</p>
+  <div class="slots" id="ambitionBody"></div>
+  <div style="margin-top:10px"><button class="mini" data-close="ambitionModal">Close</button></div>
+</div></div>
+
+<!-- VOWS MODAL -->
+<div class="overlay hidden" id="vowsModal"><div class="modal">
+  <h3>🤝 Vows to the Will</h3>
+  <p class="sub" id="vowsInfo">Bargain with the universe: keep your vow and the tide rises (+3/yr); break it and the Will goes cold.</p>
+  <div class="slots" id="vowsBody"></div>
+  <div style="margin-top:10px"><button class="mini" data-close="vowsModal">Close</button></div>
+</div></div>
+
+<!-- TRADITIONS MODAL -->
+<div class="overlay hidden" id="traditionsModal"><div class="modal">
+  <h3>🕯️ Family traditions</h3>
+  <p class="sub">Keep up to 3. Each fires every year with its own small blessing — and passes to your heir.</p>
+  <div class="slots" id="traditionsBody"></div>
+  <div style="margin-top:10px"><button class="mini" data-close="traditionsModal">Close</button></div>
 </div></div>
 
 <!-- TIMELINE MODAL -->
@@ -620,8 +684,8 @@ window.root = window.root || {};
 <div class="overlay hidden" id="helpModal"><div class="modal">
   <h3>❓ How to play</h3>
   <p class="sub">One soul, one roll of fate — live year by year, found a dynasty.</p>
-  <div class="secttl">✨ Ask Anya</div>
-  <p class="sub">Your in-game guide — she sees your current life and answers how anything works, right here.</p>
+  <div class="secttl"><img class="anya-face big" src="src/images/anya.jpg" alt="Anya" onerror="this.remove()" />Ask Anya</div>
+  <p class="sub">Your in-game guide — she sees your current life and answers how anything works, right here. (Her portrait is interface, not AI art — it stays on even with 🎨 off.)</p>
   <div class="chatthread" id="anyaThread" style="max-height:220px"></div>
   <div class="chatrow">
     <input id="anyaInput" class="tin" placeholder="Ask Anya… e.g. how do heirs work?" maxlength="280" autocomplete="off" />

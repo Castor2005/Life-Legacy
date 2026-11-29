@@ -1,51 +1,65 @@
 {
- "id": "ad-minivan-math",
- "minAge": 30,
- "maxAge": 40,
- "title": "The third row",
- "tags": [
-  "adult-life",
-  "family"
- ],
- "weight": 1,
- "preconditions": {
-  "p": "relationships.children.length",
-  "gte": 1
- },
- "text": "Two kids, one sedan, zero space. The minivan looms.",
- "choices": [
-  {
-   "label": "Embrace the van",
-   "hint": "happiness+",
-   "effects": [
-    {
-     "op": "money",
-     "amount": "-(8000)"
-    },
-    {
-     "op": "stat",
-     "key": "happiness",
-     "delta": "6"
-    },
-    {
-     "op": "outcome",
-     "tpl": "Sliding doors change everything. Resistance was futile."
-    }
-   ]
+  "id": "ad-minivan-math",
+  "minAge": 30,
+  "maxAge": 40,
+  "title": "The third row",
+  "tags": [
+    "adult-life",
+    "family"
+  ],
+  "weight": 1,
+  "preconditions": {
+    "p": "relationships.children.length",
+    "gte": 1
   },
-  {
-   "label": "Roof box instead",
-   "hint": "smarts+",
-   "effects": [
+  "text": "Two kids, one sedan, zero space. The minivan looms.",
+  "choices": [
     {
-     "op": "money",
-     "amount": "-(500)"
+      "label": "Embrace the van",
+      "hint": "happiness+",
+      "effects": [
+        {
+          "op": "money",
+          "amount": "-(8000)"
+        },
+        {
+          "op": "stat",
+          "key": "happiness",
+          "delta": "6"
+        },
+        {
+          "op": "outcome",
+          "tpl": "Sliding doors change everything. Resistance was futile."
+        },
+        {
+          "op": "branch",
+          "cond": {
+            "p": "money",
+            "lt": 0
+          },
+          "then": [
+            {
+              "op": "flag",
+              "key": "lf_debt",
+              "value": 1
+            }
+          ]
+        }
+      ]
     },
     {
-     "op": "outcome",
-     "tpl": "Roof box buys two years. The van waits patiently."
+      "label": "Roof box instead",
+      "hint": "smarts+",
+      "effects": [
+        {
+          "op": "money",
+          "amount": "-(500)"
+        },
+        {
+          "op": "outcome",
+          "tpl": "Roof box buys two years. The van waits patiently."
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

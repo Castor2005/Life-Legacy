@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Laughter that lands like a touch. Dawn finds you still thinking about it. Questions with answers written all over your face. {{n.name}} keeps finding reasons to stand close."
+  "template": "Laughter that lands like a touch. You carry it with you for days. Questions with answers written all over your face. {{n.name}} keeps finding reasons to stand close."
  },
  "choices": [
   {
@@ -45,6 +45,17 @@
       },
       "line": "Curiosity, fully fed."
      }
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
     },
     {
      "op": "outcome",

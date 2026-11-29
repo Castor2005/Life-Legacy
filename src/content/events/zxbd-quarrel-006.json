@@ -88,6 +88,17 @@
      }
     },
     {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
      "op": "outcome",
      "tpl": "{{n.name}} remembers this. Oh, they remember."
     }

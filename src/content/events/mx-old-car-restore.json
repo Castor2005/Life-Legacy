@@ -1,43 +1,71 @@
 {
- "id": "mx-old-car-restore",
- "minAge": 20,
- "maxAge": 70,
- "title": "Barn classic",
- "tags": [
-  "adult-life",
-  "money"
- ],
- "weight": 1,
- "preconditions": null,
- "text": "A 1968 coupe sleeps in a barn. The price dares you.",
- "choices": [
-  {
-   "label": "Restore over years",
-   "hint": "smarts+",
-   "effects": [
+  "id": "mx-old-car-restore",
+  "minAge": 20,
+  "maxAge": 70,
+  "title": "Barn classic",
+  "tags": [
+    "adult-life",
+    "money"
+  ],
+  "weight": 1,
+  "preconditions": null,
+  "text": "A 1968 coupe sleeps in a barn. The price dares you.",
+  "choices": [
     {
-     "op": "money",
-     "amount": "-(9000)"
+      "label": "Restore over years",
+      "hint": "smarts+",
+      "effects": [
+        {
+          "op": "money",
+          "amount": "-(9000)"
+        },
+        {
+          "op": "outcome",
+          "tpl": "Chrome thunder returns. Trophies follow the rumble."
+        },
+        {
+          "op": "branch",
+          "cond": {
+            "p": "money",
+            "lt": 0
+          },
+          "then": [
+            {
+              "op": "flag",
+              "key": "lf_debt",
+              "value": 1
+            }
+          ]
+        }
+      ]
     },
     {
-     "op": "outcome",
-     "tpl": "Chrome thunder returns. Trophies follow the rumble."
+      "label": "Enjoy as-is",
+      "hint": "happiness+",
+      "effects": [
+        {
+          "op": "money",
+          "amount": "-(3000)"
+        },
+        {
+          "op": "outcome",
+          "tpl": "Patina and purrs. You drive history daily."
+        },
+        {
+          "op": "branch",
+          "cond": {
+            "p": "money",
+            "lt": 0
+          },
+          "then": [
+            {
+              "op": "flag",
+              "key": "lf_debt",
+              "value": 1
+            }
+          ]
+        }
+      ]
     }
-   ]
-  },
-  {
-   "label": "Enjoy as-is",
-   "hint": "happiness+",
-   "effects": [
-    {
-     "op": "money",
-     "amount": "-(3000)"
-    },
-    {
-     "op": "outcome",
-     "tpl": "Patina and purrs. You drive history daily."
-    }
-   ]
-  }
- ]
+  ]
 }

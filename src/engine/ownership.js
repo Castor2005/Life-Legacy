@@ -74,6 +74,111 @@ function claimFocusCycle(npcName){
     try{ if(typeof render==="function")render(); }catch(e){}
   }catch(e){}
 }
+/* ---- household labor + inspections (v0.1.10.006, FC-lite jobs) ----
+ * Devotees can be put to real entry work (their NPC mirror takes a real jobId,
+ * so the world treats them as employed); 5% tithe keeps flowing while they
+ * obey. Obedience <30 means they pocket the wage instead. All lazy/undefined-
+ * safe; inspections read live state, never mutate it. */
+function claimJobFor(ob){
+  if(ob>=60)return "driver";
+  if(ob>=45)return "retail";
+  return "fastfood";
+}
+function putClaimToWork(npcName){
+  try{
+    if(!S||!S.alive)return;
+    if(S.age<18){ toast("🔒 18+ only."); return; }
+    var x=sexEnsure(); if(!x)return;
+    var c=getClaim(npcName); if(!c){ toast("Claim them first (⛓️)!"); return; }
+    c=richClaimFill(c);
+    if(c.stage<2){ toast("🔒 Stage 2+ devotion first — they won't hold a job yet."); return; }
+    var wn=(typeof wFindNPC==="function")?wFindNPC(c.name):null;
+    if(!wn||!wn.alive){ toast("They're gone. 🕊️"); return; }
+    if(wn.age<18||wn.age>65){ toast("Not working age."); return; }
+    if(wn.jobId&&wn.jobId!=="unemployed"){ toast("Already working as "+jobNameById(wn.jobId)+"."); return; }
+    if(S.money<500){ toast("💸 Placement costs $500."); return; }
+    S.money-=500;
+    var jid=claimJobFor(c.obedience);
+    wn.jobId=jid;
+    try{ if(typeof wPushRel==="function")wPushRel(wn); }catch(e){}
+    try{ if(typeof npcMem==="function")npcMem(wn,"You found them honest work ("+jobNameById(jid)+"). They tithe 5% and stand taller."); }catch(e){}
+    c.obedience=clamp100(c.obedience+3);
+    pushLog(S.age,"💼",c.name+" starts work as "+jobNameById(jid)+" — 5% tithe flows while they obey (obedience "+Math.round(c.obedience)+"). −$500 placement.","good");
+    try{ if(typeof openHousehold==="function")openHousehold(); }catch(e){}
+    try{ autosave(); }catch(e){}
+    try{ if(typeof render==="function")render(); }catch(e){}
+  }catch(e){}
+}
+function releaseClaim(npcName){
+  try{
+    if(!S||!S.alive)return;
+    var x=sexEnsure(); if(!x||!x.claims||!x.claims.length){ toast("No one to free."); return; }
+    var ci=-1; for(var i=0;i<x.claims.length;i++) if(x.claims[i]&&x.claims[i].name===npcName)ci=i;
+    if(ci<0){ toast("They aren't yours."); return; }
+    var c=x.claims[ci];
+    x.claims.splice(ci,1);
+    if(x.alpha===npcName)x.alpha=haremAlpha();
+    var wn=(typeof wFindNPC==="function")?wFindNPC(npcName):null;
+    if(wn){ wn.rel=clamp100(55); wn.note="Freed by you — grateful, wary, free."; try{ if(typeof wPushRel==="function")wPushRel(wn); }catch(e){} try{ if(typeof npcMem==="function")npcMem(wn,"You let them go with kindness and a full purse."); }catch(e2){} }
+    S.stats.karma=clamp100(S.stats.karma+6);
+    pushLog(S.age,"🕊️","You release "+npcName+" — collar off, purse full, no strings. They weep, then smile. (+6 karma)","good");
+    try{ if(typeof openHousehold==="function")openHousehold(); }catch(e3){}
+    try{ autosave(); }catch(e4){}
+    try{ if(typeof render==="function")render(); }catch(e5){}
+  }catch(e){}
+}
+function householdTitheEst(c,wn){
+  try{
+    if(!wn||!wn.alive||wn.age<18||wn.age>65||!wn.jobId||wn.jobId==="unemployed")return 0;
+    if(typeof jobById!=="function")return 0;
+    var wj=jobById(wn.jobId);
+    if(!wj||!wj.pay||c.obedience<30)return 0;
+    return Math.round(wj.pay*0.05);
+  }catch(e){ return 0; }
+}
+function openHousehold(){
+  try{
+    if(!S||!S.alive){ toast("No life yet!"); return; }
+    var x=sexEnsure(); if(!x)return;
+    var body=$("householdBody"); if(!body)return;
+    var h="";
+    if(!x.claims.length){
+      h+='<div class="slot"><div class="grow"><b>🏠 An empty house</b><small>⛓️ Claim someone (Social tab, 18+) and they will appear here — inspected, employed, tithed.</small></div></div>';
+    }else{
+      var tot=0, emp=0;
+      for(var i=0;i<x.claims.length;i++){
+        var c=richClaimFill(x.claims[i]);
+        var wn=null; try{ wn=(typeof wFindNPC==="function")?wFindNPC(c.name):null; }catch(e){}
+        var est=householdTitheEst(c,wn); tot+=est; if(est>0)emp++;
+        var job=wn?(wn.alive?((wn.jobId&&wn.jobId!=="unemployed")?jobNameById(wn.jobId):"between jobs"):"🕊️"):"—";
+        var preg=c.preg&&c.preg.state!=="none"?(" · 🤰 "+c.preg.state):"";
+        h+='<div class="slot"><div class="grow"><b>'+esc(c.name)+'</b><small>'
+          +esc(c.mode)+' · stage '+c.stage+' · own '+Math.round(c.own)+' · ob '+Math.round(c.obedience)+' · jealous '+Math.round(c.jealousy)+preg
+          +'<br>💼 '+esc(job)+(est>0?(" · tithe ~"+fmt$(est)+"/yr"):(wn&&wn.jobId&&wn.jobId!=="unemployed"?" · pockets it (obedience <30)":" · no wage"))
+          +'</small></div><div style="display:flex;gap:6px;flex-wrap:wrap">'
+          +((wn&&wn.id)?'<button class="mini" onclick="householdAct(\'chat\',\''+esc(c.name).replace(/'/g,"\\'")+'\')">💬</button>':"")
+          +((!wn||!wn.jobId||wn.jobId==="unemployed")?'<button class="mini" onclick="householdAct(\'work\',\''+esc(c.name).replace(/'/g,"\\'")+'\')">💼 $500</button>':"")
+          +'<button class="mini" onclick="householdAct(\'free\',\''+esc(c.name).replace(/'/g,"\\'")+'\')">🕊️</button>'
+          +'</div></div>';
+      }
+      h='<div class="slot"><div class="grow"><b>🏠 Household ledger</b><small>'+x.claims.length+' devotee'+(x.claims.length===1?"":"s")+' · '+emp+' earning · ~'+fmt$(tot)+'/yr tithe · rule: '+esc(ownLaw().label).slice(0,80)+'</small></div></div>'+h;
+    }
+    body.innerHTML=h;
+    openModal("householdModal");
+  }catch(e){ toast("That didn't land. Try again."); }
+}
+function householdAct(kind,name){
+  try{
+    if(kind==="chat"){
+      var wn=(typeof wFindNPC==="function")?wFindNPC(name):null;
+      if(!wn){ toast("They're gone. 🕊️"); return; }
+      closeModal("householdModal"); openChat(wn.id); return;
+    }
+    if(kind==="work"){ putClaimToWork(name); return; }
+    if(kind==="free"){ releaseClaim(name); return; }
+  }catch(e){ toast("That didn't land. Try again."); }
+}
+window.householdAct=householdAct;
 function sexEnsure(){
   if(!S)return null;
   if(!S.sex||typeof S.sex!=="object")S.sex=defaultSex();
@@ -501,10 +606,13 @@ function yearlyOwnership(silent){
         if(c.rules.speech)c.jealousy=Math.max(0,c.jealousy-2);
         if(c.rules.exposure)x.haremTension=clamp100(x.haremTension+1);
       }
-      /* working devotees tithe part of their wage */
+      /* working devotees tithe part of their wage — only while they obey */
       if(wn&&wn.alive&&wn.age>=18&&wn.age<=65&&wn.jobId&&wn.jobId!=="unemployed"&&typeof jobById==="function"){
         var wj=jobById(wn.jobId);
-        if(wj&&wj.pay>0){ var cut=Math.round(wj.pay*0.05); S.money+=cut; S.totalEarned+=cut; x._tithe=(x._tithe||0)+cut; }
+        if(wj&&wj.pay>0){
+          if(c.obedience>=30){ var cut=Math.round(wj.pay*0.05); S.money+=cut; S.totalEarned+=cut; x._tithe=(x._tithe||0)+cut; }
+          else { x._skimN=(x._skimN||0)+1; x._skim=(x._skim||0)+Math.round(wj.pay*0.05); }
+        }
       }
     }catch(e){}
     if(c.preg.state==="pregnant"&&rnd()<0.8){
@@ -521,6 +629,8 @@ function yearlyOwnership(silent){
     if(x._tithe>0){ var _tt=x._tithe; x._tithe=0;
       if(!silent)pushLog(S.age,"💰","Your working devotees tithe "+fmt$(_tt)+" of their wages. Ownership pays.","good");
       else if(typeof wNews==="function")wNews(S.age,"💰","Devotee tithes: "+fmt$(_tt)+"."); }
+    if(x._skimN>0){ var _sn=x._skimN, _sv=x._skim||0; x._skimN=0; x._skim=0;
+      if(!silent)pushLog(S.age,"👁️",_sn+" disobedient devotee"+(_sn>1?"s":"")+" pocketed "+fmt$(_sv)+" in wages (obedience <30) — train them, or cut them loose.","bad"); }
   }catch(e){}
   if(!silent&&x.haremTension>=70&&n>=2&&chance(0.22)){
     var a2=x.claims[Math.floor(rnd()*x.claims.length)], b2=x.claims[Math.floor(rnd()*x.claims.length)];

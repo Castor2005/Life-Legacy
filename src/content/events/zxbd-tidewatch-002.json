@@ -17,7 +17,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "The sky sits on the rooftops. Rain keeps time on the windows. The Will frowns on the world, and {{n.name}} feels it too."
+  "template": "The sky sits on the rooftops. Somewhere, a door closes softly. The Will frowns on the world, and {{n.name}} feels it too."
  },
  "choices": [
   {
@@ -57,17 +57,6 @@
      }
     },
     {
-     "op": "chance",
-     "p": "0.5",
-     "then": [
-      {
-       "op": "stat",
-       "key": "happiness",
-       "delta": "2"
-      }
-     ]
-    },
-    {
      "op": "outcome",
      "tpl": "Dark outside, warm inside. {{n.name}} won't forget who stayed."
     }
@@ -80,7 +69,7 @@
     {
      "op": "stat",
      "key": "discipline",
-     "delta": "5"
+     "delta": "6"
     },
     {
      "op": "call",

@@ -25,6 +25,20 @@
      "delta": "8"
     },
     {
+     "op": "branch",
+     "cond": {
+      "p": "money",
+      "lt": 0
+     },
+     "then": [
+      {
+       "op": "flag",
+       "key": "lf_debt",
+       "value": 1
+      }
+     ]
+    },
+    {
      "op": "outcome",
      "tpl": "Portugal rail pass with Marco. The stories pay dividends forever."
     }

@@ -46,7 +46,7 @@ function advanceCalendar(){
 function runYearlyBodySystems(silent){
   // School -> work -> money -> body. Returns false if the body step killed us
   // (yearlyBody calls die() internally); caller must finalize + stop.
-  yearlySchool(); yearlyWork(); yearlyMoney(silent); yearlyBody(silent);
+  yearlySchool(); yearlyWork(silent); yearlyMoney(silent); yearlyBody(silent);
   return S.alive;
 }
 function runYearlySocialSystems(silent){
@@ -92,10 +92,34 @@ function applyFlagOverrides(){
   if(S.flags.blessed)S.stats.karma=100;
   if(S.flags.everYouth)S.stats.looks=100;
 }
+/* v0.1.10.009 stress meter: named stages + trait-aware breaks at 100.
+ * personality-driven: the snap follows personality — social souls binge, driven souls
+ * collapse at work, angry souls blow up at someone, everyone else goes quiet. */
+function stressStage(v){ v=+v||0; if(v>=100)return "Break 💥"; if(v>=90)return "Breaking 💥"; if(v>=70)return "Fraying 🔥"; if(v>=40)return "Strained 😥"; return "Composed 🍃"; }
 function handleBurnout(){
   if(S.stress<100)return;
-  S.stress=82; S.stats.health=clamp100(S.stats.health-8); S.money=Math.max(0,S.money-2000);
-  pushLog(S.age,"😵","Burnout breakdown! Forced rest and therapy. -$2,000.","bad");
+  var g=S.stats;
+  if(hasTrait("gregarious")||hasTrait("lustful")||hasTrait("generous")){
+    var cost=Math.min(S.money,1500+Math.floor(rnd()*1500)); S.money-=cost;
+    g.happiness=clamp100(g.happiness+18); S.stress=70;
+    try{ S.relationships.friends.forEach(function(f){ f.rel=clamp100(f.rel+8); }); }catch(e){}
+    pushLog(S.age,"🎉","Stress SNAP — you blow "+fmt$(cost)+" on a legendary bender. Friends adore you; your wallet files a complaint.","bad");
+  }else if(hasTrait("ambitious")||hasTrait("diligent")||hasTrait("stubborn")||hasTrait("greedy")){
+    S.performance=10; S.prestige=Math.max(0,S.prestige-10); g.happiness=clamp100(g.happiness-8); S.stress=70;
+    if(S.flags.student)S.education.grades=clamp100(S.education.grades-8);
+    pushLog(S.age,"💼","BURNOUT — you blank on the big thing. Performance craters, prestige slips. Rest is no longer optional.","bad");
+  }else if(hasTrait("wrathful")||hasTrait("paranoid")){
+    S.prestige=Math.max(0,S.prestige-12); g.happiness=clamp100(g.happiness-6); S.stress=70;
+    var _t=null; try{ if(S.relationships.friends.length)_t=S.relationships.friends[Math.floor(rnd()*S.relationships.friends.length)]; }catch(e){}
+    if(_t){ _t.rel=clamp100(_t.rel-20); pushLog(S.age,"😡","You DETONATE at "+_t.name+" over nothing — the friendship may never recover. (−20 rel, −12 prestige)","bad"); }
+    else if(S.relationships.partner){ S.relationships.partner.rel=clamp100(S.relationships.partner.rel-15); pushLog(S.age,"😡","You DETONATE at "+S.relationships.partner.name+" over nothing — slammed doors for a week. (−15 rel, −12 prestige)","bad"); }
+    else pushLog(S.age,"😡","You detonate at a stranger in public. Everyone stares; the story follows you. (−12 prestige)","bad");
+  }else{
+    try{ S.relationships.friends.forEach(function(f){ f.rel=clamp100(f.rel-4); }); }catch(e){}
+    try{ if(S.relationships.partner)S.relationships.partner.rel=clamp100(S.relationships.partner.rel-6); }catch(e2){}
+    g.happiness=clamp100(g.happiness-4); g.health=clamp100(g.health+4); S.stress=60;
+    pushLog(S.age,"🏔️","You go quiet for weeks — door locked, phone dead. Everyone worries; you finally sleep. (−bonds, +health)","bad");
+  }
 }
 function recordYearHistory(){
   S.netHist.push(netWorth()); S.hapHist.push(S.stats.happiness);
@@ -110,7 +134,13 @@ function maybeTriggerAutoFocus(silent){
 function endYear(silent){
   if(!silent)maybeStory(false);
   checkAmbition();
+  try{ if(typeof midlifeTick==="function")midlifeTick(silent); }catch(e){}
   applyFlagOverrides();
+  try{ if(typeof artifactTick==="function")artifactTick(); }catch(e){}
+  try{ if(typeof challengeTick==="function")challengeTick(); }catch(e){}
+  try{ if(typeof districtTick==="function")districtTick(); }catch(e){}
+  try{ if(typeof hauntTick==="function")hauntTick(); }catch(e){}
+  try{ if(typeof needsTick==="function")needsTick(); }catch(e){}
   handleBurnout();
   recordYearHistory();
   /* Year rhythm: deterministic per (life, year), session-only — one line.
@@ -160,7 +190,7 @@ function yearlySchool(){
 }
 function fameJob(){ var j=jobById(S.jobId); return !!(j&&j.fame); }
 // yearlyWork: salary, raises (1.6x cap), fame swing, promotions, retirement, business.
-function yearlyWork(){
+function yearlyWork(silent){
   if(S.jobId&&S.jobId!=="unemployed"){
     var macro=(S.world&&typeof S.world.gdp==="number")?(1+S.world.gdp/100*0.6):1;
     var __wm = 1;
@@ -182,7 +212,46 @@ function yearlyWork(){
       pushLog(S.age,"📈","Promotion! Salary now "+fmt$(S.salary)+". Hard work noticed. +12 prestige.","good");
     }
     if(S.age>=65&&rnd()<0.2){ S.jobId="unemployed"; S.salary=0; S.flags.retired=true; pushLog(S.age,"🏖️","Retired. Mornings are yours now.","good"); }
-  } else if(S.age>=16&&S.age<=24&&rnd()<0.3){
+  }
+  /* v0.1.10.024 office terms (standalone block — also clears a stale office when
+   * unemployed, so a shopkeeper never draws a senator's prestige): holding
+   * Mayor/Senator is a career with teeth.
+     * Lazy S.office {seat, years, terms} (set on election, no migration bump):
+     * +10 prestige +2 fame yearly; scandal stalks dirty office-holders (record
+     * or low karma: 20% scandal, −30 prestige −10 fame); every 4th year is
+     * re-election (social + prestige/50 vs DC 85 — win: terms++, lose: office
+     * lost). Silent-safe: books kept, routine quiet, loss always logged. */
+    try{
+      if(S.jobId==="mayor"||S.jobId==="senator"){
+        if(!S.office||S.office.seat!==S.jobId)S.office={seat:S.jobId,years:0,terms:1};
+        S.office.years++;
+        try{ if(!S.office.foe||!S.office.foe.name)S.office.foe={name:rName(),str:Math.round(5+(S.office.terms||1)*2+rnd()*8)}; }catch(e){ try{ S.office.foe={name:"A Rival",str:8}; }catch(e2){} }
+        try{ S.office.edge=(S.office.edge||0); }catch(e){}
+        S.prestige=(S.prestige||0)+10; S.fame=clamp100((S.fame||0)+2);
+        var _dirty=(S.record||0)>0||(S.stats.karma||50)<40;
+        if(_dirty&&rnd()<0.2){ S.prestige=Math.max(0,S.prestige-30); S.fame=clamp100(S.fame-10);
+          if(!silent)pushLog(S.age,"📰","SCANDAL IN OFFICE: old dirt surfaces mid-term. Aides resign; cartoonists feast. (−30 prestige, −10 fame)","bad");
+          else pushLog(S.age,"📰","SCANDAL IN OFFICE: old dirt surfaces mid-term. (−30 prestige, −10 fame)","bad");
+        }else if(!silent&&rnd()<0.4)pushLog(S.age,"🏛️","A term year of "+S.office.seat+" duty: ribbon-cuttings, budgets, power. (+10 prestige, +2 fame)");
+        /* v0.1.10.029 election rivals: a named foe contests every cycle —
+         * mid-term smears (−6 prestige, −5 edge) and election math (edge − foe
+         * strength). Campaigning is how incumbents survive. */
+        if(S.office.years%4!==0&&rnd()<0.25){ var _foe0=(S.office.foe&&S.office.foe.name)||"Your rival";
+          S.prestige=Math.max(0,S.prestige-6); S.office.edge=Math.max(0,(S.office.edge||0)-5);
+          pushLog(S.age,"🥊",_foe0+" smears you mid-term: whisper campaigns, leaked photos. (−6 prestige, −edge)","bad"); }
+        if(S.office.years%4===0){
+          var _score=(S.stats.social||50)+(S.prestige||0)/50+(S.office.edge||0)-((S.office.foe&&S.office.foe.str)||0);
+          var _foeN=(S.office.foe&&S.office.foe.name)||"Your rival";
+          if(_score>=85||(_score>=70&&rnd()<0.5)){ S.office.terms++; S.office.edge=0;
+            try{ S.office.foe={name:rName(),str:Math.round(5+S.office.terms*2+rnd()*8)}; }catch(e){}
+            pushLog(S.age,"🗳️","RE-ELECTED "+S.office.seat.toUpperCase()+"! Term "+S.office.terms+" — "+_foeN+" concedes and vows a rematch.","good");
+          }else{ S.jobId="unemployed"; S.salary=0; S.office=null;
+            pushLog(S.age,"🗳️","Voted OUT — "+_foeN+" takes the seat. The concession speech is gracious; the moving boxes are not.","bad");
+          }
+        }
+      } else if(S.office){ S.office=null; }
+    }catch(e){}
+  if(!(S.jobId&&S.jobId!=="unemployed")&&S.age>=16&&S.age<=24&&rnd()<0.3){
     var a=S.familyWealth==="rich"?1200:(S.familyWealth==="middle"?500:150);
     if(S.age<18){ S.money+=a; }
   }
@@ -207,6 +276,8 @@ function yearlyMoney(silent){
   var living=S.age<18?0:(atHome?2500:(S.age<25?6000:(S.age<60?17000:9000)));
   /* couch-surfing: no rent to pay — food and scraps only */
   if(S.flags.homeless)living=Math.round(living*0.25);
+  /* v0.1.10.012 districts: where you live scales the rent */
+  try{ var _dd=districtDef(S.district); if(_dd&&_dd.rent&&_dd.rent!==1)living=Math.round(living*_dd.rent); }catch(e){}
   cost+=living;
   if(S.flags.student)cost+=2000;
   if(S.relationships.children.length)cost+=6000*S.relationships.children.length;
@@ -220,6 +291,15 @@ function yearlyMoney(silent){
   if(!silent&&(!S.jobId||S.jobId==="unemployed")&&S.age>=16&&S.age<65&&living>0){
     S.money+=living;
   }
+  /* v0.1.10.035 golden years: pensions. Retiring banks 30% of final salary
+   * (floor $1.5k) as S.pension, paid every year after. Lazy fills cover old
+   * saves; milestone decades log, the rest is silent books. */
+  if(S.flags.retired){ try{
+    if(typeof S.pension!=="number")S.pension=1500;
+    if(typeof S.retireYear!=="number")S.retireYear=S.year;
+    S.money+=S.pension; S.totalEarned=(S.totalEarned||0)+S.pension;
+    if(!silent&&S.year>S.retireYear&&(S.year-S.retireYear)%10===0)pushLog(S.age,"🏖️","A decade of mornings — the pension keeps landing ("+fmt$(S.pension)+"/yr).","good");
+  }catch(e){} }
   if(S.assets.houseVal>0){ S.assets.houseVal=Math.round(S.assets.houseVal*(1+(S.world?wHouseR():0.03))); S.assets.houseYears++; }
   if(S.assets.carVal>0){ S.assets.carVal=Math.round(S.assets.carVal*0.92); }
   if(S.assets.stocks>0){ var g=1+(S.world?wIdxR():0.06)+(rnd()*0.04-0.02); S.assets.stocks=Math.round(S.assets.stocks*g); }
@@ -444,8 +524,62 @@ function showDeathCrisis(cause,isWill){
   showEvent(ev);
   try{ var cb=$("evCustomBtn"); if(cb&&cb.parentElement)cb.parentElement.style.display="none"; }catch(e){}
 }
+/* v0.1.10.027 pet depth: pets age yearly (lazy age on old saves), bonded
+ * companions (bond 70+) warm the house (+2 happiness), each year carries a
+ * 6% + 2%/yr-of-age farewell (logged, −6 happiness), and old friends get
+ * grey-muzzle flavor at 8+. No new state shape: age rides the existing pet
+ * objects, so SAVE 7 is untouched. */
+function yearlyPets(){
+  try{
+    var pets=S.relationships.pets||[];
+    pets.forEach(function(p){ if(typeof p.age!=="number")p.age=0; p.age++; });
+    /* v0.1.10.070 foster graduation: fosters go home at age 2 (+karma,
+     * +happiness, logged). */
+    for(var fi=pets.length-1;fi>=0;fi--){ var fp=pets[fi];
+      if(fp.foster&&fp.age>=2){ pets.splice(fi,1); gainKarma(4); gainStat("happiness",6);
+        pushLog(S.age,"💛",fp.name+" "+fp.type+" found a forever home! You cried at the handoff. (+karma, +happiness)","good"); } }
+    if(pets.length&&pets.some(function(p){return (p.rel||0)>=70;}))S.stats.happiness=clamp100(S.stats.happiness+2);
+    for(var i=pets.length-1;i>=0;i--){ var p=pets[i], dr=0.06+((p.age||0)*0.02);
+      if(rnd()<dr){ pets.splice(i,1);
+        pushLog(S.age,"🌈",p.name+" "+p.type+" crossed the rainbow bridge at "+(p.age||0)+". Best friend forever.","bad");
+        S.stats.happiness=clamp100(S.stats.happiness-6); } }
+    var old=pets.filter(function(p){return (p.age||0)>=8;});
+    if(old.length&&rnd()<0.25){ var o=old[Math.floor(rnd()*old.length)];
+      pushLog(S.age,o.type||"🐾","Grey around "+o.name+"'s muzzle now — slower on the stairs, still first to the door.","event"); }
+  }catch(e){}
+}
+/* v0.1.10.028 grandkids with bonds: lazy bond on old saves, yearly drift
+ * (−2, distance grows), bonded grandkids (70+) warm the house (+1 happiness
+ * each, up to +3), and every 18th birthday is a logged coming-of-age
+ * (+8 prestige, +happiness). No new state shape: bond rides the existing
+ * grandkid objects, so SAVE 7 is untouched. */
+function yearlyGrandkids(){
+  try{
+    var gk=S.relationships.grandkids||[], warm=0, i, g;
+    for(i=0;i<gk.length;i++){ g=gk[i]; if(typeof g.bond!=="number")g.bond=60; g.age++;
+      if(g.age===18){ S.prestige=(S.prestige||0)+8; gainStat("happiness",4);
+        pushLog(S.age,"🎓",g.name+" turns 18 — all grown up. The line continues. (+8 prestige)","good"); }
+      else g.bond=clamp100(g.bond-2);
+      if(g.bond>=70&&warm<3)warm++; }
+    /* v0.1.10.047 grandkids drop by: bonded grandkids (70+) visit at
+     * 25%/yr (+2 happiness, +1 bond, logged, max 2 visit lines a year). */
+    try{ var _vn=0;
+      for(var _vi=0;_vi<gk.length;_vi++){ var _gv=gk[_vi];
+        if(_gv.bond>=70&&_vn<2&&rnd()<0.25){ _vn++; _gv.bond=clamp100(_gv.bond+1); gainStat("happiness",2);
+          pushLog(S.age,"👶",_gv.name+" dropped by — sticky hands, big news, gone by dinner. (+happiness)","good"); } }
+    }catch(e){}
+    /* v0.1.10.056 great-grandkids: grandkids 22+ start families of their
+     * own (6%/yr each, cap 6 total): +15 prestige, logged. The line goes on. */
+    try{ if(((S.flags&&S.flags.greats)||0)<6){ for(var _gi=0;_gi<gk.length;_gi++){ var _gg=gk[_gi];
+      if(_gg.age>=22&&rnd()<0.06){ if(!S.flags)S.flags={}; S.flags.greats=(S.flags.greats||0)+1; S.prestige=(S.prestige||0)+15;
+        pushLog(S.age,"👶",_gg.name+" made you a great-grandparent! Four generations breathing. (+15 prestige)","good"); } } }
+    }catch(e){}
+    if(warm>0)S.stats.happiness=clamp100(S.stats.happiness+warm);
+  }catch(e){}
+}
 // yearlyFamily: parents/siblings/grandparents aging + deaths, kids/grandkids, friends/partner drift.
 function yearlyFamily(){
+  try{ traditionsTick(); }catch(e){}
   /* GENETICS PATCH: records mirror the numeric truth every year */
   try{
     var _RR=S.relationships;
@@ -482,18 +616,50 @@ function yearlyFamily(){
     if(ch[i].age===18)pushLog(S.age,"🎓",(ch[i].name+" turns 18 — an adult of House "+S.lastName+"."),"event");
   }
   for(i=0;i<ch.length;i++){ var c=ch[i];
-    if(c.age>=20&&rnd()<0.08&&(S.relationships.grandkids||[]).length<12){ if(!S.relationships.grandkids)S.relationships.grandkids=[];
+    /* v0.1.10.048 honeymoon effect: wed kids start families faster (14%/yr vs 8%). */
+    if(c.age>=20&&rnd()<(c.wed?0.14:0.08)&&(S.relationships.grandkids||[]).length<12){ if(!S.relationships.grandkids)S.relationships.grandkids=[];
       var gn=pick(["Wren","Milo","June","Theo","Nora","Eli","Ivy","Kai"])+" "+S.lastName;
-      S.relationships.grandkids.push({name:gn,age:0}); S.prestige+=15;
+      S.relationships.grandkids.push({name:gn,age:0,bond:60}); S.prestige+=15;
       pushLog(S.age,"👶",c.name+" has a baby: "+gn+"! Grandparent joy. +15 prestige.","good"); }
   }
-  if(S.relationships.grandkids)for(i=0;i<S.relationships.grandkids.length;i++)S.relationships.grandkids[i].age++;
+  yearlyGrandkids();
   var fr=S.relationships.friends;
   for(i=0;i<fr.length;i++)fr[i].rel=clamp100(fr[i].rel+(rnd()*8-4)+(hasTrait("gregarious")?2:0));
   S.relationships.friends=fr.filter(function(f){return f.rel>5;}).slice(0,12);
   if(S.relationships.partner){ var p=S.relationships.partner; p.rel=clamp100(p.rel+(S.flags.charming?6:rnd()*8-5));
+    /* v0.1.10.037 golden vows: anniversaries every 5 married years (lazy
+     * wedYear on old saves starts the clock fresh), golden at every 25. */
+    if(p.married){ try{ if(typeof p.wedYear!=="number")p.wedYear=S.year; }catch(e){}
+      var _yrs=S.year-p.wedYear;
+      if(_yrs>0&&_yrs%5===0){ p.rel=clamp100(p.rel+8); gainStat("happiness",6);
+        if(_yrs%25===0){ S.prestige=(S.prestige||0)+10; pushLog(S.age,"💛","GOLDEN ANNIVERSARY: "+_yrs+" years married to "+p.name+". Half a century of mornings. (+8 bond, +prestige)","good"); }
+        else pushLog(S.age,"💒",_yrs+" years married to "+p.name+" — still choosing each other. (+8 bond)","good"); } }
     if(p.rel<8&&rnd()<(S.stats.karma<20?0.8:0.4)){ pushLog(S.age,"💔",p.name+" left you. The apartment echoes.","bad"); S.relationships.partner=null; S.stats.happiness=clamp100(S.stats.happiness-14); S.stress=clamp100(S.stress+8); } }
-  if(S.relationships.pets.length&&rnd()<0.06){ var pet=S.relationships.pets.shift(); pushLog(S.age,"🌈",pet.name+" "+pet.type+" crossed the rainbow bridge. Best friend forever.","bad"); S.stats.happiness=clamp100(S.stats.happiness-10); }
+  yearlyPets();
+  /* v0.1.10.046 mom still calls: living parents phone YOU (mom 25%/yr,
+   * dad 20%/yr): +parentRel, +happiness, logged. Mirrors the kids' calls. */  try{ var _PR=S.relationships;
+    if(_PR.momAge>-100&&rnd()<0.25){ _PR.parentRel=clamp100((_PR.parentRel||50)+2); gainStat("happiness",1);
+      pushLog(S.age,"📞","Mom called — mostly to ask if you're eating. You are. Mostly. (+bond)","good"); }
+    if(_PR.dadAge>-100&&rnd()<0.20){ _PR.parentRel=clamp100((_PR.parentRel||50)+2); gainStat("happiness",1);
+      pushLog(S.age,"📞","Dad called — three minutes, two grunts, one \"proud of you\" smuggled in. (+bond)","good"); }
+  }catch(e){}
+  /* v0.1.10.059 siblings check in: each sibling 20%/yr (+2 bond,
+   * +happiness, logged). The call set is complete: kids, parents, sibs. */
+  try{ var _SB=S.relationships.siblings||[];
+    for(var _si=0;_si<_SB.length;_si++){ var _sib=_SB[_si];
+      if(rnd()<0.20){ _sib.rel=clamp100((_sib.rel||50)+2); gainStat("happiness",1);
+        pushLog(S.age,"🤝",_sib.name+" checked in — gossip, old jokes, an actual conversation. (+bond)","good"); } }
+  }catch(e){}
+  /* v0.1.10.049 under one roof: moved-in living parents cost $500/yr but
+   * pay in company (+2 happiness, +2 bond, logged). Both gone: silence. */  try{ var _PI=S.relationships;
+    if(S.flags&&S.flags.parentsIn&&(_PI.momAge>-100||_PI.dadAge>-100)){ S.money=Math.round(S.money-500); gainStat("happiness",2); _PI.parentRel=clamp100((_PI.parentRel||50)+2);
+      pushLog(S.age,"🏠","Under one roof: parents' footsteps, extra laundry, someone always glad to see you. (−$500)","good"); }
+  }catch(e){}
+  /* v0.1.10.067 time capsule opens: 25 years after burying, the past
+   * pays out (+happiness, +prestige, logged, flag cleared). */
+  try{ if(S.flags&&S.flags.capsule&&S.year>=S.flags.capsule.year+25){ delete S.flags.capsule; gainStat("happiness",8); S.prestige=(S.prestige||0)+10;
+    pushLog(S.age,"📦","Dug up the time capsule — the photos faded, the prices didn't, the mixtape still slaps. (+happiness, +10 prestige)","good"); }
+  }catch(e){}
   apprCompliment();
 }
 // lifestyleTick: applies the active focus tick (focus tick map is data-driven).

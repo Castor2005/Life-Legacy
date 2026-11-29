@@ -1,0 +1,83 @@
+{
+ "id": "zxcs-flush-001",
+ "minAge": 25,
+ "maxAge": 80,
+ "title": "Gold problems",
+ "tags": [
+  "family",
+  "money"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "expr": "s.money>=50000"
+ },
+ "text": "Everyone's cousin has a business idea. Somewhere, a door closes softly. Wealth has its own weather.",
+ "choices": [
+  {
+   "label": "Give big",
+   "hint": "karma+",
+   "effects": [
+    {
+     "op": "money",
+     "amount": "-5000"
+    },
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "10"
+    },
+    {
+     "op": "set",
+     "path": "prestige",
+     "value": "s.prestige+(5)"
+    },
+    {
+     "op": "branch",
+     "cond": {
+      "p": "money",
+      "lt": 0
+     },
+     "then": [
+      {
+       "op": "flag",
+       "key": "lf_debt",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "The gift changes a life. Possibly yours most of all."
+    }
+   ]
+  },
+  {
+   "label": "Invest cold",
+   "hint": "money+",
+   "effects": [
+    {
+     "op": "branch",
+     "cond": {
+      "expr": "s.stats.smarts>60"
+     },
+     "then": [
+      {
+       "op": "money",
+       "amount": "8000"
+      }
+     ],
+     "else": [
+      {
+       "op": "money",
+       "amount": "-2000"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Numbers move. Some up. The game continues."
+    }
+   ]
+  }
+ ]
+}

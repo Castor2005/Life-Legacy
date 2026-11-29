@@ -101,5 +101,13 @@ bank({ prefix: "zxch", min: 8, max: 60, deftags: ["family"], families: [
   choices: [
     { l: "Indulge deeply", h: "heat+", fx: [["call", "sex.addCorr", { delta: 4 }], ["stat", "happiness", "6"], ["flag", "chain_awake", "99"]], out: "No more pretending. The wanting has a seat at the table now." },
     { l: "Channel it", h: "art+", fx: [["stat", "creativity", "7"], ["stat", "discipline", "3"], ["flag", "chain_awake", "99"]], out: "Heat into work. The work has never been better." }
+  ] },
+{ slug: "tideafter", n: 12, tags: ["family", "fate"], age: [13, 80], pre: { p: "flags.chain_tide", eq: 1 },
+  t: "The Will {REMEMBERS}",
+  x: "{DXA} {MOMENT} It kept score. Now it settles accounts.",
+  slots: { REMEMBERS: ["remembers", "returns", "reckons"], DXA: ["The same grey sky. The same held breath.", "A door you thought was closed stands open.", "The air tastes like before. Exactly like before."], MOMENT: MOMENT8 },
+  choices: [
+    { l: "Meet it head-on", h: "fate+", fx: [["stat", "karma", "5"], ["stat", "discipline", "4"], ["flag", "chain_tide", "99"]], out: "Whatever the Will is, it nods. Debts of omen, paid." },
+    { l: "Laugh in its face", h: "fire+", fx: [["stat", "happiness", "6"], ["stat", "karma", "-2"], ["flag", "chain_tide", "99"]], out: "Defiance, performed beautifully. The Will almost smiles." }
   ] }
 ] });

@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "A look that could frost glass. Dawn finds you still thinking about it. The household's jealous static discharges through {{n.name}} — slammed doors, pointed silence."
+  "template": "Two conversations happening, neither the real one. Rain keeps time on the windows. The household's jealous static discharges through {{n.name}} — slammed doors, pointed silence."
  },
  "choices": [
   {
@@ -50,6 +50,17 @@
       },
       "line": "Talked down from the ledge."
      }
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
     },
     {
      "op": "outcome",
@@ -86,16 +97,6 @@
       },
       "line": "Left to stew. Noted."
      }
-    },
-    {
-     "op": "chance",
-     "p": "0.4",
-     "then": [
-      {
-       "op": "xp",
-       "n": 1
-      }
-     ]
     },
     {
      "op": "outcome",

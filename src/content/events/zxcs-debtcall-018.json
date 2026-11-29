@@ -1,0 +1,89 @@
+{
+ "id": "zxcs-debtcall-018",
+ "minAge": 18,
+ "maxAge": 80,
+ "title": "Knock knock: the collector",
+ "tags": [
+  "family",
+  "money"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "p": "flags.lf_debt",
+  "eq": 1
+ },
+ "text": "Your phone lights up: unknown number. Again. Rain keeps time on the windows. the collector wants what you owe, with interest wearing work boots.",
+ "choices": [
+  {
+   "label": "Pay something down",
+   "hint": "money+",
+   "effects": [
+    {
+     "op": "money",
+     "amount": "-1500"
+    },
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "6"
+    },
+    {
+     "op": "flag",
+     "key": "lf_debt",
+     "value": "2"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "It hurts, but the knocks get quieter. For now."
+    }
+   ]
+  },
+  {
+   "label": "Dodge and hustle",
+   "hint": "risk+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "-4"
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "2"
+    },
+    {
+     "op": "flag",
+     "key": "lf_debt",
+     "value": "2"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "You duck, weave, pick up cash work. The debt waits. Debts always wait."
+    }
+   ]
+  }
+ ]
+}

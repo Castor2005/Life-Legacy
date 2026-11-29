@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "The smile doesn't reach the eyes. Nobody else notices. You do. A sideways look. A question asked twice. {{n.name}} feels the shape of your long game."
+  "template": "The smile doesn't reach the eyes. The house holds its breath. A sideways look. A question asked twice. {{n.name}} feels the shape of your long game."
  },
  "choices": [
   {
@@ -94,24 +94,25 @@
       {
        "op": "stat",
        "key": "social",
-       "delta": "4"
+       "delta": "6"
       }
      ],
      "else": [
       {
        "op": "stat",
        "key": "karma",
-       "delta": "-5"
+       "delta": "-4"
       }
      ]
     },
     {
      "op": "chance",
-     "p": "0.4",
+     "p": "0.5",
      "then": [
       {
-       "op": "xp",
-       "n": 1
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
       }
      ]
     },

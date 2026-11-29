@@ -1,0 +1,67 @@
+{
+ "id": "zxdy-will2-007",
+ "minAge": 45,
+ "maxAge": 110,
+ "title": "The will starts a debate",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "p": "flags.chain_will",
+  "eq": 1
+ },
+ "text": "Thanksgiving will never be the same. You carry it with you for days. Someone read what they shouldn't have. Or should have.",
+ "choices": [
+  {
+   "label": "Explain yourself",
+   "hint": "family+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "5"
+    },
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "5"
+    },
+    {
+     "op": "flag",
+     "key": "chain_will",
+     "value": "99"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Reasons, given with love. Most of them land."
+    }
+   ]
+  },
+  {
+   "label": "Let it stand",
+   "hint": "steel+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "5"
+    },
+    {
+     "op": "set",
+     "path": "prestige",
+     "value": "s.prestige+(3)"
+    },
+    {
+     "op": "flag",
+     "key": "chain_will",
+     "value": "99"
+    },
+    {
+     "op": "outcome",
+     "tpl": "No edits. The chips fall where the love fell."
+    }
+   ]
+  }
+ ]
+}

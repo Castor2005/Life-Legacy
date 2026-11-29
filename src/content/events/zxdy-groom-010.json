@@ -1,0 +1,80 @@
+{
+ "id": "zxdy-groom-010",
+ "minAge": 25,
+ "maxAge": 80,
+ "title": "Teach them the workshop rules",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "someChild": {
+   "min": 5,
+   "max": 12
+  }
+ },
+ "text": "Homework can wait. This can't. Somewhere, a door closes softly. Small hands, big questions. The future sits at your table.",
+ "choices": [
+  {
+   "label": "Be strict",
+   "hint": "discipline+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "5"
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "3"
+    },
+    {
+     "op": "flag",
+     "key": "chain_heir",
+     "value": "1"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Standards, kept kindly. They grumble. They learn."
+    }
+   ]
+  },
+  {
+   "label": "Be generous",
+   "hint": "love+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "7"
+    },
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "2"
+    },
+    {
+     "op": "flag",
+     "key": "chain_heir",
+     "value": "1"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Patience first. The lessons sink deeper in warm soil."
+    }
+   ]
+  }
+ ]
+}

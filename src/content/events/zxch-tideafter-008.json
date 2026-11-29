@@ -1,0 +1,79 @@
+{
+ "id": "zxch-tideafter-008",
+ "minAge": 13,
+ "maxAge": 80,
+ "title": "The Will returns",
+ "tags": [
+  "family",
+  "fate"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "p": "flags.chain_tide",
+  "eq": 1
+ },
+ "text": "The air tastes like before. Exactly like before. The week bends around this moment. It kept score. Now it settles accounts.",
+ "choices": [
+  {
+   "label": "Meet it head-on",
+   "hint": "fate+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "6"
+    },
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "4"
+    },
+    {
+     "op": "flag",
+     "key": "chain_tide",
+     "value": "99"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Whatever the Will is, it nods. Debts of omen, paid."
+    }
+   ]
+  },
+  {
+   "label": "Laugh in its face",
+   "hint": "fire+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "6"
+    },
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "-3"
+    },
+    {
+     "op": "flag",
+     "key": "chain_tide",
+     "value": "99"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Defiance, performed beautifully. The Will almost smiles."
+    }
+   ]
+  }
+ ]
+}

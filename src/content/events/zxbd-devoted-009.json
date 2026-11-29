@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Shoes by the door. Tea exactly right. Somewhere, a door closes softly. Quiet devotion, daily, without being asked. {{n.name}} runs your world smoother."
+  "template": "Shoes by the door. Tea exactly right. The week bends around this moment. Quiet devotion, daily, without being asked. {{n.name}} runs your world smoother."
  },
  "choices": [
   {
@@ -49,6 +49,17 @@
       },
       "line": "Their earnings, laid at your feet."
      }
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
     },
     {
      "op": "outcome",

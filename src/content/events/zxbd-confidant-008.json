@@ -24,7 +24,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Tea goes cold, then colder. It settles into family lore. {{n.name}} ({{n.age}}) tells you things they tell no one else."
+  "template": "The kitchen light hums. Somewhere, a door closes softly. {{n.name}} ({{n.age}}) tells you things they tell no one else."
  },
  "choices": [
   {
@@ -55,16 +55,15 @@
     {
      "op": "stat",
      "key": "happiness",
-     "delta": "6"
+     "delta": "5"
     },
     {
      "op": "chance",
-     "p": "0.5",
+     "p": "0.4",
      "then": [
       {
-       "op": "stat",
-       "key": "happiness",
-       "delta": "2"
+       "op": "xp",
+       "n": 1
       }
      ]
     },
@@ -103,16 +102,6 @@
      "op": "stat",
      "key": "social",
      "delta": "4"
-    },
-    {
-     "op": "chance",
-     "p": "0.4",
-     "then": [
-      {
-       "op": "xp",
-       "n": 1
-      }
-     ]
     },
     {
      "op": "outcome",

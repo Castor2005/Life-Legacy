@@ -1,45 +1,59 @@
 {
- "id": "ad-pension-check",
- "minAge": 38,
- "maxAge": 44,
- "title": "Statement season",
- "tags": [
-  "adult-life",
-  "money"
- ],
- "weight": 1,
- "preconditions": {
-  "job": "employed"
- },
- "text": "The retirement statement arrives. The number is real now.",
- "choices": [
-  {
-   "label": "Bump 2 percent",
-   "hint": "smarts+",
-   "effects": [
-    {
-     "op": "money",
-     "amount": "-(2000)"
-    },
-    {
-     "op": "outcome",
-     "tpl": "Two percent more vanishes monthly. Compounding nods."
-    }
-   ]
+  "id": "ad-pension-check",
+  "minAge": 38,
+  "maxAge": 44,
+  "title": "Statement season",
+  "tags": [
+    "adult-life",
+    "money"
+  ],
+  "weight": 1,
+  "preconditions": {
+    "job": "employed"
   },
-  {
-   "label": "Brokerage sidecar",
-   "hint": "discipline+",
-   "effects": [
+  "text": "The retirement statement arrives. The number is real now.",
+  "choices": [
     {
-     "op": "money",
-     "amount": "-(1500)"
+      "label": "Bump 2 percent",
+      "hint": "smarts+",
+      "effects": [
+        {
+          "op": "money",
+          "amount": "-(2000)"
+        },
+        {
+          "op": "outcome",
+          "tpl": "Two percent more vanishes monthly. Compounding nods."
+        },
+        {
+          "op": "branch",
+          "cond": {
+            "p": "money",
+            "lt": 0
+          },
+          "then": [
+            {
+              "op": "flag",
+              "key": "lf_debt",
+              "value": 1
+            }
+          ]
+        }
+      ]
     },
     {
-     "op": "outcome",
-     "tpl": "A side account opens. Options multiply quietly."
+      "label": "Brokerage sidecar",
+      "hint": "discipline+",
+      "effects": [
+        {
+          "op": "money",
+          "amount": "-(1500)"
+        },
+        {
+          "op": "outcome",
+          "tpl": "A side account opens. Options multiply quietly."
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

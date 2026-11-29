@@ -1,0 +1,72 @@
+{
+ "id": "zxdy-housename-010",
+ "minAge": 25,
+ "maxAge": 110,
+ "title": "Name the porch",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "Neighbors start calling it that too. The week bends around this moment. Four walls become an institution.",
+ "choices": [
+  {
+   "label": "Host the reunion",
+   "hint": "prestige+",
+   "effects": [
+    {
+     "op": "money",
+     "amount": "-2000"
+    },
+    {
+     "op": "set",
+     "path": "prestige",
+     "value": "s.prestige+(7)"
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "7"
+    },
+    {
+     "op": "branch",
+     "cond": {
+      "p": "money",
+      "lt": 0
+     },
+     "then": [
+      {
+       "op": "flag",
+       "key": "lf_debt",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Three generations on the lawn. Photos for the wall of the named house."
+    }
+   ]
+  },
+  {
+   "label": "Keep it quiet",
+   "hint": "peace+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "6"
+    },
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "2"
+    },
+    {
+     "op": "outcome",
+     "tpl": "No fuss. The name still sticks. Some things just do."
+    }
+   ]
+  }
+ ]
+}

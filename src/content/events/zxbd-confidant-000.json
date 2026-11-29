@@ -24,7 +24,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Rain needles the windows. You carry it with you for days. {{n.name}} ({{n.age}}) tells you things they tell no one else."
+  "template": "Tea goes cold, then colder. You carry it with you for days. {{n.name}} ({{n.age}}) tells you things they tell no one else."
  },
  "choices": [
   {
@@ -55,7 +55,17 @@
     {
      "op": "stat",
      "key": "happiness",
-     "delta": "6"
+     "delta": "4"
+    },
+    {
+     "op": "chance",
+     "p": "0.4",
+     "then": [
+      {
+       "op": "xp",
+       "n": 1
+      }
+     ]
     },
     {
      "op": "outcome",
@@ -91,7 +101,7 @@
     {
      "op": "stat",
      "key": "social",
-     "delta": "4"
+     "delta": "3"
     },
     {
      "op": "chance",

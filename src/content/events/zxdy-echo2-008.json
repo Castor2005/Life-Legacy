@@ -1,0 +1,63 @@
+{
+ "id": "zxdy-echo2-008",
+ "minAge": 55,
+ "maxAge": 110,
+ "title": "Dream of the next life",
+ "tags": [
+  "family",
+  "fate"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "p": "flags.chain_echo",
+  "eq": 1
+ },
+ "text": "You are young again, and you know things. Rain keeps time on the windows. Sleep brings a strange, bright rehearsal.",
+ "choices": [
+  {
+   "label": "Write it down",
+   "hint": "fate+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "4"
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "6"
+    },
+    {
+     "op": "flag",
+     "key": "chain_echo",
+     "value": "99"
+    },
+    {
+     "op": "outcome",
+     "tpl": "The dream-journal fills. Whoever comes next will find instructions."
+    }
+   ]
+  },
+  {
+   "label": "Let it go",
+   "hint": "peace+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "8"
+    },
+    {
+     "op": "flag",
+     "key": "chain_echo",
+     "value": "99"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Some rehearsals are just gifts. Morning comes, golden."
+    }
+   ]
+  }
+ ]
+}

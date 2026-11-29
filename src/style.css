@@ -364,6 +364,8 @@ canvas.spark{width:100%;height:56px;display:block}
 .cbub.them{align-self:flex-start;background:var(--card2);border:1px solid var(--line)}
 .cbub.them b{color:var(--gold2)}
 .cbub .npcface{width:24px;height:24px;font-size:11px;margin-right:6px;box-shadow:0 0 0 2px #4a0e1e,0 0 10px 1px rgba(255,60,110,.55)}
+.cbub img.anya-face{display:inline-block;width:24px;height:24px;border-radius:50%;object-fit:cover;margin:0 6px 0 0;vertical-align:-7px;box-shadow:0 0 0 2px #6b2a12,0 0 10px 1px rgba(255,150,60,.55)}
+img.anya-face.big{display:inline-block;width:40px;height:40px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px;box-shadow:0 0 0 2px #6b2a12,0 0 14px 2px rgba(255,150,60,.55)}
 .cbub img{max-width:100%;border-radius:10px;display:block;margin-top:6px}
 .cbub.typing{opacity:.75;animation:blink 1.2s ease-in-out infinite}
 .cbub code{background:rgba(255,215,0,.14);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace}

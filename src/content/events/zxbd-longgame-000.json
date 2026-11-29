@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "The strings are invisible by now. Dawn finds you still thinking about it. Months of remembered birthdays and well-timed favors. {{n.name}} is nearly, nearly yours."
+  "template": "The strings are invisible by now. The week bends around this moment. Months of remembered birthdays and well-timed favors. {{n.name}} is nearly, nearly yours."
  },
  "choices": [
   {
@@ -108,6 +108,17 @@
       },
       "line": "The game changed shape."
      }
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
     },
     {
      "op": "outcome",

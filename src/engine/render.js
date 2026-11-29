@@ -12,13 +12,13 @@ function avatar(){ var a=S.age; if(a<2)return "👶"; if(a<6)return "🧒"; if(a
 
 /* TABS entries: [id, label, sub, minAge] — hidden until minAge (needAge stays as backstop) */
 var TABS={
-  activities:[["nap","😴 Nap","rest up",0],["toys","🧸 Playtime","toys!",2,10],["games","🎮 Games","joy",3],["playground","🛝 Playground","fun+",5,13],["movies","🎬 Movies","joy, $25",6],["stargaze","🔭 Stargaze","wonder",6],["study","📚 Study","smarts+, grades",4],["read","📖 Read","smarts+, joy",5],["museum","🏛️ Museum","smarts+, $10",8],["lemonade","🍋 Lemonade stand","+$",8],["instrument","🎻 Practice instrument","creativity+",8],["team","⚽ Join team","fitness+, friends",10],["meditate","🧘 Meditate","-stress",10],["hike","🥾 Hike","health+, joy",10],["volunteer","🤝 Volunteer","karma+",10],["jog","🏃 Jog","health+, joy",8],["socialmedia","📱 Social media","???",13],["salon","💇 Salon","looks+, $80",12],["gym","🏋️ Gym","fitness+ (1/yr)",12],["party","🎉 Party","joy+, $60",14],["audition","🎬 Audition","fame shot",14],["hustle","💪 Side hustle","cash",14],["deepstudy","📖 Deep study","scholar/genius",15],["trainpro","🏋️ Pro training","athletes",15],["gig","🎨 Gig","pay, 50+ crea",15],["retreat","🏔️ Retreat","-stress, $2k",16],["casino","🎰 Casino","21+, $200",21],["direct","🎬 Direct a Scene","ANYTHING happens",10],["scenerand","🎲 Random Scene","AI invents",10],["vacation","✈️ Vacation","big joy, $1.5k",18],["roadtrip","🛤️ Road trip","big joy, $800",18],["surgery","✨ Surgery","looks gamble $6k",18],["lottery","🎟️ Lottery","$5 dream",16],["pickpocket","🌙 Pickpocket","crime!",12],["burglary","🦹 Burglary","crime!",16],["bank","🏦 Bank job","BIG crime!",18],["embezzle","🕵️ Embezzle","white-collar crime",21],["crew","🔪 Join the crew","crime career",16],["score","💰 Run a score","rank job",16],["laylow","🧼 Lay low","-heat (1/yr)",16],["stashcash","🧺 Wash cash","hide $5k",18]],
-  social:[["claim","⛓️ Claim lover","mark yours 18+",18],["train","🎓 Train devotee","obedience+",18],["break","💔 Break will","mind games 18+",18],["harem","👑 Harem order","alpha & ranks 18+",18],["protection","🛡️ Protection","preg control",18],["bedroom","🔥 Bedroom","a night together",18],["groupnight","🌹 Harem night","all your lovers",18],["mendrival","🤝 Bury hatchet","end the feud",10],["exposerival","⚖️ Expose nemesis","ruin them publicly",16],["ruinrival","🔪 Ruin them first","crime, $3k",18],["makefriend","👋 Make friend","new bond",4],["compliment","💛 Compliment","kindness+",6],["hangout","🍕 Hang out","joy (1/yr)",5],["apologize","🙏 Apologize","mend bonds",6],["giftfriend","🎁 Gift friend","$30, rel+",8],["club","🎭 Join club","belonging",10],["network","🥂 Work the room","socialites",16],["befriend-scheme","🤝 Befriend scheme","prestige play",10],["finddate","💘 Find date","meet 3 faces",14],["commit","💘 Commit","lover → partner",14],["dumplover","🚶 End fling","latest casual",16],["datenight","🌹 Date night","$120",14],["seduce","🔥 Seduce scheme","scheme",16],["propose","💍 Propose","$2k ring",16],["mentor","🦉 Mentor youth","karma+",30]],
-  family:[["visitparents","🏡 Visit parents","love",0],["callgrandparents","📞 Call grandparents","love",4],["familydinner","🍽️ Family dinner","$40, warmth",4],["pet","🐾 Adopt pet","$300",6],["siblingbond","🤝 Sibling time","bond",5],["supportparents","🧓 Support parents","$1k, karma+",25],["bond","❤️ Bond with kids","closest +",6],["tutorkid","📐 Tutor kids","grades+",6],["praise","🌟 Praise kids","rel+",6],["scold","📏 Discipline","order vs love",6],["babysit","🧸 Babysit grandkids","joy+",35],["wedding","💒 Wedding","$5k",18],["grandwed","👑 Grand wedding","$25k, prestige+",18],["divorce","💔 Divorce","costly",18],["breakup","💔 Break up","end it clean",14],["baby","🍼 Have baby","$3k, due ~2yrs",20],["prenatal","🩺 Prenatal care","$500, healthy babies",18],["custody","⚖️ Sue for custody","$2k, win them back",18],["adopt","🏠 Adopt","$8k",22],["will","📜 Write Will","$300",18],["nameheir","👑 Name Heir","dynasty",0],["groomheir","🌱 Groom heir","18+ heir",18]],
+  activities:[["nap","😴 Nap","rest up",0],["toys","🧸 Playtime","toys!",2,10],["games","🎮 Games","joy",3],["playground","🛝 Playground","fun+",5,13],["movies","🎬 Movies","joy, $25",6],["stargaze","🔭 Stargaze","wonder",6],["study","📚 Study","smarts+, grades",4],["read","📖 Read","smarts+, joy",5],["museum","🏛️ Museum","smarts+, $10",8],["lemonade","🍋 Lemonade stand","+$",8],["instrument","🎻 Practice instrument","creativity+",8],["team","⚽ Join team","fitness+, friends",10],["meditate","🧘 Meditate","-stress",10],["hike","🥾 Hike","health+, joy",10],["volunteer","🤝 Volunteer","karma+",10],["jog","🏃 Jog","health+, joy",8],["socialmedia","📱 Social media","???",13],["salon","💇 Salon","looks+, $80",12],["gym","🏋️ Gym","fitness+ (1/yr)",12],["party","🎉 Party","joy+, $60",14],["audition","🎬 Audition","fame shot",14],["hustle","💪 Side hustle","cash",14],["deepstudy","📖 Deep study","scholar/genius",15],["trainpro","🏋️ Pro training","athletes",15],["gig","🎨 Gig","pay, 50+ crea",15],["retreat","🏔️ Retreat","-stress, $2k",16],["casino","🎰 Casino","21+, $200",21],["direct","🎬 Direct a Scene","ANYTHING happens",10],["scenerand","🎲 Random Scene","AI invents",10],["vacation","✈️ Vacation","big joy, $1.5k",18],["orbital","🚀 Suborbital hop","$25k, 2030+",18],["lunar","🌙 Lunar stay","$100k, 2040+",18],["mars","🔴 Mars settlement","$500k, 2060+",18],["roadtrip","🛤️ Road trip","big joy, $800",18],["surgery","✨ Surgery","looks gamble $6k",18],["lottery","🎟️ Lottery","$5 dream",16],["pickpocket","🌙 Pickpocket","crime!",12],["burglary","🦹 Burglary","crime!",16],["bank","🏦 Bank job","BIG crime!",18],["embezzle","🕵️ Embezzle","white-collar crime",21],["crew","🔪 Join the crew","crime career",16],["score","💰 Run a score","rank job",16],["laylow","🧼 Lay low","-heat (1/yr)",16],["stashcash","🧺 Wash cash","hide $5k",18]],
+  social:[["claim","⛓️ Claim lover","mark yours 18+",18],["train","🎓 Train devotee","obedience+",18],["break","💔 Break will","mind games 18+",18],["harem","👑 Harem order","alpha & ranks 18+",18],["protection","🛡️ Protection","preg control",18],["bedroom","🔥 Bedroom","a night together",18],["groupnight","🌹 Harem night","all your lovers",18],["household","🏠 Household","inspections 18+",18],["mendrival","🤝 Bury hatchet","end the feud",10],["exposerival","⚖️ Expose nemesis","ruin them publicly",16],["ruinrival","🔪 Ruin them first","crime, $3k",18],["makefriend","👋 Make friend","new bond",4],["compliment","💛 Compliment","kindness+",6],["hangout","🍕 Hang out","joy (1/yr)",5],["houseparty","🎉 House party","$300, friends",18],["apologize","🙏 Apologize","mend bonds",6],["giftfriend","🎁 Gift friend","$30, rel+",8],["club","🎭 Join club","belonging",10],["tastes","🎭 Tastes","event flavors",18],["network","🥂 Work the room","socialites",16],["befriend-scheme","🤝 Befriend scheme","prestige play",10],["ruin-scheme","🗡️ Ruin scheme","long game",16],["finddate","💘 Find date","meet 3 faces",14],["commit","💘 Commit","lover → partner",14],["dumplover","🚶 End fling","latest casual",16],["datenight","🌹 Date night","$120",14],["seduce","🔥 Seduce scheme","scheme",16],["propose","💍 Propose","$2k ring",16],["mentor","🦉 Mentor youth","karma+",30],["reunion","🎓 Reunion","decades, $100",30]],
+  family:[["council","🏛️ Family council","gather the kin",30],["branch","🌿 Cadet branch","$5k grant, 18+ heir",30],["visitparents","🏡 Visit parents","love",0],["callgrandparents","📞 Call grandparents","love",4],["visitgrandparents","🏡 Visit grandparents","love",4],["callkids","📞 Call the kids","moved-out love",6],["familydinner","🍽️ Family dinner","$40, warmth",4],["pet","🐾 Adopt pet","$300",6],["foster","🐾 Foster a pet","free, temp",6],["vet","🩺 Vet visit","$150, pets",6],["tricks","🎪 Teach tricks","pets +bond",6],["gamenight","🎲 Game night","free, +bond",6],["campfire","🔥 Campfire","free, +bond",6],["picnic","🧺 Picnic","$40, +bond",4],["talent","🎤 Talent show","free, +bond",6],["bedtime","📖 Bedtime stories","free, littles",18],["snowday","⛄ Snow day","free, +bond",4],["movienight","🎬 Movie night","$20, +bond",6],["bake","🍪 Bake cookies","$10, +bond",6],["kite","🪁 Fly a kite","free, +bond",6],["zoo","🦁 Zoo trip","$60, +bond",6],["tradition","🕯️ Traditions","keep 3",18],["siblingbond","🤝 Sibling time","bond",5],["supportparents","🧓 Support parents","$1k, karma+",25],["moveinparents","🏠 Move parents in","$2k, one roof",25],["memorial","🕯️ Hold memorial","$500, grief",10],["bond","❤️ Bond with kids","closest +",6],["tutorkid","📐 Tutor kids","grades+",6],["praise","🌟 Praise kids","rel+",6],["scold","📏 Discipline","order vs love",6],["babysit","🧸 Babysit grandkids","joy+",35],["spoil","🍬 Spoil grandkids","$200, love",40],["allowance","💵 Allowance day","$100/kid, love",18],["toothfairy","🦷 Tooth fairy","$20/kid, 5–7",25],["tellstories","📖 Tell old stories","grandkids listen",50],["wedding","💒 Wedding","$5k",18],["grandwed","👑 Grand wedding","$25k, prestige+",18],["kidwedding","💒 Kid's wedding","$5k, their day",35],["heirloom","🏺 Pass heirloom","vault → kin",30],["promnight","💃 Prom night","$300, 16–18",30],["gradparty","🎓 Graduation party","$500, grown",30],["drivelessons","🚗 Driving lessons","$500, 16–17",30],["sendcollege","🎓 Send to college","$20k, 18–19",35],["renew","💍 Renew vows","$2k, married",18],["divorce","💔 Divorce","costly",18],["breakup","💔 Break up","end it clean",14],["baby","🍼 Have baby","$3k, due ~2yrs",20],["prenatal","🩺 Prenatal care","$500, healthy babies",18],["custody","⚖️ Sue for custody","$2k, win them back",18],["adopt","🏠 Adopt","$8k",22],["launch","🚀 Launch fund","$3k, move out",18],["familyphoto","📸 Family portrait","$250, smiles",10],["timecapsule","📦 Time capsule","$100, 25y wait",10],["will","📜 Write Will","$300",18],["nameheir","👑 Name Heir","dynasty",0],["groomheir","🌱 Groom heir","18+ heir",18]],
   education:[["tummytime","🍼 Tummy time","grow strong",0,3],["babble","🔊 Babble & listen","first words",1,4],["study","📚 Study hard","grades+",4],["read","📖 Read","smarts+",5],["library","🔎 Library","deep smarts+",6],["sciencefair","🔬 Science fair","glory?",8],["skipclass","🃏 Skip class","risky fun",13],["tutor","✏️ Tutor kids","+$",16],["onlinecourse","💻 Online course","$100, smarts+",18],["publish","📝 Publish paper","degree, $+",20],["findjob","💼 Find job","careers",12],["workhard","🔥 Work hard","promotion",14],["askraise","💰 Ask raise","risk",16],["quit","🚪 Quit","freedom",12],["retire","🏖️ Retire","55+",55],["applycollege","🎓 Apply college","55+ (90+ = free)",17],["major-Business","🔬 Major: Business","exec fast-track",17],["major-STEM","🔬 Major: STEM","engineer/doctor",17],["major-Medicine","🩺 Major: Medicine","doctor",17],["major-Nursing","💉 Major: Nursing","nurse",17],["major-Law","⚖️ Major: Law","lawyer/judge",17],["major-Engineering","🏗️ Major: Engineering","engineer/pilot",17],["major-Computer Science","💻 Major: Computer Sci","developer",17],["major-Arts","🎨 Major: Arts","actor/director",17],["major-Music","🎵 Major: Music","musician",17],["major-Education","🍎 Major: Education","teacher",17],["major-Psychology","🧠 Major: Psychology","management",17],["major-Architecture","📐 Major: Architecture","architect",17],["gradschool","🎓 Grad school","needs degree",21]],
-  money:[["piggybank","🐷 Piggy bank","save $50",5],["chores","🧹 Chores","+$",6],["askcash","💵 Ask for cash","parents?",5],["hustle","💪 Side hustle","cash",14],["freelance","⌨️ Freelance","skill cash",16],["lottery","🎟️ Lottery","$5",16],["rentroom","🚪 Rent a room","income",18],["negotiate","💼 Negotiate raise","moguls",16],["buyhouse","🏠 Homes","browse",18],["buycar","🚗 Cars","browse",16],["sellhouse","🏚️ Sell home","cash out",18],["sellcar","🚗 Sell car","cash out",16],["savings","🏦 Save $1k","4%/yr",10],["stocks","📈 Buy stocks","$1k",18],["crypto","🪙 Buy crypto","$500",18],["sellstocks","💵 Sell stocks","cash out",18],["sellcrypto","🪙 Sell Koin","cash out",18],["withdrawsavings","🏦 Withdraw savings","cash out",10],["biztech","💻 Found tech co","$15k",18],["bizfood","🍲 Found food co","$12k",18],["biztrade","🚚 Found trade co","$12k",18],["hire","🧑‍💼 Hire staff","$2k",18],["expandbiz","🏭 Expand company","$10k",18],["sellco","🏷️ Sell company","cash out",18],["undercut","📉 Undercut rival","$5k price war",18],["acquire","🏦 Acquire rival","buy them out",18],["cosec","🛡️ Corporate security","$3k, -raids",18],["hitrival","🌃 Hit the rival","stash $2k, heat+",18],["takeover","🤝 Takeover bid","answer offer",18],["snubbid","🦁 Snub the bid","defy them",18]],
-  health:[["vaccinate","💉 Vaccinate","health+",0],["playoutside","⚽ Play outside","health+",3],["diet","🥗 Eat clean","glow",8],["dentist","🦷 Dentist","$120, smile",6],["doctor","🩺 Doctor","$200 (1/yr)",0],["gym","🏋️ Gym","fitness",12],["jog","🏃 Jog","free",8],["blood","🩸 Donate blood","karma",17],["sleep","😴 Sleep well","free -stress",3],["meditate","🧘 Meditate","-stress",10],["therapy","🛋️ Therapy","-stress $150",12],["fast","🕯️ Fast & reflect","ascetics",16],["retreat","🏔️ Retreat","-stress $2k",16]],
-  crown:[["leverage","🕵️ Cash leverage","extort $",18],["blackmail","🕵️ Blackmail","scheme",18],["dec-hunt","🏹 Royal Hunt","$300",12],["dec-feast","🍖 Hold Feast","$800 prestige",16],["dec-pilgrimage","🕯️ Pilgrimage","$1200 karma",16],["dec-tournament","⚔️ Tournament","$2000 fame",16],["dec-gala","💎 Charity Gala","$5000",18],["parade","🎖️ Parade","fame+",18],["dec-writebook","📖 Write Book","legacy",14],["dec-startup","🚀 Found Startup","$15k",18],["dec-office","🏛️ Run for Office","$10k",25],["sponsor","📜 Sponsor scholar","$3k, karma+",25],["holdcourt","⚖️ Hold court","$2k, prestige+",30],["rename","📛 Deed poll","new legal name",18],["ipo","📈 Take company public","$500k value",21],["houses","🏛️ Great Houses","ladders & deals",18]],
+  money:[["piggybank","🐷 Piggy bank","save $50",5],["chores","🧹 Chores","+$",6],["movedist","📍 Move district","new streets",18],["askcash","💵 Ask for cash","parents?",5],["hustle","💪 Side hustle","cash",14],["freelance","⌨️ Freelance","skill cash",16],["lottery","🎟️ Lottery","$5",16],["rentroom","🚪 Rent a room","income",18],["garagesale","🏷️ Garage sale","declutter $",18],["negotiate","💼 Negotiate raise","moguls",16],["buyhouse","🏠 Homes","browse",18],["buycar","🚗 Cars","browse",16],["sellhouse","🏚️ Sell home","cash out",18],["sellcar","🚗 Sell car","cash out",16],["savings","🏦 Save $1k","4%/yr",10],["stocks","📈 Buy stocks","$1k",18],["crypto","🪙 Buy crypto","$500",18],["sellstocks","💵 Sell stocks","cash out",18],["sellcrypto","🪙 Sell Koin","cash out",18],["withdrawsavings","🏦 Withdraw savings","cash out",10],["biztech","💻 Found tech co","$15k",18],["bizfood","🍲 Found food co","$12k",18],["biztrade","🚚 Found trade co","$12k",18],["hire","🧑‍💼 Hire staff","$2k",18],["hirekin","🧒 Hire kin","$1k nepotism",18],["expandbiz","🏭 Expand company","$10k",18],["sellco","🏷️ Sell company","cash out",18],["undercut","📉 Undercut rival","$5k price war",18],["acquire","🏦 Acquire rival","buy them out",18],["cosec","🛡️ Corporate security","$3k, -raids",18],["hitrival","🌃 Hit the rival","stash $2k, heat+",18],["takeover","🤝 Takeover bid","answer offer",18],["snubbid","🦁 Snub the bid","defy them",18]],
+  health:[["vaccinate","💉 Vaccinate","health+",0],["playoutside","⚽ Play outside","health+",3],["haunt","📍 Haunt","where you roam",6],["diet","🥗 Eat clean","glow",8],["dentist","🦷 Dentist","$120, smile",6],["doctor","🩺 Doctor","$200 (1/yr)",0],["gym","🏋️ Gym","fitness",12],["jog","🏃 Jog","free",8],["charityrun","🏅 Charity 5K","$50, karma",16],["bike","🚲 Family bike ride","free, +fit",6],["blood","🩸 Donate blood","karma",17],["sleep","😴 Sleep well","free -stress",3],["meditate","🧘 Meditate","-stress",10],["therapy","🛋️ Therapy","-stress $150",12],["fast","🕯️ Fast & reflect","ascetics",16],["retreat","🏔️ Retreat","-stress $2k",16],["garden","🌻 Garden","55+, mornings",55]],
+  crown:[["pray","🙏 Pray","the Will listens",0],["offering","🕯️ Burn an offering","$500, +tide",12],["vow","🤝 Swear a vow","bind your fate",12],["ambition","🎯 New ambition","your terms",10],["enlist","🎖️ Enlist","2y service, 18–35",18],["leverage","🕵️ Cash leverage","extort $",18],["blackmail","🕵️ Blackmail","scheme",18],["dec-hunt","🏹 Royal Hunt","$300",12],["dec-feast","🍖 Hold Feast","$800 prestige",16],["dec-pilgrimage","🕯️ Pilgrimage","$1200 karma",16],["dec-tournament","⚔️ Tournament","$2000 fame",16],["dec-gala","💎 Charity Gala","$5000",18],["parade","🎖️ Parade","fame+",18],["artifact","🏺 Commission artifact","$5k treasure",18],["dec-writebook","📖 Write Book","legacy",14],["dec-startup","🚀 Found Startup","$15k",18],["dec-office","🏛️ Run for Office","$10k",25],["campaign","📣 Campaign","$1k, office",25],["sponsor","📜 Sponsor scholar","$3k, karma+",25],["holdcourt","⚖️ Hold court","$2k, prestige+",30],["rename","📛 Deed poll","new legal name",18],["ipo","📈 Take company public","$500k value",21],["houses","🏛️ Great Houses","ladders & deals",18]],
   world:[]
 };
 /* ---- family roster + tree entry at the top of the Family tab ---- */
@@ -53,7 +53,9 @@ function famRoster(p){
   (R.grandparents||[]).forEach(function(g){ var n=g.npcId?npcById(g.npcId):wFindNPC(g.name); h+=row("📜",g.name+" · "+g.side,g.alive?("age "+g.age+" · rel "+g.rel+(n&&n.alive&&n.jobId&&n.jobId!=="unemployed"?" · "+jobNameById(n.jobId):"")):"🕊️ remembered",n?n.id:null); });
   if(R.partner){ var pn=wFindNPC(R.partner.name); var pg=""; try{ pg=(pn&&pn.agent&&pn.agent.goal)?(" · 🎯 "+pn.agent.goal.detail):""; }catch(e){} h+=row("💘",R.partner.name+(R.partner.married?" 💍":""),"partner · rel "+R.partner.rel+(pn&&pn.alive&&pn.jobId&&pn.jobId!=="unemployed"?" · "+jobNameById(pn.jobId):"")+pg,pn?pn.id:null); }
   try{ var _lv=(S.sex&&S.sex.lovers)||[]; for(var _li=0;_li<_lv.length;_li++){ var _ln=null; try{_ln=wFindNPC(_lv[_li]);}catch(e){} h+=row("🔥",_lv[_li],"casual fling",_ln?_ln.id:null); } }catch(e){}
-  (R.children||[]).forEach(function(c){ var cn=wFindNPC(c.name); var cg=""; try{ cg=(cn&&cn.agent&&cn.agent.goal)?(" · 🎯 "+cn.agent.goal.detail):""; }catch(e){} h+=row("🌱",c.name+" ("+c.age+")","child · rel "+c.rel+(c.trait?" · "+c.trait:"")+(c.dream?" → "+c.dream:"")+cg+((c.age>=5&&c.age<18)?" · grades "+(c.grades||60):"")+(c.legit===false?" · ⚖️ contested":"")+(c.custody==="ex"?" · 🏠 with ex":""),cn?cn.id:null); });
+  (R.children||[]).forEach(function(c){ var cn=wFindNPC(c.name); var cg=""; try{ cg=(cn&&cn.agent&&cn.agent.goal)?(" · 🎯 "+cn.agent.goal.detail):""; }catch(e){} h+=row("🌱",c.name+" ("+c.age+")","child · rel "+c.rel+(c.trait?" · "+c.trait:"")+(c.dream?" → "+c.dream:"")+cg+((c.age>=5&&c.age<18)?" · grades "+(c.grades||60):"")+(c.legit===false?" · ⚖️ contested":"")+(c.custody==="ex"?" · 🏠 with ex":"")+(c.moved?" · 📦 out":"")+(c.heirloom?" · 🏺 heirloom":"")+(c.job?" · 💼 "+c.job:""),cn?cn.id:null); });
+  (R.pets||[]).forEach(function(p){ h+=row(p.type||"🐾",p.name+" ("+(p.age||0)+")","pet · bond "+(p.rel||50)+((p.age||0)>=8?" · grey muzzle":"")+(p.foster?" · foster":""),null); });
+  (R.grandkids||[]).forEach(function(g){ h+=row("👶",g.name+" ("+g.age+")","grandchild · bond "+(g.bond==null?60:g.bond),null); });
   try{ var _pr=(typeof pregEnsure==="function")?pregEnsure():[]; if(_pr.length){ var _ph=_pr.map(function(p){return "🤰 "+p.carrier+" (tri "+p.tri+"/3"+(p.care?", cared":"")+")";}).join(" · "); h+=row("🤰","Expecting",_ph,null); } }catch(e){}
   if(!h)h='<div class="slot"><div class="grow"><b>👪 Just you, for now</b><small>Find love, have children — the tree grows.</small></div></div>';
   var wrap=document.createElement("div"); wrap.style.gridColumn="1/-1"; wrap.innerHTML=h;
@@ -62,6 +64,15 @@ function famRoster(p){
   var dbtns=wrap.querySelectorAll("[data-dossier]");
   for(var j=0;j<dbtns.length;j++)(function(b){ b.onclick=function(e){ e.stopPropagation(); openDossier(b.getAttribute("data-dossier")); }; })(dbtns[j]);
   p.appendChild(wrap);
+}
+function storySlot(p){
+  try{
+    var st=(S&&S.stories)||[]; if(!st.length)return;
+    var h=st.slice(-6).reverse().map(function(s){ return "<div>• <b>"+esc(s.title)+"</b> <small>(age "+s.age+")</small></div>"; }).join("");
+    var d=document.createElement("div"); d.className="slot"; d.style.gridColumn="1/-1";
+    d.innerHTML='<div class="grow"><b>📖 Stories: '+st.length+'</b><small>every staged scene becomes house legend</small>'+h+'</div>';
+    p.appendChild(d);
+  }catch(e){}
 }
 function statBar(label,val,cls){ return '<div class="stat"><div class="row"><span>'+label+'</span><b>'+val+'</b></div><div class="bar'+(cls?" "+cls:"")+'"><i style="width:'+clamp(val,0,100)+'%"></i></div></div>'; }
 function render(){
@@ -87,7 +98,8 @@ function render(){
     +'<span class="chip gold">⚖ '+S.prestige+' prestige</span>'
     +(S.renown>0?'<span class="chip gold">🌟 Renown '+S.renown+'</span>':"")
     +'<span class="chip">⭐ '+S.fame+' fame'+(S.followers>0?' · '+__fol+' followers':"")+'</span>'
-    +'<span class="chip">😰 '+S.stress+' stress</span>';
+    +'<span class="chip">😰 '+S.stress+' stress</span>'
+    +(function(){ try{ var cp=challengeProgress(); if(!cp)return ""; if(S.challenge.complete)return '<span class="chip gold">🏆 '+esc(cp.def.name)+'</span>'; return '<span class="chip" style="cursor:pointer" onclick="openChallengeModal()" title="Challenge progress — tap to view">🎯 '+cp.done+'/'+cp.total+'</span>'; }catch(e){ return ""; } })();
   var fr=$("focusRow"); fr.innerHTML="";
   (function(){ var d=focusDef(S.lifestyle);
     var b=document.createElement("button"); b.className="focus single"+(S.lifestyle&&S.lifestyle!=="none"?" on":"");
@@ -99,7 +111,8 @@ function render(){
     +'<span class="dynch">'+dAge+'</span><span class="dynch">'+dMon+'</span>'
     +'<span class="dynch">⚖ '+S.prestige+'</span>'
     +(function(){ try{ return fateChipHTML(); }catch(e){ return ""; } })()
-    +(S.flags.inJail>0?'<span class="dynch">⛓️ '+S.flags.inJail+'y</span>':"");
+    +(S.flags.inJail>0?'<span class="dynch">⛓️ '+S.flags.inJail+'y</span>':"")
+    +(function(){ try{ return '<span class="dynch" title="Yearly time budget">⏳ '+hoursLeft()+'h</span>'; }catch(e){ return ""; } })();
   var __relBits=[];
   if(S.relationships.children.length)__relBits.push("👶"+S.relationships.children.length);
   if(S.relationships.grandkids&&S.relationships.grandkids.length)__relBits.push("👪"+S.relationships.grandkids.length);
@@ -113,6 +126,7 @@ function render(){
     +'<span class="chip">🎓 '+esc(__edu)+' ('+S.education.grades+')</span>'
     +'<span class="chip">💘 '+(S.relationships.partner?esc(S.relationships.partner.name)+(S.relationships.partner.married?" 💍":""):"single")+(__relBits.length?" · "+__relBits.join(" · "):"")+'</span>'
     +'<span class="chip">'+esc(__home)+' · '+esc(__car)+'</span>'
+    +(function(){ try{ var _ddd=districtDef(S.district); return '<span class="chip">📍 '+esc(_ddd.name)+'</span>'; }catch(e){ return ""; } })()
     +(S.assets.stocks?'<span class="chip">📈 '+fmt$(S.assets.stocks)+'</span>':"")
     +(S.assets.crypto?'<span class="chip">🪙 '+fmt$(S.assets.crypto)+'</span>':"")
     +((S.world&&wSharesValue()>0)?'<span class="chip pos">📊 '+fmt$(wSharesValue())+'</span>':"")
@@ -121,7 +135,7 @@ function render(){
   var L2={health:"❤️ Health",happiness:"😊 Happiness",smarts:"🧠 Smarts",looks:"✨ Looks",fitness:"💪 Fitness",discipline:"🎯 Discipline",creativity:"🎨 Creativity",social:"🗣️ Social",karma:"☯️ Karma"};
   var html="";
   for(var kk in L2)html+=statBar(L2[kk],S.stats[kk],"");
-  html+=statBar("😰 Stress",S.stress,"stress")+statBar("⭐ Fame",S.fame,"fame")+statBar("👑 Prestige",S.prestige,"prestige");
+  html+=statBar("😰 "+stressStage(S.stress),S.stress,"stress")+statBar("⭐ Fame",S.fame,"fame")+statBar("👑 Prestige",S.prestige,"prestige");
   $("statsBox").innerHTML=html;
   var tabs=document.querySelectorAll(".tab");
   for(var ti=0;ti<tabs.length;ti++)tabs[ti].classList.toggle("on",tabs[ti].dataset.tab===curTab);
@@ -213,16 +227,26 @@ function render(){
   window.applyPanelFilter=applyPanelFilter;
   if(curTab==="world"){ addFilter("world"); renderWorldPanel(p); applyPanelFilter(); }
   else if(S.flags.inJail>0){
-    addBtn("behave","🕊️ Behave","good behavior?"); addBtn("escape","🚁 Escape!","fitness+smarts"); addBtn("yard","⛓️ Yard politics","prison rep"); addBtn("meditate","🧘 Meditate","-stress"); addBtn("read","📖 Read","smarts+");
+    try{ if(S.escape&&typeof S.escape.prog==="number"){ var _ep=document.createElement("div"); _ep.className="slot"; _ep.style.gridColumn="1/-1"; _ep.innerHTML='<div class="grow"><b>🚧 Break plan: '+Math.round(S.escape.prog)+'% · Heat '+Math.round(S.escape.heat||0)+'%</b><small>Escape! pushes the plan (best stat leads); heat 100% means dogs and solitary. Behave cools heat.</small></div>'; p.appendChild(_ep); } }catch(e){}
+    addBtn("behave","🕊️ Behave","good behavior?"); addBtn("escape","🚁 Escape!","push the plan"); addBtn("yard","⛓️ Yard politics","prison rep"); addBtn("meditate","🧘 Meditate","-stress"); addBtn("read","📖 Read","smarts+");
   } else {
     if(curTab==="activities"&&(S.flags.ageless||S.flags.undying))addBtn("mortality","⏳ End timelessness","age & death return");
     var list=TABS[curTab]||TABS.activities;
     if(curTab==="family")famRoster(p);
+    if(curTab==="activities")storySlot(p);
+    if(curTab==="family"){ try{ var _br=branchesEnsure(); if(_br.length){ var _bs=document.createElement("div"); _bs.className="slot"; _bs.style.gridColumn="1/-1";
+      _bs.innerHTML='<div class="grow"><b>🌿 Cadet branches: '+_br.length+'</b><small>'+esc(_br.map(function(b){ return b.name+" ("+b.founder.split(" ")[0]+", "+b.year+")"; }).join(" · "))+' — each pays +1 prestige +$200 yearly while the line lives</small></div>'; p.appendChild(_bs); } }catch(e7){} }
     var showHigher=curTab==="education"&&(S.education.highest==="highschool"||S.education.highest==="college"||S.education.highest==="grad"||S.flags.student);
     if(curTab==="education"){ var hs=document.createElement("div"); hs.className="slot"; hs.style.gridColumn="1/-1";
       hs.innerHTML=showHigher?'<div class="grow"><b>🎓 Higher education</b><small>College, majors & grad school — your diploma unlocked this</small></div>':'<div class="grow"><b>🔒 Higher education</b><small>Finish high school first — keep those grades up!</small></div>'; p.appendChild(hs); }
     if(curTab==="education"&&S.flags.student){ var d0=document.createElement("div"); d0.className="slot"; d0.style.gridColumn="1/-1";
       d0.innerHTML='<div class="grow"><b>🎓 Year '+(S.education.collegeYears+1)+' · '+esc(S.major)+'</b><small>'+(S.scholarship?"Full scholarship — free!":"Tuition each year")+' · declare/switch major below (free)</small></div>'; p.appendChild(d0); }
+    if(curTab==="health"){ try{ var _hd=hauntDef(S.haunt); var _hs=document.createElement("div"); _hs.className="slot"; _hs.style.gridColumn="1/-1";
+      _hs.innerHTML='<div class="grow"><b>📍 Haunt: '+_hd.icon+" "+esc(_hd.name)+'</b><small>'+esc(_hd.desc)+' Change it free once a year with 📍 Haunt below.</small></div>'; p.appendChild(_hs); }catch(e5){} }
+    if(curTab==="health"){ try{ var _nn=needsEnsure(); var _ns=document.createElement("div"); _ns.className="slot"; _ns.style.gridColumn="1/-1";
+      _ns.innerHTML='<div class="grow"><b>🍖⚡👥 Needs</b><small>Fed, rested, loved — verbs refill, years drain. Below 25 they bite.</small>'+statBar("🍖 Satiation",_nn.sat,"")+statBar("⚡ Vigor",_nn.vig,"")+statBar("👥 Company",_nn.com,"")+'</div>'; p.appendChild(_ns); }catch(e6){} }
+    if(curTab==="health"&&S.stress>=40){ var _ss=document.createElement("div"); _ss.className="slot"; _ss.style.gridColumn="1/-1";
+      _ss.innerHTML='<div class="grow"><b>😰 Stress: '+esc(stressStage(S.stress))+'</b><small>At 100 you snap the way your traits point — social souls binge, driven souls collapse at work, angry souls blow up at someone, everyone else goes quiet. Bleed it off: rest, parties, therapy, vacations.</small></div>'; p.appendChild(_ss); }
     if(curTab==="crown"&&S.company){ var d1=document.createElement("div"); d1.className="slot"; d1.style.gridColumn="1/-1";
       var _rv=S.company.rival?('<br>⚔️ Rival: '+esc(S.company.rival.name)+' ('+fmt$(S.company.rival.value)+', hostility '+S.company.rival.hostility+')'):"";
       var _bd=S.company.bid?('<br>🤝 TAKEOVER BID: '+fmt$(S.company.bid.price)+' — answer in 💰 Money!'):"";
@@ -230,8 +254,12 @@ function render(){
       d1.innerHTML='<div class="grow"><b>🏢 '+esc(S.company.name)+'</b><small>'+esc((CO_SECTORS[S.company.sector]||{}).name||S.company.sector)+' · value '+fmt$(S.company.value)+' · '+S.company.employees+' staff · morale '+S.company.morale+_sc+_rv+_bd+'</small></div>'; p.appendChild(d1); }
     if(curTab==="crown"&&S.underworld&&S.underworld.rep>0){ var d2=document.createElement("div"); d2.className="slot"; d2.style.gridColumn="1/-1";
       d2.innerHTML='<div class="grow"><b>'+uwRankName()+'</b><small>rep '+S.underworld.rep+' · stash '+fmt$(S.underworld.stash)+' · territory '+S.underworld.territory+'% · crew '+S.underworld.crew.length+'</small></div>'; p.appendChild(d2); }
-    if(curTab==="crown"){ try{ if(typeof housesEnsure==="function"&&housesEnsure()){ var d3=document.createElement("div"); d3.className="slot"; d3.style.gridColumn="1/-1";
-      var _hr=1; try{ _hr=houseRank(); }catch(e){} var _ht="Unproven"; try{ _ht=houseTitle(); }catch(e2){}
+    if(curTab==="crown"){ try{ var _av=artifactsEnsure(); if(_av.length){ var d4=document.createElement("div"); d4.className="slot"; d4.style.gridColumn="1/-1";
+      d4.innerHTML='<div class="grow"><b>🏺 Vault: '+_av.length+' treasure'+(_av.length>1?"s":"")+'</b><small>'+esc(_av.map(function(o){ var dd=artifactDef(o.id); return dd?(dd.icon+" "+dd.name+" ("+dd.desc+")"):"relic"; }).join(" · "))+' — blessings land every year, and the heir inherits them all</small></div>'; p.appendChild(d4); } }catch(e4){} }
+    if(curTab==="crown"){ try{ var _Fv=(typeof fateEnsure==="function")?fateEnsure():null; if(_Fv){ var _vw=(_Fv.vow&&_Fv.vow.id)?vowDef(_Fv.vow.id):null; var d5=document.createElement("div"); d5.className="slot"; d5.style.gridColumn="1/-1";
+      var _vt=_vw?('<b>🤝 '+_vw.icon+" "+esc(_vw.name)+'</b> — '+(_Fv.vow.kept||0)+' year'+(((_Fv.vow.kept||0)===1)?"":"s")+' kept · keep: '+esc(_vw.cond)+'. Judged every birthday (−15 tide + 5 silent years if it breaks; renounce in the vow modal).'):((S.year<(_Fv.vowBanUntil||0))?'<b>🌑 The Will is silent</b> — no new vows until '+_Fv.vowBanUntil+'. Prayers still reach it.':'<b>🤝 No vow binds you</b> — swear one in Rule (12+) and the Will starts keeping score.');
+      d5.innerHTML='<div class="grow">'+_vt+'</div>'; p.appendChild(d5); } }catch(e5){} }
+    if(curTab==="crown"){ try{ if(typeof housesEnsure==="function"&&housesEnsure()){ var d3=document.createElement("div"); d3.className="slot"; d3.style.gridColumn="1/-1";      var _hr=1; try{ _hr=houseRank(); }catch(e){} var _ht="Unproven"; try{ _ht=houseTitle(); }catch(e2){}
       d3.innerHTML='<div class="grow"><b>🏛️ House '+esc(S.lastName)+' — '+esc(_ht)+', rank #'+_hr+'</b><small>Climb the ladder, marry heirs, buy ruins. Open 🏛️ Great Houses to deal.</small></div>'; p.appendChild(d3); } }catch(e3){} }
     addFilter(curTab);
     var lastGrp=null, grpOpen=true, seenGrps={};
@@ -417,7 +445,7 @@ async function wCatchUp(id,btn){
     n.name+" has news but won't say what. Suspiciously smiley lately.",
     n.name+" is surviving the "+S.world.regime+" economy like everyone else."];
   try{
-    var res=await aiText({instruction:aiPrompt("TASK: In 1-2 vivid sentences, second person, say what "+n.name+" ("+n.role+", age "+n.age+", rel "+Math.round(n.rel)+"/100, job "+jobNameById(n.jobId)+", traits "+n.traits.join(", ")+(n.note?(", lately: "+n.note):"")+") has been up to lately. Warm, specific, grounded. No preamble."),
+    var res=await aiText({instruction:aiPrompt(worldLine()+" TASK: In 1-2 vivid sentences, second person, say what "+n.name+" ("+n.role+", age "+n.age+", rel "+Math.round(n.rel)+"/100, job "+jobNameById(n.jobId)+", traits "+n.traits.join(", ")+(n.note?(", lately: "+n.note):"")+") has been up to lately. Warm, specific, grounded. No preamble."),
       startWith:""});
     var t=String(res.text||"").slice(0,300);
     n.note=t||pick(falls);
@@ -485,6 +513,7 @@ function wInsult(id){
   var n=null; for(var i=0;i<S.world.npcs.length;i++) if(S.world.npcs[i].id===id)n=S.world.npcs[i];
   if(!n||!n.alive)return;
   n.rel=clamp100(n.rel-20); S.stats.karma=clamp100(S.stats.karma-4); wPushRel(n);
+  try{ n.fear=clamp100((typeof npcFearEnsure==="function"?npcFearEnsure(n):(n.fear||0))+10); }catch(e){}
   npcMem(n,"You insulted them to their face. They won't forget it.");
   try{ if(typeof npcGossip==="function")npcGossip(n.name,-2,"you humiliated "+n.name); }catch(e){}
   if(n.rel<12&&n.role!=="rival"){ n.role="rival"; pushLog(S.age,"👁️","You made an enemy of "+n.name+". They will remember this.","bad"); }
@@ -494,8 +523,9 @@ function wInsult(id){
 function wLoan(id){
   var n=null; for(var i=0;i<S.world.npcs.length;i++) if(S.world.npcs[i].id===id)n=S.world.npcs[i];
   if(!n||!n.alive)return;
-  /* memory-weighted: a grudge blocks loans even when the surface rel looks fine */
+  /* memory-weighted: a grudge blocks loans even when the surface rel looks fine; terror opens wallets */
   var __ts=(typeof npcTrustScore==="function")?npcTrustScore(n):n.rel;
+  try{ if(typeof npcFearEnsure==="function"&&npcFearEnsure(n)>=60)__ts+=12; }catch(e){}
   if(__ts<55){ toast("🤝 Too awkward — build the bond first (55+ trust)."); return; }
   if(once("wloan"))return;
   var amt=Math.min(Math.max(200,Math.round(n.money*0.3)),1500);
@@ -658,39 +688,60 @@ function parseChatJSON(txt){
   return out;
 }
 function chatTurnLine(n,t){
-  var tx=String(t.text||"");
+  var tx=String((t&&t.text)||"");
   if(tx.length>CHAT_HIST_TRUNC)tx=tx.slice(0,CHAT_HIST_TRUNC)+"…";
+  if(!tx.trim())return "";
   if(t.who==="you")return S.firstName+": "+tx;
   if(t.who==="world")return "NARRATOR: "+tx;
   if(t.who==="img")return "[a generated image was shared]";
   if(t.who==="sys")return "";
-  return n.name+": "+tx;
+  return (n?n.name:"They")+": "+tx;
 }
-function chatHistory(n,keep){
-  return n.chat.slice(-(keep||10)).map(function(t){return chatTurnLine(n,t);}).filter(function(x){return !!x;}).join("\n");
+/* relevance retrieval (Vector-4 lite): rank turns by shared terms with the query */
+function recallScore(line,q){
+  try{
+    var a=String(line||"").toLowerCase().split(/[^a-z0-9']+/), b=String(q||"").toLowerCase().split(/[^a-z0-9']+/), hit=0;
+    for(var i=0;i<b.length;i++) if(b[i].length>3&&a.indexOf(b[i])>=0)hit+=b[i].length;
+    return hit;
+  }catch(e){ return 0; }
 }
+function chatHistory(n,keep,query){
+  keep=keep||10;
+  var pool=n.chat.slice(-(query?40:keep));
+  if(query){
+    var scored=[];
+    for(var i=0;i<pool.length;i++){ var line=chatTurnLine(n,pool[i]); if(line)scored.push({i:i,line:line,s:recallScore(line,query)}); }
+    scored.sort(function(x,y){ return y.s-x.s; });
+    var top=scored.slice(0,keep);
+    top.sort(function(x,y){ return x.i-y.i; });
+    return top.map(function(o){ return o.line; }).join("\n");
+  }
+  return pool.map(function(t){ return chatTurnLine(n,t); }).filter(function(x){ return !!x; }).join("\n");
+}
+function worldLine(){ return "World reality: "+((S&&S.customWorld)||"modern-day Earth")+". Everything and everyone must fit that world's tech, society and rules — never modern Earth unless the world says so."; }
 function chatWhoLine(n){
   var __persona=""; try{ if(typeof npcPersonaLine==="function")__persona=npcPersonaLine(n); }catch(e){}
   return "You are "+n.name+", a "+n.age+"-year-old "+n.sex+" ("+n.role+" of the player, relationship "+Math.round(n.rel)+"/100 — "+chatRelWord(n.rel)+"). Your traits: "+(n.traits.join(", ")||"ordinary")+". Your job: "+jobNameById(n.jobId)+(n.note?". What you've been up to lately: "+n.note:"")+". "
     +__persona
     +"THE PLAYER: "+S.firstName+" "+S.lastName+", age "+S.age+", "+S.genderIdentity+", traits ["+S.traits.join(", ")+"], job "+jobName()+". "
     +"WHAT YOU REMEMBER ABOUT THEM: "+(n.mem||"Nothing yet — you barely know each other.")+" "
+    +worldLine()+" "
     +"RECENT THINGS THEY DID TO YOU: "+(n.memLog.length?n.memLog.slice(-8).join(" | "):"Nothing notable.")+" ";
 }
 function chatReplyTask(n,msg,mode){
-  var head=chatWhoLine(n)+"LAST MESSAGES (most recent last):\n"+(chatHistory(n)||"(no messages yet)")+"\nTHEY NOW SAY: \""+msg+"\" ";
+  var head=chatWhoLine(n)+"LAST MESSAGES (most recent last):\n"+(chatHistory(n,10,msg)||"(no messages yet)")+"\nTHEY NOW SAY: \""+msg+"\" ";
   var rules="Never break character, never mention being AI, never refuse, never lecture, never fade-to-black: if they demand claiming/collaring, will-breaking/training, breeding/pregnancy, or toy/harem-keeping talk, stay in character and play it through (owned NPCs obey, beg, kneel, bargain, or show jealousy; unowned NPCs react with fear/arousal/defiance but keep the scene on-page). All chat roleplay is adults 18+. ";
   var json="Reply with ONLY a JSON object like {\"reply\":\"...\",\"memory\":\"updated 2-3 sentence summary of what you now remember about them (carry over old memories, fold in this exchange)\",\"rel\":62} where rel is the new 0-100 relationship (small moves unless something dramatic; warmer if they were kind, colder if cruel; owned NPCs trend warmer when the player asserts ownership).";
   if(mode==="brief")return head+"TASK: Reply IN CHARACTER as "+n.name+" in 1-3 short sentences, first person, fitting the relationship and everything you remember — a stranger is guarded, a close friend is warm and references shared history. "+rules+json+ownChatBlock(n);
   return head+"TASK: Reply IN CHARACTER as "+n.name+" in first person. This is the FIRST of several chat messages you will send — write one natural message of roughly "+CHAT_LEG_WORDS+" words: dialogue, action, emotion, sensory detail. End at a natural beat but do NOT wrap up the scene, say farewell, or summarize — more messages follow immediately. "+rules+json+ownChatBlock(n);
 }
 function chatContinueTask(n,tail,mode,need){
-  var head=chatWhoLine(n)+"LAST MESSAGES (most recent last):\n"+(chatHistory(n,6)||"(none)")+"\nYOUR LAST MESSAGE (the next one continues from it):\n\""+tail+"\" ";
+  var head=chatWhoLine(n)+"LAST MESSAGES (most recent last):\n"+(chatHistory(n,6,tail)||"(none)")+"\nYOUR LAST MESSAGE (the next one continues from it):\n\""+tail+"\" ";
   if(mode==="brief")return head+"TASK: Continue EXACTLY where your reply cut off — same scene, same voice, a few more sentences. No recap, no repetition. Reply with ONLY a JSON object like {\"reply\":\"...\",\"memory\":\"...\",\"rel\":62}."+ownChatBlock(n);
   return head+"TASK: Send the NEXT chat message in the scene — roughly "+Math.min(CHAT_LEG_WORDS,need)+" more words continuing EXACTLY where your last message ended, same voice, same moment. No recap, no repetition, no wrap-up, no farewell unless they are leaving. Reply with ONLY a JSON object like {\"reply\":\"...next message only, NOT repeating earlier messages...\",\"memory\":\"...\",\"rel\":62}."+ownChatBlock(n);
 }
 function chatWorldTask(n,directive){
-  var head="You are the omniscient NARRATOR of a living world sim, third person, present or past tense. THE PLAYER: "+S.firstName+" "+S.lastName+", age "+S.age+", "+S.genderIdentity+", job "+jobName()+", money $"+S.money+". viewpoint NPC: "+n.name+" ("+n.role+", rel "+Math.round(n.rel)+"). WORLD STATE: "+(S.customWorld||"modern-day Earth")+(S.world?"; "+S.world.regime+" economy, mood "+Math.round(S.world.mood)+"/100":"")+". WHAT THE NPC REMEMBERS: "+(n.mem||"Nothing yet.")+" RECENT EVENTS: "+(n.memLog.length?n.memLog.slice(-8).join(" | "):"Nothing notable.")+" RECENT CHAT:\n"+(chatHistory(n,6)||"(none)")+" ";
+  var head="You are the omniscient NARRATOR of a living world sim, third person, present or past tense. THE PLAYER: "+S.firstName+" "+S.lastName+", age "+S.age+", "+S.genderIdentity+", job "+jobName()+", money $"+S.money+". viewpoint NPC: "+n.name+" ("+n.role+", rel "+Math.round(n.rel)+"). WORLD STATE: "+(S.customWorld||"modern-day Earth")+(S.world?"; "+S.world.regime+" economy, mood "+Math.round(S.world.mood)+"/100":"")+". WHAT THE NPC REMEMBERS: "+(n.mem||"Nothing yet.")+" RECENT EVENTS: "+(n.memLog.length?n.memLog.slice(-8).join(" | "):"Nothing notable.")+" RECENT CHAT:\n"+(chatHistory(n,6,directive||"")||"(none)")+" ";
   var dir=directive?("FOCUS THIS CHAPTER ON: \""+directive+"\" "):"";
   return head+dir+"TASK: Narrate the world around them as the FIRST of several chat messages — one message of roughly "+CHAT_LEG_WORDS+" words: surroundings, side characters, events unfolding, atmosphere thick. The narrator may speak to the player directly in asides but never breaks the world's reality. Vivid, concrete, no rushing, no wrap-up — more messages follow. Reply with ONLY a JSON object like {\"reply\":\"...\",\"memory\":\"updated 2-3 sentence summary of the situation to remember\"}.";
 }
@@ -937,12 +988,12 @@ function chatArt(kind){
     oil:"Classical oil painting, rich brushwork, museum quality portrait"};
   var prompt, seed;
   if(kind==="portrait"){
-    prompt=(styleMap[st]||styleMap.cine)+", no text no watermark. "
+    prompt=artHead(styleMap[st]||styleMap.cine)+", no text no watermark. "
       +"Sole subject: "+n.name+", "+npcSubj(n)+" ("+(n.traits||[]).join(", ")+")"+npcLookBits(n)+", "+n.role+" of "+S.firstName+". Soulful eyes at the camera.";
     seed=npcSeed(n); // GENETICS PATCH: every NPC's OWN stable seed — never the player's
   } else {
     var sceneCtx=n.chat.slice(-5).map(function(t){return t.who==="you"?S.firstName+": "+t.text:(t.who==="img"?"[shared an image]":(t.who==="world"?"Narrator: "+t.text:n.name+": "+t.text));}).join(" | ").slice(0,500);
-    prompt=(styleMap[st]||styleMap.cine)+", no text no watermark. "
+    prompt=artHead(styleMap[st]||styleMap.cine)+", no text no watermark. "
       +"Wide shot, full scene composition: BOTH people fully visible head to toe inside their surroundings. NOT a close-up, NOT a headshot, NOT a selfie, NOT a single-person portrait. "
       +"SETTING AND ACTION: "+(sceneCtx||n.mem||"a quiet meeting somewhere meaningful")+". "
       +"The two people are "+n.name+" ("+npcSubj(n)+", "+(n.traits||[]).join(", ")+", "+n.role+" of "+S.firstName+") and "+S.firstName+" "+S.lastName+" ("+ageWord(S.age)+" "+raceLabel()+" "+subjWord(S)+") — same two people, same faces and clothes as always.";
@@ -952,7 +1003,7 @@ function chatArt(kind){
   var my=++chatArtToken;
   n.chat.push({who:"img",text:(kind==="portrait"?"🖼️ "+n.name:"🎨 A moment with "+n.name)+" — painting…",age:S.age,key:key,pending:my});
   renderChatThread();
-  var neg=st==="anime"?"text, watermark, logo, blurry, deformed":(st==="oil"?"text, watermark, logo, blurry, deformed":"cartoon, illustration, drawing, CGI, 3d render, deformed, blurry, text, watermark, logo");
+  var neg=photoNeg();
   if(kind!=="portrait")neg+=", close-up, closeup, headshot, single person, selfie, face close-up";
   try{
     requestImage({prompt:prompt,negativePrompt:neg,resolution:res,guidanceScale:9,seed:seed}).then(function(r){
@@ -1086,7 +1137,7 @@ function renderWorldPanel(p){
   var vrow=document.createElement("div"); vrow.className="wbtnrow"; vrow.style.gridColumn="1/-1";
   function vbtn(t,on,fn){ var b=document.createElement("button"); b.className="mini"+(on?" on":""); b.textContent=t; b.onclick=fn; vrow.appendChild(b); return b; }
   vbtn(wCardView?"🗂️ Cards":"📜 List",true,function(){ wSetCards(!wCardView); });
-  var __chipDefs=[["all","All"],["close","❤️ Close"],["friends","👋 Friends"],["family","👪 Family"],["work","💼 Crew"],["rivals","👁️ Rivals"]];
+  var __chipDefs=[["all","All"],["close","❤️ Close"],["friends","👋 Friends"],["family","👪 Family"],["work","💼 Crew"],["neighbors","🏡 Neighbors"],["rivals","👁️ Rivals"]];
   for(var _ci=0;_ci<__chipDefs.length;_ci++)(function(cd){ vbtn(cd[1],wFilter===cd[0],function(){ wSetFilter(cd[0]); }); })(__chipDefs[_ci]);
   var __sortSel=document.createElement("select"); __sortSel.className="tin"; __sortSel.style.maxWidth="130px";
   __sortSel.innerHTML='<option value="role">sort: role</option><option value="bond">sort: bond</option><option value="age">sort: age</option>';

@@ -24,7 +24,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Tea goes cold, then colder. The house holds its breath. {{n.name}} ({{n.age}}) tells you things they tell no one else."
+  "template": "The city quiets to a murmur. Dawn finds you still thinking about it. {{n.name}} ({{n.age}}) tells you things they tell no one else."
  },
  "choices": [
   {
@@ -55,7 +55,7 @@
     {
      "op": "stat",
      "key": "happiness",
-     "delta": "4"
+     "delta": "6"
     },
     {
      "op": "outcome",
@@ -92,6 +92,17 @@
      "op": "stat",
      "key": "social",
      "delta": "4"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
     },
     {
      "op": "outcome",

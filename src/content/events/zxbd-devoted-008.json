@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Shoes by the door. Tea exactly right. Dawn finds you still thinking about it. Quiet devotion, daily, without being asked. {{n.name}} runs your world smoother."
+  "template": "Messages answered before you ask. You carry it with you for days. Quiet devotion, daily, without being asked. {{n.name}} runs your world smoother."
  },
  "choices": [
   {
@@ -74,7 +74,7 @@
     {
      "op": "stat",
      "key": "happiness",
-     "delta": "4"
+     "delta": "6"
     },
     {
      "op": "call",
@@ -85,6 +85,17 @@
       },
       "line": "Praised until glowing."
      }
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
     },
     {
      "op": "outcome",

@@ -1,0 +1,83 @@
+{
+ "id": "zxdy-housename-006",
+ "minAge": 25,
+ "maxAge": 110,
+ "title": "Name the gate",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": null,
+ "text": "Paint, brass, a small ceremony. Somewhere, a door closes softly. Four walls become an institution.",
+ "choices": [
+  {
+   "label": "Host the reunion",
+   "hint": "prestige+",
+   "effects": [
+    {
+     "op": "money",
+     "amount": "-2000"
+    },
+    {
+     "op": "set",
+     "path": "prestige",
+     "value": "s.prestige+(7)"
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "7"
+    },
+    {
+     "op": "branch",
+     "cond": {
+      "p": "money",
+      "lt": 0
+     },
+     "then": [
+      {
+       "op": "flag",
+       "key": "lf_debt",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "Three generations on the lawn. Photos for the wall of the named house."
+    }
+   ]
+  },
+  {
+   "label": "Keep it quiet",
+   "hint": "peace+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "5"
+    },
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "4"
+    },
+    {
+     "op": "chance",
+     "p": "0.5",
+     "then": [
+      {
+       "op": "stat",
+       "key": "happiness",
+       "delta": "2"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "No fuss. The name still sticks. Some things just do."
+    }
+   ]
+  }
+ ]
+}

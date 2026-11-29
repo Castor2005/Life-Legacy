@@ -511,7 +511,7 @@ function bedPrompt(n,actLabel,stage){
         3:"afterglow, tangled sheets, several lovers asleep, morning light, peaceful, tasteful"
       }[String(stage)]||"romantic tangle of adult lovers, candlelight, tasteful";
       if(spicy)scene=scene.replace(/tasteful/g,"erotic");
-      return "Ultra-photorealistic cinematic film still, real human photography, natural skin texture. A group of "+g.length+" adult lovers together, same people in every beat, same faces. "+scene+". Adult consensual"+tone+". Beat: "+actLabel+".";
+      return artHead("Ultra-photorealistic cinematic film still, real human photography, natural skin texture")+". A group of "+g.length+" adult lovers together, same people in every beat, same faces. "+scene+". Adult consensual"+tone+". Beat: "+actLabel+".";
     }
     var subj=(typeof npcSubj==="function")?npcSubj(n):"a woman";
     var age=(n&&(n.age||25))||25;
@@ -526,7 +526,7 @@ function bedPrompt(n,actLabel,stage){
     var scene=stages[String(stage)]||stages[1];
     if(spicy)scene=scene.replace(/tasteful/g,"erotic");
     var who="Sole subjects: "+subj+" aged "+age+look+" and their lover, same two people in every beat, same faces and clothes as always. ";
-    return "Ultra-photorealistic cinematic film still, real human photography, natural skin texture. "+who+scene+". Adult consensual couple"+tone+". Beat: "+actLabel+".";
+    return artHead("Ultra-photorealistic cinematic film still, real human photography, natural skin texture")+". "+who+scene+". Adult consensual couple"+tone+". Beat: "+actLabel+".";
   }catch(e){ return "cinematic romantic couple, candlelight, tasteful"; }
 }
 function bedPaint(actId,stage,auto){
@@ -543,8 +543,7 @@ function bedPaint(actId,stage,auto){
     renderBed();
     var seed=bedGroup().length>1?bedGroupSeed(actId,stage):bedSeed(n,actId,stage);
     var prompt=bedPrompt(n,actId,stage);
-    var neg=bedSpicyOn()?"text, watermark, logo, cartoon, illustration, CGI, deformed, blurry, close-up face only"
-      :"text, watermark, logo, cartoon, illustration, CGI, deformed, blurry, explicit, nudity, genitalia, close-up face only";
+    var neg=photoNeg((bedSpicyOn()?"":"explicit, nudity, genitalia, ")+"close-up face only");
     Promise.resolve(requestImage({prompt:prompt,negativePrompt:neg,resolution:"512x768",guidanceScale:8,seed:seed})).then(function(r){
       try{
         delete bedImgCache[key+"::pending"];

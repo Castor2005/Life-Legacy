@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Cold war over breakfast. You carry it with you for days. The household's jealous static discharges through {{n.name}} — slammed doors, pointed silence."
+  "template": "A look that could frost glass. You carry it with you for days. The household's jealous static discharges through {{n.name}} — slammed doors, pointed silence."
  },
  "choices": [
   {
@@ -85,7 +85,7 @@
     {
      "op": "stat",
      "key": "karma",
-     "delta": "-4"
+     "delta": "-3"
     },
     {
      "op": "call",
@@ -96,16 +96,6 @@
       },
       "line": "Left to stew. Noted."
      }
-    },
-    {
-     "op": "chance",
-     "p": "0.4",
-     "then": [
-      {
-       "op": "xp",
-       "n": 1
-      }
-     ]
     },
     {
      "op": "outcome",

@@ -24,7 +24,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "The city quiets to a murmur. The week bends around this moment. {{n.name}} ({{n.age}}) tells you things they tell no one else."
+  "template": "Rain needles the windows. Rain keeps time on the windows. {{n.name}} ({{n.age}}) tells you things they tell no one else."
  },
  "choices": [
   {
@@ -55,7 +55,7 @@
     {
      "op": "stat",
      "key": "happiness",
-     "delta": "6"
+     "delta": "4"
     },
     {
      "op": "outcome",
@@ -91,7 +91,7 @@
     {
      "op": "stat",
      "key": "social",
-     "delta": "4"
+     "delta": "3"
     },
     {
      "op": "outcome",

@@ -81,7 +81,7 @@ function fam0(sex,famSurname){
   return R;
 }
 function bgD(){ for(var i=0;i<window.GDATA.backgrounds.length;i++) if(window.GDATA.backgrounds[i].id===S.background) return window.GDATA.backgrounds[i]; return window.GDATA.backgrounds[0]; }
-function ambD(){ for(var i=0;i<window.GDATA.ambitions.length;i++) if(window.GDATA.ambitions[i].id===S.ambition) return window.GDATA.ambitions[i]; return window.GDATA.ambitions[0]; }
+function ambD(){ if(S.ambition==="custom"){ var cs=(S.ambCustom&&S.ambCustom.stat)||"fitness"; return {id:"custom",name:"Custom: "+cs+" "+AMB_CUSTOM_TARGET}; } for(var i=0;i<window.GDATA.ambitions.length;i++) if(window.GDATA.ambitions[i].id===S.ambition) return window.GDATA.ambitions[i]; return window.GDATA.ambitions[0]; }
 function applyBackground(t){
   var b=null; for(var i=0;i<window.GDATA.backgrounds.length;i++) if(window.GDATA.backgrounds[i].id===t.background)b=window.GDATA.backgrounds[i];
   if(!b)return;
@@ -102,7 +102,65 @@ function ambitionMet(){
   if(a==="power")return S.prestige>=300||["mayor","senator","exec","ceo","judge"].indexOf(S.jobId)>=0;
   if(a==="knowledge")return S.education.highest==="grad"&&S.stats.smarts>=85;
   if(a==="virtue")return S.stats.karma>=90;
+  if(a==="custom"){ var cs=(S.ambCustom&&S.ambCustom.stat)||"fitness"; return (S.stats[cs]||0)>=AMB_CUSTOM_TARGET; }
   return false;
+}
+/* v0.1.10.034 dictate your ambition: any of the 9 stats at 80+ fulfills a
+ * custom ambition (+100 prestige, full happiness, same as fixed ones).
+ * 🎯 New ambition (Rule, 10+, once a year, picker modal) sets it;
+ * checkAmbition judges it yearly; unfinished dreams pass to heirs. */
+var AMB_CUSTOM_TARGET=80;
+var AMB_STAT_ICONS={health:"❤️",happiness:"😊",smarts:"🧠",looks:"✨",fitness:"💪",discipline:"🎯",creativity:"🎨",social:"🗣️",karma:"☯️"};
+function setAmbition(stat){
+  try{
+    if(!S||!S.alive)return;
+    if(STAT_KEYS.indexOf(stat)<0){ toast("No such calling."); return; }
+    if(S.age<10){ toast("🔒 New ambitions from 10+."); return; }
+    S.ambition="custom"; S.ambCustom={stat:stat}; S.ambitionDone=false;
+    pushLog(S.age,"🎯","You dictate your own ambition: reach "+stat+" "+AMB_CUSTOM_TARGET+". No excuses, no committee.","event");
+    try{ closeModal("ambitionModal"); }catch(e){}
+    try{ render(); }catch(e2){}
+  }catch(e){}
+}
+function openAmbitionModal(){ try{ renderAmbitionModal(); openModal("ambitionModal"); }catch(e){} }
+function renderAmbitionModal(){
+  var body=$("ambitionBody"); if(!body)return;
+  var cur=(S&&S.ambition==="custom"&&S.ambCustom&&S.ambCustom.stat)||null;
+  var h='<div class="slot" style="grid-column:1/-1"><div class="grow"><b>🎯 Dictate your ambition</b><small>'+(cur?("Current: reach "+esc(cur)+" "+AMB_CUSTOM_TARGET+". Fulfillment pays +100 prestige and full happiness — heirs may inherit the unfinished dream."):"Pick the stat that defines this life. Reach "+AMB_CUSTOM_TARGET+" and the bards sing (+100 prestige, full happiness). Changeable once a year.")+'</small></div></div>';
+  STAT_KEYS.forEach(function(k){
+    var mine=(cur===k), v=0; try{ v=S.stats[k]||0; }catch(e){}
+    var btn=mine?'<span class="sub">your ambition</span>':(S.age<10?'<span class="sub">10+ to resolve</span>':'<button class="mini" data-amb="'+k+'">Resolve</button>');
+    h+='<div class="slot" style="grid-column:1/-1"><div class="grow"><b>'+(AMB_STAT_ICONS[k]||"•")+" "+esc(k)+"</b><small>reach "+AMB_CUSTOM_TARGET+" · now "+v+"</small></div><div>"+btn+"</div></div>";
+  });
+  body.innerHTML=h;
+  var bs=body.querySelectorAll("[data-amb]");
+  for(var i=0;i<bs.length;i++)(function(b){ b.onclick=function(){ setAmbition(b.getAttribute("data-amb")); renderAmbitionModal(); }; })(bs[i]);
+}
+/* v0.1.10.038 midlife: one episode on the first birthday at 40–49 (flag
+ * once). Three episodes: sports car (or the math), marathon (glory or mile
+ * 9), soul-searching. Books always kept; the milestone logs even in
+ * fast-forward, like every one-time milestone. */
+function midlifeTick(silent){
+  try{
+    if(!S||!S.alive||S.flags.midlife)return;
+    if(S.age<40||S.age>49)return;
+    S.flags.midlife=1;
+    var r=rnd(), g=S.stats;
+    if(r<0.34){
+      if(S.money>=15000){ S.money-=15000; gainStat("happiness",10); S.fame=clamp100((S.fame||0)+2);
+        pushLog(S.age,"🏎️","MIDLIFE: a cherry-red convertible appears in the driveway. Hair back, worries back-seated. (−$15k, +fame)","event"); }
+      else { gainStat("happiness",4);
+        pushLog(S.age,"🏎️","MIDLIFE: you test-drive the cherry-red convertible, then do the math out loud. The dealer understands. (+happiness)","event"); }
+    }else if(r<0.67){
+      if((g.fitness||0)>=50){ gainStat("fitness",3); S.prestige=(S.prestige||0)+10; gainStat("happiness",6);
+        pushLog(S.age,"🏃","MIDLIFE: you run a marathon at "+S.age+" — knees filed a complaint, the medal overruled it. (+10 prestige)","good"); }
+      else { g.health=clamp100(g.health-8); gainStat("happiness",2);
+        pushLog(S.age,"🏃","MIDLIFE: the marathon dream ends at mile 9 with a pulled everything. Respectable attempt. (−8 health)","bad"); }
+    }else{
+      S.stress=clamp100(S.stress-15); gainStat("smarts",2); gainStat("happiness",4);
+      pushLog(S.age,"🧘","MIDLIFE: a week alone with big questions. You return with fewer answers and much less noise. (−stress)","good");
+    }
+  }catch(e){}
 }
 function checkAmbition(){
   if(!S||!S.alive||S.ambitionDone||!S.ambition||S.ambition==="none")return;
@@ -132,12 +190,40 @@ function nemRival(){
 }
 function nemHeat(){ return (S.fate&&S.fate.nemHeat)||0; }
 function nemActive(){ return !!(S&&S.fate&&S.fate.nemesis&&!S.fate.nemesisDone); }
+/* v0.1.10.019 blood feud: the hate can outlive its loser. When a feud ends in
+ * ruin/exposure (player verbs) or the rival simply dies (yearly tick), the
+ * rival's kin may rise — a new rival-role NPC carrying the family name, heat
+ * 30, and an explicit rivalry goal. Reconciliation stays final: peace holds.
+ * All state rides on S.fate/world NPCs (lazy, no migration bump); if the NPC
+ * cap blocks the spawn, the feud gutters out as before. */
+function nemKinRise(deadName){
+  try{
+    if(!S||!S.world||!S.fate)return null;
+    var parts=String(deadName||"your old rival").split(" "), surname=parts.length>1?parts[parts.length-1]:parts[0];
+    var first="Alex"; try{ first=String(rName(pick(["male","female"]))).split(" ")[0]||"Alex"; }catch(e){}
+    var kin=null;
+    try{ kin=wAddNPC({name:first+" "+surname,role:"rival",rel:5,money:1500+Math.floor(rnd()*3000)}); }catch(e){ kin=null; }
+    if(!kin)return null;
+    try{ kin.age=Math.min(60,Math.max(16,(S.age||25)-5+Math.floor(rnd()*10))); }catch(e){}
+    kin.note="Avenging "+deadName+" — the feud is inheritance now.";
+    try{ npcMem(kin,"You destroyed "+deadName+". The debt passes to blood."); }catch(e){}
+    try{ if(typeof npcAgentEnsure==="function"){ var a=npcAgentEnsure(kin); if(a)a.goal={kind:"rivalry",detail:"ruin "+((S&&S.firstName)||"you"),prog:0}; } }catch(e){}
+    S.fate.nemesis=true; S.fate.nemesisDone=null; S.fate.nemHeat=30; S.fate.nemName=kin.name;
+    try{ S.fate.kinRose=1; }catch(e){}
+    return kin;
+  }catch(e){ return null; }
+}
 function yearlyNemesis(silent){
   if(!S.fate||!S.fate.nemesis||S.fate.nemesisDone)return;
   var rv=nemRival();
+  if(rv){ try{ S.fate.nemName=rv.name; }catch(e){} }
   /* persistent agents: the nemesis holds a rivalry goal until trust redeems them */
   try{ if(rv&&typeof npcAgentEnsure==="function"){ var __ra=npcAgentEnsure(rv); if(__ra&&__ra.goal&&__ra.goal.kind!=="rivalry"&&rnd()<0.3)__ra.goal={kind:"rivalry",detail:"ruin "+((S&&S.firstName)||"you"),prog:0}; } }catch(e){}
   if(!rv){
+    /* blood feud: the feud may outlive its loser — kin rises with the name */
+    var __dead=(S.fate&&S.fate.nemName)||"your old rival", __kin=null;
+    try{ if(rnd()<0.45)__kin=nemKinRise(__dead); }catch(e){}
+    if(__kin){ pushLog(S.age,"🩸","The feud outlives its loser — "+__kin.name+" takes up "+__dead+"'s name and swears it back up. (heat 30, and they mean it)","event"); return; }
     S.fate.nemesisDone="dead"; S.fate.nemHeat=0;
     pushLog(S.age,"🕊️","With no rival left standing, the old feud gutters out.","event");
     return;

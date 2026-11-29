@@ -1,46 +1,74 @@
 {
- "id": "md-college-tuition-bills",
- "minAge": 48,
- "maxAge": 57,
- "title": "Tuition era",
- "tags": [
-  "adult-life",
-  "money"
- ],
- "weight": 1,
- "preconditions": {
-  "p": "relationships.children.length",
-  "gte": 1
- },
- "text": "Tuition bills arrive like weather. Four years of them.",
- "choices": [
-  {
-   "label": "Pay and plan",
-   "hint": "discipline+",
-   "effects": [
-    {
-     "op": "money",
-     "amount": "-(15000)"
-    },
-    {
-     "op": "outcome",
-     "tpl": "Year one covered. The 529 and salary split the rest."
-    }
-   ]
+  "id": "md-college-tuition-bills",
+  "minAge": 48,
+  "maxAge": 57,
+  "title": "Tuition era",
+  "tags": [
+    "adult-life",
+    "money"
+  ],
+  "weight": 1,
+  "preconditions": {
+    "p": "relationships.children.length",
+    "gte": 1
   },
-  {
-   "label": "Community first",
-   "hint": "smarts+",
-   "effects": [
+  "text": "Tuition bills arrive like weather. Four years of them.",
+  "choices": [
     {
-     "op": "money",
-     "amount": "-(5000)"
+      "label": "Pay and plan",
+      "hint": "discipline+",
+      "effects": [
+        {
+          "op": "money",
+          "amount": "-(15000)"
+        },
+        {
+          "op": "outcome",
+          "tpl": "Year one covered. The 529 and salary split the rest."
+        },
+        {
+          "op": "branch",
+          "cond": {
+            "p": "money",
+            "lt": 0
+          },
+          "then": [
+            {
+              "op": "flag",
+              "key": "lf_debt",
+              "value": 1
+            }
+          ]
+        }
+      ]
     },
     {
-     "op": "outcome",
-     "tpl": "Two years local, then transfer. Diploma identical, debt halved."
+      "label": "Community first",
+      "hint": "smarts+",
+      "effects": [
+        {
+          "op": "money",
+          "amount": "-(5000)"
+        },
+        {
+          "op": "outcome",
+          "tpl": "Two years local, then transfer. Diploma identical, debt halved."
+        },
+        {
+          "op": "branch",
+          "cond": {
+            "p": "money",
+            "lt": 0
+          },
+          "then": [
+            {
+              "op": "flag",
+              "key": "lf_debt",
+              "value": 1
+            }
+          ]
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

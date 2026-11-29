@@ -1,0 +1,77 @@
+{
+ "id": "zxcs-scandalfall-008",
+ "minAge": 18,
+ "maxAge": 80,
+ "title": "The story spreads",
+ "tags": [
+  "family",
+  "social"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "expr": "s.sex.scandal>=30"
+ },
+ "text": "Your name in a group chat you're not in. You carry it with you for days. Everyone has heard. Half of them have opinions.",
+ "choices": [
+  {
+   "label": "Lay low",
+   "hint": "patience",
+   "effects": [
+    {
+     "op": "set",
+     "path": "fame",
+     "value": "min(100,s.fame+(-6))"
+    },
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "3"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Head down, curtains drawn. Storms pass. This one passes."
+    }
+   ]
+  },
+  {
+   "label": "Own the narrative",
+   "hint": "fame+",
+   "effects": [
+    {
+     "op": "branch",
+     "cond": {
+      "expr": "s.stats.social>60"
+     },
+     "then": [
+      {
+       "op": "set",
+       "path": "fame",
+       "value": "min(100,s.fame+(8))"
+      },
+      {
+       "op": "set",
+       "path": "prestige",
+       "value": "s.prestige+(4)"
+      }
+     ],
+     "else": [
+      {
+       "op": "set",
+       "path": "fame",
+       "value": "min(100,s.fame+(4))"
+      },
+      {
+       "op": "stat",
+       "key": "karma",
+       "delta": "-3"
+      }
+     ]
+    },
+    {
+     "op": "outcome",
+     "tpl": "You tell it first, tell it best. The crowd decides you're interesting."
+    }
+   ]
+  }
+ ]
+}

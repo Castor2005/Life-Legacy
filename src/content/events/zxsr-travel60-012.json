@@ -25,6 +25,20 @@
      "delta": "7"
     },
     {
+     "op": "branch",
+     "cond": {
+      "p": "money",
+      "lt": 0
+     },
+     "then": [
+      {
+       "op": "flag",
+       "key": "lf_debt",
+       "value": 1
+      }
+     ]
+    },
+    {
      "op": "outcome",
      "tpl": "Slow Korea by river. Rosa naps through the best valley."
     }

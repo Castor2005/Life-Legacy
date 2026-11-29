@@ -1,0 +1,66 @@
+{
+ "id": "zxcs-streetrem-003",
+ "minAge": 18,
+ "maxAge": 80,
+ "title": "Old enemies",
+ "tags": [
+  "family",
+  "karma"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "expr": "s.stats.karma<=-20"
+ },
+ "text": "A face from the bad years, across the street. The week bends around this moment. The past keeps receipts.",
+ "choices": [
+  {
+   "label": "Make amends",
+   "hint": "karma+",
+   "effects": [
+    {
+     "op": "money",
+     "amount": "-800"
+    },
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "10"
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "3"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Apologies, paid in full. The ghost nods. The air clears."
+    }
+   ]
+  },
+  {
+   "label": "Stand your ground",
+   "hint": "fire+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "-2"
+    },
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "5"
+    },
+    {
+     "op": "set",
+     "path": "prestige",
+     "value": "s.prestige+(3)"
+    },
+    {
+     "op": "outcome",
+     "tpl": "You don't flinch. Neither do they. The street respects that math."
+    }
+   ]
+  }
+ ]
+}

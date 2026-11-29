@@ -1,65 +1,79 @@
 {
- "id": "business-idea",
- "minAge": 28,
- "maxAge": 55,
- "title": "3am business idea",
- "tags": [
-  "adult-life",
-  "money"
- ],
- "weight": 1,
- "preconditions": null,
- "text": "You wake with THE idea: subscription socks for dogs. It's either genius or sleep deprivation.",
- "choices": [
-  {
-   "label": "Launch! ($15k)",
-   "hint": "gamble",
-   "effects": [
+  "id": "business-idea",
+  "minAge": 28,
+  "maxAge": 55,
+  "title": "3am business idea",
+  "tags": [
+    "adult-life",
+    "money"
+  ],
+  "weight": 1,
+  "preconditions": null,
+  "text": "You wake with THE idea: subscription socks for dogs. It's either genius or sleep deprivation.",
+  "choices": [
     {
-     "op": "money",
-     "amount": "-(15000)"
+      "label": "Launch! ($15k)",
+      "hint": "gamble",
+      "effects": [
+        {
+          "op": "money",
+          "amount": "-(15000)"
+        },
+        {
+          "op": "chance",
+          "p": "0.3",
+          "then": [
+            {
+              "op": "let",
+              "name": "w",
+              "expr": "90000+floor(rnd()*200000)"
+            },
+            {
+              "op": "money",
+              "amount": "w"
+            },
+            {
+              "op": "outcome",
+              "tpl": "DOG SOCKS MOON! Buyout: ${{w}}!"
+            }
+          ],
+          "else": [
+            {
+              "op": "outcome",
+              "tpl": "1,000 unsold dog socks haunt your garage."
+            }
+          ]
+        },
+        {
+          "op": "branch",
+          "cond": {
+            "p": "money",
+            "lt": 0
+          },
+          "then": [
+            {
+              "op": "flag",
+              "key": "lf_debt",
+              "value": 1
+            }
+          ]
+        }
+      ]
     },
     {
-     "op": "chance",
-     "p": "0.3",
-     "then": [
-      {
-       "op": "let",
-       "name": "w",
-       "expr": "90000+floor(rnd()*200000)"
-      },
-      {
-       "op": "money",
-       "amount": "w"
-      },
-      {
-       "op": "outcome",
-       "tpl": "DOG SOCKS MOON! Buyout: ${{w}}!"
-      }
-     ],
-     "else": [
-      {
-       "op": "outcome",
-       "tpl": "1,000 unsold dog socks haunt your garage."
-      }
-     ]
+      "label": "Journal it, sleep",
+      "hint": "safe",
+      "effects": [
+        {
+          "op": "stat",
+          "key": "creativity",
+          "delta": "3"
+        },
+        {
+          "op": "outcome",
+          "tpl": "Morning-you reads it and laughs."
+        }
+      ]
     }
-   ]
-  },
-  {
-   "label": "Journal it, sleep",
-   "hint": "safe",
-   "effects": [
-    {
-     "op": "stat",
-     "key": "creativity",
-     "delta": "3"
-    },
-    {
-     "op": "outcome",
-     "tpl": "Morning-you reads it and laughs."
-    }
-   ]
-  }
- ]
+  ]
 }

@@ -90,7 +90,7 @@ function autosave() {
   var payload = { savedAt: Date.now(), state: S };
   try {
     var txt = JSON.stringify(payload);
-    try { memAuto = JSON.parse(txt); } catch (e) { memAuto = payload; }
+    try { memAuto = (typeof structuredClone==="function")?structuredClone(payload):JSON.parse(txt); } catch (e) { memAuto = payload; }
     if (!lsSet("sdls_auto", txt)) storeWarnOnce();
   } catch (e) { storeWarnOnce(); try { memAuto = payload; } catch (e2) {} }
   kvMirrorAuto();

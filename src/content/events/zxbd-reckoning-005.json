@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "The smile doesn't reach the eyes. The week bends around this moment. A sideways look. A question asked twice. {{n.name}} feels the shape of your long game."
+  "template": "Too many coincidences, noticed. The house holds its breath. A sideways look. A question asked twice. {{n.name}} feels the shape of your long game."
  },
  "choices": [
   {
@@ -54,17 +54,6 @@
       },
       "line": "Saw the strings — and stayed."
      }
-    },
-    {
-     "op": "chance",
-     "p": "0.5",
-     "then": [
-      {
-       "op": "stat",
-       "key": "happiness",
-       "delta": "2"
-      }
-     ]
     },
     {
      "op": "outcome",
@@ -105,25 +94,24 @@
       {
        "op": "stat",
        "key": "social",
-       "delta": "5"
+       "delta": "4"
       }
      ],
      "else": [
       {
        "op": "stat",
        "key": "karma",
-       "delta": "-5"
+       "delta": "-4"
       }
      ]
     },
     {
      "op": "chance",
-     "p": "0.5",
+     "p": "0.4",
      "then": [
       {
-       "op": "stat",
-       "key": "happiness",
-       "delta": "2"
+       "op": "xp",
+       "n": 1
       }
      ]
     },

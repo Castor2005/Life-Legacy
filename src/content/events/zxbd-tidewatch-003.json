@@ -69,7 +69,7 @@
     {
      "op": "stat",
      "key": "discipline",
-     "delta": "5"
+     "delta": "6"
     },
     {
      "op": "call",

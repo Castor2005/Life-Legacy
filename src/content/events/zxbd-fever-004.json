@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Eyes that keep coming back. Somewhere, a door closes softly. Questions with answers written all over your face. {{n.name}} keeps finding reasons to stand close."
+  "template": "Eyes that keep coming back. You carry it with you for days. Questions with answers written all over your face. {{n.name}} keeps finding reasons to stand close."
  },
  "choices": [
   {

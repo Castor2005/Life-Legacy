@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Patience, wearing a smile. Somewhere, a door closes softly. Months of remembered birthdays and well-timed favors. {{n.name}} is nearly, nearly yours."
+  "template": "Patience, wearing a smile. Nobody else notices. You do. Months of remembered birthdays and well-timed favors. {{n.name}} is nearly, nearly yours."
  },
  "choices": [
   {

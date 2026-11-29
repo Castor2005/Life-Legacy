@@ -1,0 +1,67 @@
+{
+ "id": "zxdy-groom3-009",
+ "minAge": 25,
+ "maxAge": 80,
+ "title": "They choose their own road",
+ "tags": [
+  "family"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "p": "flags.chain_heir",
+  "eq": 2
+ },
+ "text": "They say it plainly, chin up. It settles into family lore. The announcement lands like weather.",
+ "choices": [
+  {
+   "label": "Bless it",
+   "hint": "family+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "karma",
+     "delta": "7"
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "7"
+    },
+    {
+     "op": "flag",
+     "key": "chain_heir",
+     "value": "99"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Your blessing weighs more than gold. They carry it everywhere."
+    }
+   ]
+  },
+  {
+   "label": "Bargain a little",
+   "hint": "wisdom+",
+   "effects": [
+    {
+     "op": "set",
+     "path": "prestige",
+     "value": "s.prestige+(4)"
+    },
+    {
+     "op": "stat",
+     "key": "happiness",
+     "delta": "2"
+    },
+    {
+     "op": "flag",
+     "key": "chain_heir",
+     "value": "99"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Terms, traditions, one compromise. The braid holds."
+    }
+   ]
+  }
+ ]
+}

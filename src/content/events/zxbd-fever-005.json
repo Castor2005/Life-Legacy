@@ -18,7 +18,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "A brush of hands, held one beat long. Nobody else notices. You do. Questions with answers written all over your face. {{n.name}} keeps finding reasons to stand close."
+  "template": "Laughter that lands like a touch. The house holds its breath. Questions with answers written all over your face. {{n.name}} keeps finding reasons to stand close."
  },
  "choices": [
   {

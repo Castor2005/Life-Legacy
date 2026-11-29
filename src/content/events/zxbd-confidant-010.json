@@ -24,7 +24,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "Rain needles the windows. The house holds its breath. {{n.name}} ({{n.age}}) tells you things they tell no one else."
+  "template": "Tea goes cold, then colder. Nobody else notices. You do. {{n.name}} ({{n.age}}) tells you things they tell no one else."
  },
  "choices": [
   {
@@ -55,7 +55,7 @@
     {
      "op": "stat",
      "key": "happiness",
-     "delta": "4"
+     "delta": "5"
     },
     {
      "op": "chance",

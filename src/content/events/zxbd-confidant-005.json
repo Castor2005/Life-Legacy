@@ -24,7 +24,7 @@
     "expr": "topBy(whereAll(s.world.npcs,\"alive\",\"eq\",true),\"rel\")"
    }
   ],
-  "template": "The city quiets to a murmur. Somewhere, a door closes softly. {{n.name}} ({{n.age}}) tells you things they tell no one else."
+  "template": "The kitchen light hums. The house holds its breath. {{n.name}} ({{n.age}}) tells you things they tell no one else."
  },
  "choices": [
   {
@@ -56,6 +56,16 @@
      "op": "stat",
      "key": "happiness",
      "delta": "4"
+    },
+    {
+     "op": "chance",
+     "p": "0.4",
+     "then": [
+      {
+       "op": "xp",
+       "n": 1
+      }
+     ]
     },
     {
      "op": "outcome",
@@ -91,17 +101,7 @@
     {
      "op": "stat",
      "key": "social",
-     "delta": "5"
-    },
-    {
-     "op": "chance",
-     "p": "0.4",
-     "then": [
-      {
-       "op": "xp",
-       "n": 1
-      }
-     ]
+     "delta": "4"
     },
     {
      "op": "outcome",

@@ -1,0 +1,65 @@
+{
+ "id": "zxcs-bodybill-006",
+ "minAge": 18,
+ "maxAge": 80,
+ "title": "The body bills you",
+ "tags": [
+  "family",
+  "health"
+ ],
+ "weight": 1,
+ "preconditions": {
+  "expr": "s.stats.health<=25"
+ },
+ "text": "The doctor uses the word chronic. It settles into family lore. Every shortcut sent an invoice.",
+ "choices": [
+  {
+   "label": "Rest for real",
+   "hint": "health+",
+   "effects": [
+    {
+     "op": "money",
+     "amount": "-1200"
+    },
+    {
+     "op": "stat",
+     "key": "health",
+     "delta": "13"
+    },
+    {
+     "op": "stat",
+     "key": "discipline",
+     "delta": "3"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Sleep, soup, specialists. Boring. Miraculous."
+    }
+   ]
+  },
+  {
+   "label": "Push through",
+   "hint": "risk+",
+   "effects": [
+    {
+     "op": "stat",
+     "key": "health",
+     "delta": "-6"
+    },
+    {
+     "op": "set",
+     "path": "prestige",
+     "value": "s.prestige+(4)"
+    },
+    {
+     "op": "money",
+     "amount": "900"
+    },
+    {
+     "op": "outcome",
+     "tpl": "Grit pays today. The body keeps the receipt for later."
+    }
+   ]
+  }
+ ]
+}
